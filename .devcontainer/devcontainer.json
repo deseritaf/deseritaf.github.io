@@ -1,0 +1,4 @@
+{
+  "name": "deseritaf.github.io",
+  "postStartCommand": "bash .devcontainer/start-tailscale.sh"
+}
