@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Your Muse Dash</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root{
+        --ink:#1d211a; --muted:#5d6457; --paper:#f3f2ec; --card:#fff;
+        --line:#e6e5dc; --hair:#eeede6; --blue:#2f55e6; --yellow:#f8e27a;
+        --allclear:#e1ebd0; --chip:#e8e7dc; --cross:#e3e8d1; --score:#303b2c;
+        --btnline:#dcdbd0;
+        --t-blue-bg:#e8edff; --t-blue:#3557c9;
+        --t-green-bg:#e6efd5; --t-green:#4b6827;
+        --t-peach-bg:#fdeadd; --t-peach:#b0562a;
+        --t-purple-bg:#efe8fd; --t-purple:#6a47b6;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size:15px; line-height:1.5;
+      }
+      button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; padding:0; }
+      a{ color:var(--blue); }
+      svg{ display:block; }
+      .page{ max-width:1320px; margin:0 auto; padding:26px 40px 34px; }
+
+      /* ---------- top bar ---------- */
+      .topbar{ display:flex; justify-content:flex-end; margin-bottom:26px; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        height:42px; padding:0 20px; border-radius:999px;
+        background:var(--card); border:1px solid var(--btnline);
+        font-size:15px; font-weight:600; color:var(--ink); white-space:nowrap;
+        transition:border-color .15s ease;
+      }
+      .btn:hover{ border-color:var(--ink); }
+      .btn svg{ width:19px; height:19px; flex:none; }
+      .btn-primary{ background:var(--blue); border-color:var(--blue); color:#fff; }
+      .btn-primary:hover{ border-color:var(--blue); filter:brightness(1.07); }
+      .btn-ink{ background:var(--ink); border-color:var(--ink); color:#fff; }
+      .btn-ink:hover{ border-color:var(--ink); filter:brightness(1.15); }
+      .customize-label{ display:inline; }
+
+      /* ---------- intro ---------- */
+      .date-line{ font-size:15px; font-weight:600; color:var(--muted); margin:0 0 10px; }
+      h1.title{
+        font-size:clamp(40px, 6.4vw, 80px); font-weight:700; letter-spacing:-0.045em;
+        line-height:0.98; margin:0 0 14px;
+      }
+      .tagline{ font-size:19px; color:var(--ink); margin:0 0 10px; }
+      .updated{ display:flex; align-items:center; gap:7px; color:var(--muted); font-size:14.5px; margin:0 0 38px; }
+      .updated svg{ width:17px; height:17px; }
+
+      /* ---------- layout ---------- */
+      .layout{ display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:46px; align-items:start; }
+      .layout.no-rail{ grid-template-columns:minmax(0,1fr); }
+      .section-head{ font-size:28px; font-weight:700; letter-spacing:-0.02em; margin:0 0 4px; line-height:1.15; }
+      .section-sub{ color:var(--muted); font-size:15.5px; margin:0 0 20px; }
+
+      /* ---------- banner ---------- */
+      .banner{
+        display:flex; align-items:center; gap:18px;
+        background:var(--yellow); border-radius:26px; padding:22px 26px; margin-bottom:24px;
+      }
+      .banner.clear{ background:var(--allclear); }
+      .banner-icon{
+        width:50px; height:50px; flex:none; border-radius:50%;
+        background:var(--ink); color:var(--yellow);
+        display:flex; align-items:center; justify-content:center;
+        font-size:26px; font-weight:700; line-height:1;
+      }
+      .banner.clear .banner-icon{ color:var(--allclear); }
+      .banner.clear .banner-icon svg{ width:24px; height:24px; }
+      .banner-text{ flex:1; min-width:0; }
+      .banner-head{ font-size:21px; font-weight:700; margin:0 0 2px; line-height:1.25; }
+      .banner-sub{
+        margin:0; font-size:15px; color:#3c3a24;
+        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+      }
+      .banner.clear .banner-sub{ color:#43512f; }
+      .banner .btn{ flex:none; border-color:transparent; }
+      .banner .btn:hover{ border-color:var(--ink); }
+      .banner .btn svg{ width:17px; height:17px; }
+
+      /* ---------- filters ---------- */
+      .filters{ display:flex; align-items:center; gap:8px; margin-bottom:22px; min-height:42px; }
+      .pills{ display:flex; align-items:center; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1; min-width:0; }
+      .pills::-webkit-scrollbar{ display:none; }
+      .pill{
+        display:inline-flex; align-items:center; gap:7px; height:42px; padding:0 16px;
+        border-radius:999px; font-size:14.5px; font-weight:600; color:var(--ink); white-space:nowrap; flex:none;
+      }
+      .pill:hover{ background:#e9e8dd; }
+      .pill.active{ background:var(--ink); color:#fff; }
+      .pill .count{ font-size:13px; font-weight:600; opacity:.55; }
+      .icon-btn{
+        width:42px; height:42px; flex:none; border-radius:50%;
+        background:var(--card); border:1px solid var(--btnline);
+        display:inline-flex; align-items:center; justify-content:center;
+      }
+      .icon-btn:hover{ border-color:var(--ink); }
+      .icon-btn svg{ width:19px; height:19px; }
+      .search-wrap{ display:none; flex:1; position:relative; min-width:0; }
+      .search-wrap.open{ display:block; }
+      .search-wrap input{
+        width:100%; height:42px; border-radius:999px; border:1px solid var(--btnline);
+        background:var(--card); padding:0 48px 0 20px; font:inherit; font-size:15px; color:var(--ink); outline:none;
+      }
+      .search-wrap input:focus{ border-color:var(--ink); }
+      .search-close{
+        position:absolute; right:5px; top:5px; width:32px; height:32px; min-height:32px; border-radius:50%;
+        display:inline-flex; align-items:center; justify-content:center; background:var(--chip);
+      }
+      .search-close svg{ width:15px; height:15px; }
+
+      /* ---------- group cards ---------- */
+      .groups{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; }
+      .layout.no-rail .groups{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+      .group-card{ background:var(--card); border-radius:26px; padding:22px 22px 10px; min-width:0; }
+      .group-head{ display:flex; align-items:center; gap:13px; padding-bottom:14px; border-bottom:1px solid var(--hair); }
+      .area-icon{ width:44px; height:44px; flex:none; border-radius:14px; display:flex; align-items:center; justify-content:center; }
+      .area-icon svg{ width:23px; height:23px; }
+      .tint-blue{ background:var(--t-blue-bg); color:var(--t-blue); }
+      .tint-green{ background:var(--t-green-bg); color:var(--t-green); }
+      .tint-peach{ background:var(--t-peach-bg); color:var(--t-peach); }
+      .tint-purple{ background:var(--t-purple-bg); color:var(--t-purple); }
+      .area-name{ font-size:21px; font-weight:700; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .area-count{
+        width:30px; height:30px; flex:none; border-radius:50%;
+        display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
+      }
+      .item-row{
+        display:block; width:100%; text-align:left; padding:16px 8px 15px; margin:0 -8px; width:calc(100% + 16px);
+        border-bottom:1px solid var(--hair); border-radius:14px; position:relative;
+      }
+      .item-row:last-of-type{ border-bottom:none; }
+      .item-row:hover{ background:#f8f7f1; }
+      .row-top{ display:flex; align-items:flex-start; gap:8px; }
+      .row-title{ font-size:16.5px; font-weight:650; line-height:1.3; flex:1; min-width:0; }
+      .row-chev{ width:18px; height:18px; flex:none; color:var(--muted); opacity:0; transition:opacity .15s ease; margin-top:2px; }
+      .item-row:hover .row-chev, .item-row:focus-visible .row-chev{ opacity:1; }
+      @media (hover:none){ .row-chev{ opacity:.55; } }
+      .row-summary{
+        font-size:14.5px; color:var(--muted); margin-top:3px;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      }
+      .row-meta{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+      .row-date{ font-size:13.5px; color:var(--muted); white-space:nowrap; }
+      .group-note{ font-size:13.5px; color:var(--muted); padding:10px 0 12px; border-top:1px solid var(--hair); margin:0; }
+
+      .status{
+        display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 11px;
+        border-radius:999px; font-size:13px; font-weight:650; white-space:nowrap;
+      }
+      .status svg{ width:13px; height:13px; flex:none; }
+      .st-needs_you{ background:var(--yellow); color:#4d4718; }
+      .st-in_progress{ background:#e2e9ff; color:#2a48b3; }
+      .st-watching{ background:#e4edd3; color:#43602a; }
+      .st-waiting{ background:#eee6fb; color:#5c3da6; }
+
+      .empty-view{ background:var(--card); border-radius:26px; padding:34px 26px; text-align:left; }
+      .empty-view h3{ font-size:21px; font-weight:700; margin:0 0 6px; }
+      .empty-view p{ color:var(--muted); margin:0 0 18px; }
+
+      /* ---------- basics chips ---------- */
+      .basics{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:26px; }
+      .basics-label{ font-size:16.5px; font-weight:700; margin-right:2px; }
+      .chip{
+        display:inline-flex; align-items:center; gap:8px; background:var(--chip);
+        border-radius:999px; padding:9px 15px; font-size:14.5px; font-weight:550;
+      }
+      .chip svg{ width:16px; height:16px; color:var(--muted); }
+
+      /* ---------- right rail ---------- */
+      .rail{ display:flex; flex-direction:column; gap:20px; min-width:0; }
+      .rail-section{ min-width:0; }
+      .rail-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px; padding:0 2px; }
+      .rail-head h2{ font-size:19px; font-weight:700; margin:0; }
+      .rail-head span{ font-size:13.5px; color:var(--muted); text-align:right; }
+      .rail-card{ background:var(--card); border-radius:26px; padding:22px; min-width:0; }
+      .rail-card h2{ font-size:19px; font-weight:700; margin:0 0 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+      .rail-card h2 svg{ width:19px; height:19px; color:var(--muted); }
+      .fy-kicker{ font-size:14px; font-weight:600; color:var(--muted); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .fy-kicker svg{ width:17px; height:17px; flex:none; }
+      .fy-headline{ font-size:23px; font-weight:700; line-height:1.18; margin:6px 0 8px; letter-spacing:-0.015em; }
+      .fy-summary{ color:var(--muted); font-size:14.5px; margin:0 0 16px; }
+      .fy-metrics{ display:flex; gap:18px; flex-wrap:wrap; margin-bottom:16px; }
+      .fy-metric .v{ font-size:22px; font-weight:700; line-height:1.1; }
+      .fy-metric .l{ font-size:13px; color:var(--muted); }
+      .fy-foot{ display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--hair); padding-top:13px; font-size:13px; color:var(--muted); }
+      .fy-card-btn{ display:block; width:100%; text-align:left; cursor:pointer; }
+      .score-card{ background:var(--score); color:#eef2e4; border-radius:26px; padding:22px; }
+      .score-card .fy-kicker{ color:#b9c4a8; }
+      .score-teams{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 0; }
+      .score-team{ text-align:center; flex:1; min-width:0; }
+      .score-crest{
+        width:46px; height:46px; margin:0 auto 7px; border-radius:50%;
+        background:#46523c; display:flex; align-items:center; justify-content:center;
+        font-weight:700; font-size:15px; color:#eef2e4;
+      }
+      .score-team .nm{ font-size:13.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .score-mid{ font-size:24px; font-weight:700; white-space:nowrap; }
+      .score-card .fy-foot{ border-top-color:#46523c; color:#b9c4a8; }
+
+      .agenda-day{ font-size:14px; font-weight:600; color:var(--muted); margin:0 0 12px; }
+      .agenda-empty{ color:var(--muted); font-size:14.5px; margin:0 0 6px; }
+      .event-today{ display:flex; gap:13px; padding:9px 0; }
+      .event-time{ font-weight:700; font-size:14.5px; line-height:1.3; width:44px; flex:none; }
+      .event-time small{ display:block; font-size:12px; font-weight:600; }
+      .event-line{ width:3px; border-radius:3px; background:var(--blue); flex:none; }
+      .event-body{ min-width:0; }
+      .event-title{ font-weight:650; font-size:15.5px; line-height:1.3; }
+      .event-detail{ color:var(--muted); font-size:14px; }
+      .event-later{ display:flex; gap:13px; padding:11px 0; border-top:1px solid var(--hair); align-items:flex-start; }
+      .event-later:first-of-type{ margin-top:8px; }
+      .date-tile{
+        width:48px; height:52px; flex:none; background:var(--paper); border-radius:13px;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1;
+      }
+      .date-tile .m{ font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--t-peach); }
+      .date-tile .d{ font-size:19px; font-weight:700; }
+
+      .shared-row{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--hair); width:100%; text-align:left; }
+      .shared-row:last-child{ border-bottom:none; padding-bottom:2px; }
+      .shared-ava{ width:38px; height:38px; flex:none; border-radius:12px; background:var(--chip); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+      .shared-row .t{ font-weight:650; font-size:15px; line-height:1.3; }
+      .shared-row .s{ color:var(--muted); font-size:13.5px; }
+      .shared-empty{ color:var(--muted); font-size:14.5px; margin:0; }
+
+      .pause-card{ background:var(--cross); border-radius:26px; padding:22px; }
+      .pause-card h2{ font-size:19px; font-weight:700; margin:0 0 16px; display:flex; align-items:center; justify-content:space-between; }
+      .pause-card h2 svg{ width:19px; height:19px; color:#5c6b45; }
+      .cw-preview-wrap{ display:flex; justify-content:center; padding:8px 0 18px; }
+      .cw-preview{ display:grid; grid-template-columns:repeat(4, 36px); gap:5px; transform:rotate(-3.5deg); }
+      .cw-preview .cell{
+        width:36px; height:36px; border-radius:9px; background:#f5f7ee; position:relative;
+      }
+      .cw-preview .cell.shaded{ background:#c2cfa5; }
+      .cw-preview .cell .n{ position:absolute; top:3px; left:5px; font-size:9px; font-weight:700; color:#5c6b45; }
+      .pause-foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      .pause-foot span{ font-size:14px; font-weight:550; }
+      .pause-foot .btn svg{ width:16px; height:16px; }
+
+      /* ---------- footer ---------- */
+      footer{
+        display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+        border-top:1px solid var(--line); margin-top:44px; padding-top:20px;
+        color:var(--muted); font-size:14px;
+      }
+
+      /* ---------- dialog ---------- */
+      .scrim{
+        position:fixed; inset:0; z-index:50; background:rgba(29,33,26,.46);
+        backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+        display:flex; align-items:flex-start; justify-content:center;
+        overflow-y:auto; padding:52px 16px 32px;
+      }
+      .scrim[hidden]{ display:none; }
+      .dialog{
+        background:var(--card); border-radius:28px; width:min(580px, 100%);
+        padding:28px; position:relative; flex:none;
+        animation:rise .2s ease;
+      }
+      @keyframes rise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+      .dialog-close{
+        position:absolute; top:16px; right:16px; width:38px; height:38px; min-height:38px; border-radius:50%;
+        background:var(--paper); display:inline-flex; align-items:center; justify-content:center;
+      }
+      .dialog-close:hover{ background:var(--chip); }
+      .dialog-close svg{ width:17px; height:17px; }
+      .d-label{ font-size:14px; font-weight:600; color:var(--muted); margin:0 0 6px; padding-right:44px; }
+      .d-title{ font-size:30px; font-weight:700; letter-spacing:-0.025em; line-height:1.12; margin:0 0 10px; padding-right:20px; }
+      .d-summary{ color:var(--muted); font-size:16px; margin:0 0 16px; }
+      .d-meta{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
+      .d-date{ font-size:14px; color:var(--muted); }
+      .d-sec{ border-top:1px solid var(--hair); padding-top:16px; margin-top:16px; }
+      .d-sec h3{ font-size:15px; font-weight:700; margin:0 0 7px; }
+      .d-sec p{ margin:0; font-size:15px; }
+      .d-source a{ font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+      .d-source a:hover{ text-decoration:underline; }
+      .d-source svg{ width:15px; height:15px; }
+      .d-request{
+        width:100%; border:1px solid var(--line); background:var(--paper); border-radius:14px;
+        padding:12px 14px; font:inherit; font-size:15px; color:var(--ink); resize:vertical; min-height:64px;
+      }
+      .d-actions{ display:flex; align-items:center; gap:14px; margin-top:14px; flex-wrap:wrap; }
+      .d-hint{ font-size:13.5px; color:var(--muted); }
+
+      /* customize */
+      .seg{ display:flex; background:var(--paper); border-radius:999px; padding:4px; gap:4px; }
+      .seg button{ flex:1; height:38px; border-radius:999px; font-weight:600; font-size:14.5px; color:var(--muted); }
+      .seg button.active{ background:var(--card); color:var(--ink); box-shadow:0 0 0 1px var(--line); }
+      .switch-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 0; border-bottom:1px solid var(--hair); }
+      .switch-row:last-of-type{ border-bottom:none; }
+      .switch-row .lbl{ font-size:15.5px; font-weight:550; }
+      .switch{
+        width:48px; height:28px; min-height:28px; border-radius:999px; background:#d8d7cb; flex:none;
+        position:relative; transition:background .15s ease;
+      }
+      .switch::after{
+        content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%;
+        background:#fff; transition:left .15s ease;
+      }
+      .switch[aria-checked="true"]{ background:var(--blue); }
+      .switch[aria-checked="true"]::after{ left:23px; }
+      .dialog-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap; }
+
+      /* crossword dialog */
+      .cw-layout{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:26px; align-items:start; }
+      .cw-grid{ display:grid; grid-template-columns:repeat(4, 58px); gap:6px; }
+      .cw-cell{ position:relative; }
+      .cw-cell input{
+        width:58px; height:58px; border:1px solid var(--line); border-radius:11px; background:#fff;
+        text-align:center; font-size:23px; font-weight:700; text-transform:uppercase; color:var(--ink);
+        padding:0; outline:none; caret-color:var(--blue);
+      }
+      .cw-cell input:focus{ border-color:var(--blue); }
+      .cw-cell.hl input{ background:#eef2df; }
+      .cw-cell.active input{ border-color:var(--blue); background:#e8edff; }
+      .cw-cell.wrong input{ background:#f8ddd6; border-color:#dfa294; }
+      .cw-cell .n{ position:absolute; top:4px; left:6px; font-size:10px; font-weight:700; color:var(--muted); pointer-events:none; z-index:1; }
+      .cw-clues h4{ font-size:15px; font-weight:700; margin:0 0 8px; }
+      .cw-clues h4.mt{ margin-top:18px; }
+      .clue{
+        display:flex; gap:9px; width:100%; text-align:left; padding:7px 9px; margin:0 -9px; width:calc(100% + 18px);
+        border-radius:10px; font-size:14.5px; line-height:1.4; align-items:baseline;
+      }
+      .clue:hover{ background:#f8f7f1; }
+      .clue.active{ background:var(--chip); }
+      .clue .num{ font-weight:700; flex:none; }
+      .cw-status{ font-size:14.5px; font-weight:600; margin-top:16px; min-height:22px; }
+      .cw-actions{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+
+      /* toast */
+      .toast{
+        position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px);
+        background:var(--ink); color:#fff; font-size:14.5px; font-weight:600;
+        padding:12px 20px; border-radius:999px; opacity:0; pointer-events:none;
+        transition:opacity .2s ease, transform .2s ease; z-index:80; max-width:calc(100vw - 32px); text-align:center;
+      }
+      .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+      .error-box{ background:var(--card); border-radius:26px; padding:34px 28px; font-size:16.5px; margin-top:40px; }
+
+      /* compact density */
+      body.compact .group-card{ padding:16px 18px 6px; }
+      body.compact .item-row{ padding:11px 8px 10px; }
+      body.compact .groups{ gap:14px; }
+      body.compact .rail-card, body.compact .pause-card{ padding:17px; }
+      body.compact .banner{ padding:17px 20px; margin-bottom:18px; }
+      body.compact .page{ padding-top:18px; }
+
+      /* ---------- responsive ---------- */
+      @media (max-width:1199px){
+        .layout{ grid-template-columns:minmax(0,1fr) 248px; gap:34px; }
+        .groups{ grid-template-columns:minmax(0,1fr); }
+        .layout.no-rail .groups{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+      }
+      @media (max-width:699px){
+        .page{ padding:18px 16px 28px; }
+        h1.title{ font-size:clamp(38px, 11.5vw, 52px); }
+        .tagline{ font-size:17px; }
+        .updated{ margin-bottom:30px; }
+        .section-head{ font-size:25px; }
+        .layout{ grid-template-columns:minmax(0,1fr); gap:30px; }
+        .layout.no-rail .groups{ grid-template-columns:minmax(0,1fr); }
+        .banner{ border-radius:22px; padding:18px; flex-wrap:wrap; gap:14px; }
+        .banner-icon{ width:40px; height:40px; font-size:21px; }
+        .banner-head{ font-size:18px; }
+        .banner .btn{ width:100%; }
+        .customize-label{ display:none; }
+        .topbar .btn{ width:42px; padding:0; }
+        .area-name{ font-size:20px; }
+        .row-title{ font-size:16px; }
+        .d-title{ font-size:26px; }
+        .scrim{ padding:14px 8px 20px; }
+        .dialog{ border-radius:24px; padding:22px 20px; }
+        .cw-layout{ grid-template-columns:minmax(0,1fr); }
+        .cw-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); max-width:300px; }
+        .cw-cell input{ width:100%; height:56px; }
+        footer{ flex-direction:column; gap:4px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        *{ animation:none !important; transition:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <script id="dash-data" type="application/json">
+{
+ "agenda": {
+  "later": [],
+  "today": []
+ },
+ "basics": [],
+ "calendarConnected": false,
+ "comingUp": [],
+ "counts": {
+  "needs_you": 5,
+  "total": 10,
+  "waiting": 3,
+  "watching": 2,
+  "working": 0
+ },
+ "crossword": {
+  "across": {
+   "1": "Bola",
+   "2": "Wilayah",
+   "3": "Memimpin",
+   "4": "Wanita"
+  },
+  "columns": [
+   "BALL",
+   "AREA",
+   "LEAD",
+   "LADY"
+  ],
+  "down": {
+   "1": "Bola untuk bermain",
+   "2": "Luas suatu wilayah",
+   "3": "Berada di depan",
+   "4": "Perempuan dewasa"
+  },
+  "grid": [
+   [
+    "B",
+    "A",
+    "L",
+    "L"
+   ],
+   [
+    "A",
+    "R",
+    "E",
+    "A"
+   ],
+   [
+    "L",
+    "E",
+    "A",
+    "D"
+   ],
+   [
+    "L",
+    "A",
+    "D",
+    "Y"
+   ]
+  ],
+  "rows": [
+   "BALL",
+   "AREA",
+   "LEAD",
+   "LADY"
+  ]
+ },
+ "forYou": [],
+ "groups": [
+  {
+   "area": "Ujian",
+   "items": [
+    {
+     "date": "2026-12-03",
+     "detail": "Hari pertama ASAS (Rabu 2 Des) banyak HP terkunci karena penyematan/navigasi 3 tombol belum disetting. Versi longgar v3-2026-12-02 sudah jadi (berkas BARU di Arsip 01, berkas v3g tidak diganti): tanpa penyematan dan tanpa bunuh sesi karena sematan lepas; tetap PIN guru, timer, filter domain, anti-screenshot, cek layar belah/jendela mengambang. Uji di HP Gan masih menunggu. HP Vivo (1816, Y19c) terblokir 'layar mengambang' walau pinning+3 tombol benar: matikan Easy Touch/bilah sisi/chat head/filter layar; versi longgar TIDAK memperbaiki penjaga overlay itu. PIN guru lupa: tidak ada PIN master; 5x salah mengunci dialog 5 menit; lupa total = hapus data aplikasi, buat PIN baru di ADMIN, TARIK DATA ulang; pakai satu PIN guru seragam yang dicatat pengawas. LinkForm terverifikasi lengkap 2 Des 19:44 WIB (CSV terbit Sheet Jadwal A1:F500): ke-33 sesi 2-8 Des terisi, termasuk B. Inggris 8 hari ini, B. Sunda 7 (4 Des), dan PJOK 9 (8 Des). Catatan selisih: DurasiMenit Informatika 7/8/9 di Sheet kini 120, padahal 26 Nov diset 60 - belum diubah, perlu dipastikan panitia sebelum 8 Des karena form Informatika 9 tutup 08:00.",
+     "request": "Uji versi longgar di HP Gan; siapkan PIN guru seragam untuk pengawas.",
+     "source": "https://drive.google.com/file/d/1J91iufsHwCB2NMKEKCgpfdvb60dhRLrX/view?usp=drivesdk",
+     "status": "needs_you",
+     "summary": "Hari ini Kamis 3 Des (B. Inggris, PP, SENBUD): pasang v3-2026-12-02 (longgar) hanya di HP yang gagal pinning; HP yang baik tetap v3g.",
+     "title": "ASAS hari ke-2 hari ini 3 Des: versi longgar untuk HP gagal pinning"
+    },
+    {
+     "date": null,
+     "detail": "Daftar susulan berisi 9 siswa termasuk 2 dari Madinatul Qur'an; berkas Excel dibuat ulang tiap ada penambahan dan versi 9 siswa adalah yang terbaru.",
+     "request": "Kirim berkas Excel ke Fathan (+62 851-7215-6076).",
+     "source": "https://docs.google.com/spreadsheets/d/10r3Lhh3xvhKgFM48zWZlIkXRmDLl7zjgHOfbafCuKKA/edit",
+     "status": "needs_you",
+     "summary": "Teruskan Excel susulan Bebras (9 siswa) ke Fathan di Biro.",
+     "title": "Teruskan Excel susulan Bebras ke Fathan"
+    },
+    {
+     "date": null,
+     "detail": "Tiga berkas Apps Script + Sheets sudah di Drive HomeBase; instalasi sebagai web app masih menunggu Gan sebagai pemilik akun.",
+     "request": "Pasang dari akun Google bila siap.",
+     "source": null,
+     "status": "waiting",
+     "summary": "Pasang aplikasi ujian SAS di akun Google asli.",
+     "title": "Pasang Aplikasi Ujian SAS"
+    }
+   ]
+  },
+  {
+   "area": "Penilaian",
+   "items": [
+    {
+     "date": "2026-12-03",
+     "detail": "Putaran 18 selesai 2 Des sore (sebelum tenggat): 217 tanda V baru dari Drive sejak putaran 17 + 4 V dari audit Classroom/Code.org. Per kelas: 9A 27/29, 9B 21/28, 9C 26/28, 9D 26/29, 9E 27/29, 9F 28/29, 9G 26/27, 9H 16/30, 9I 27/29, 9J 27/30. Kekurangan terbesar Rangkuman2 dan Minecraft. Daftar Ketuntasan, ZIP, dan salinan Arsip 05 sudah dibangun ulang terverifikasi. Penyerahan sesudah 2 Des sore belum tertangkap; tenggat semua 40 tugas hari ini Kamis 3 Des 23:59 WIB.",
+     "request": "Tidak ada aksi Gan pagi ini; audit berikutnya sesudah tenggat hari ini 23:59 bila diminta.",
+     "source": null,
+     "status": "watching",
+     "summary": "Tuntas 251 dari 288; 9H tertinggal 16/30. Tenggat 40 tugas IF 26-27 hari ini Kamis 3 Des 23:59 WIB.",
+     "title": "Blangko putaran 18: 251/288; tenggat tugas hari ini 3 Des 23:59"
+    }
+   ]
+  },
+  {
+   "area": "Pembelajaran",
+   "items": [
+    {
+     "date": null,
+     "detail": "RPM 1 sudah direvisi memakai papan tulis interaktif; keempat RPM lain masih tanpa pola itu; proposal menunggu keputusan Gan.",
+     "request": "Putuskan apakah RPM 2–5 direvisi berbasis PID.",
+     "source": null,
+     "status": "waiting",
+     "summary": "Putuskan revisi RPM 2–5 berbasis PID.",
+     "title": "Putuskan revisi RPM 2–5 berbasis PID"
+    }
+   ]
+  },
+  {
+   "area": "Arsip",
+   "items": [
+    {
+     "date": null,
+     "detail": "Folder 'Des Erita Fenti' yang masuk HomeBase berisi dokumen Keamanan Digital, bukan arsip sertifikat; arsip 32 sertifikat belum terkonfirmasi pindah.",
+     "request": "Pindahkan folder sertifikat ke HomeBase.",
+     "source": "https://drive.google.com/drive/folders/1aq_IzAXp7OS1RzAeng9S7AKk4X9vJ5HV",
+     "status": "needs_you",
+     "summary": "Pindahkan folder arsip 32 sertifikat ke HomeBase.",
+     "title": "Pindahkan folder sertifikat ke HomeBase"
+    }
+   ]
+  },
+  {
+   "area": "Platform K12",
+   "items": [
+    {
+     "date": null,
+     "detail": "P1–P5 live di produksi; tersisa P6 (pasang VPS + gladi) dan uji klik akun admin sekolah asli; alamat VPS, cara masuk, dan subdomain diminta nanti.",
+     "request": "Berikan akses VPS dan subdomain untuk P6.",
+     "source": "https://platform-k12.vercel.app",
+     "status": "needs_you",
+     "summary": "Uji klik admin sekolah asli dan gladi VPS (P6).",
+     "title": "Uji klik admin & gladi VPS (P6)"
+    }
+   ]
+  },
+  {
+   "area": "Perangkat",
+   "items": [
+    {
+     "date": null,
+     "detail": "Empat pilihan sudah dipaparkan 26 Nov (FydeOS, Waydroid di Zorin, Bliss OS, Brunch + ChromeOS); ChromeOS Flex dicoret karena tak dukung Play Store. Panduan instalasi disiapkan sesudah Gan memilih.",
+     "request": "Pilih satu opsi OS.",
+     "source": null,
+     "status": "needs_you",
+     "summary": "Pilih satu OS laptop dengan Play Store dari 4 pilihan.",
+     "title": "Pilih OS laptop dengan Play Store"
+    }
+   ]
+  },
+  {
+   "area": "Lab Komputer",
+   "items": [
+    {
+     "date": null,
+     "detail": "Panduan Proxmox, IIAB, dan Zorin sudah siap; langkah langsung pertama adalah boot dan instalasi Proxmox di HP ProLiant Gen10.",
+     "request": "Boot Proxmox di sekolah.",
+     "source": null,
+     "status": "waiting",
+     "summary": "Boot Proxmox di sekolah (sudah terlambat).",
+     "title": "Boot Proxmox di sekolah"
+    }
+   ]
+  },
+  {
+   "area": "Rapor",
+   "items": [
+    {
+     "date": null,
+     "detail": "Leger kini berhenti di kolom K; VLOOKUP CETAKAN menunjuk kolom yang dihapus sehingga PJOK, Informatika, Prakarya, B. Sunda, ASTS karakter, dan kehadiran error atau kosong.",
+     "request": "Perbaiki rumus CETAKAN bila diminta.",
+     "source": null,
+     "status": "watching",
+     "summary": "Sesuaikan rumus CETAKAN ASTS setelah kolom L–AD dihapus.",
+     "title": "Sesuaikan rumus CETAKAN ASTS"
+    }
+   ]
+  }
+ ],
+ "modules": {
+  "basics": true,
+  "comingUp": true,
+  "forYou": true,
+  "pause": true,
+  "shared": true
+ },
+ "notes": "Refresh pagi 3 Des: ASAS hari ke-2 hari ini (B. Inggris, PP, SENBUD) dengan versi longgar v3-2026-12-02 hanya untuk HP gagal pinning; LinkForm ke-33 sesi terverifikasi lengkap 2 Des 19:44; DurasiMenit Informatika kini 120 vs setelan 60 pada 26 Nov, belum diubah. Blangko putaran 18: 251/288, tenggat 40 tugas IF 26-27 hari ini 23:59 WIB. Kalender tidak terhubung.",
+ "profile": {
+  "dateLine": "Kamis, 3 Desember 2026",
+  "firstName": "Gan"
+ },
+ "run": "2026-12-03 07:00 WIB (refresh pagi, data saja)",
+ "shared": [],
+ "updatedAt": "Kamis, 3 Desember 2026, 07:00 WIB"
+}
+</script>
+
+    <div class="page" id="page"></div>
+    <div class="scrim" id="scrim" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ---------- icons (24px viewBox, line only, 1.65 stroke) ---------- */
+      function ic(paths, size){
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+      }
+      var ICONS = {
+        sliders: '<path d="M4 7.5h9"/><path d="M17.5 7.5H20"/><circle cx="15.2" cy="7.5" r="2.1"/><path d="M4 16.5h3.5"/><path d="M12 16.5h8"/><circle cx="9.7" cy="16.5" r="2.1"/>',
+        clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+        search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+        x: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+        chevR: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+        arrowR: '<path d="M4 12h15"/><path d="M13.5 6l6 6-6 6"/>',
+        check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        bang: '<path d="M12 6.5v6"/><path d="M12 16.8v.4"/>',
+        arc: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/>',
+        eye: '<path d="M3 12c2.5-4.2 5.6-6.3 9-6.3S18.5 7.8 21 12c-2.5 4.2-5.6 6.3-9 6.3S5.5 16.2 3 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+        pause: '<path d="M9.5 5.5v13"/><path d="M14.5 5.5v13"/>',
+        ext: '<path d="M9 5.5H6a1.5 1.5 0 0 0-1.5 1.5v11A1.5 1.5 0 0 0 6 19.5h11a1.5 1.5 0 0 0 1.5-1.5v-3"/><path d="M14 4.5h5.5V10"/><path d="M19.2 4.8L11 13"/>',
+        cal: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16"/><path d="M8.5 3.5v4"/><path d="M15.5 3.5v4"/>',
+        users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.9a3.2 3.2 0 0 1 0 5.7"/><path d="M17.8 15.3c1.6.7 2.5 2 2.8 4.2"/>',
+        grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+        bag: '<path d="M5.5 8h13l-1 11a2 2 0 0 1-2 1.8h-7A2 2 0 0 1 6.5 19L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
+        layers: '<path d="M12 4l9 4.8-9 4.8-9-4.8L12 4Z"/><path d="M4.5 13.5L12 17.5l7.5-4"/>',
+        clip: '<rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9.5 5V4a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 4v1"/><path d="M9 13.5l2 2 4-4.5"/>',
+        book: '<path d="M12 6.5C10.2 5 7.8 4.3 4.5 4.5v14c3.3-.2 5.7.5 7.5 2 1.8-1.5 4.2-2.2 7.5-2v-14c-3.3-.2-5.7.5-7.5 2Z"/><path d="M12 6.5v14"/>',
+        monitor: '<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M9.5 20.5h5"/><path d="M12 16.5v4"/>',
+        file: '<path d="M6 3.5h8L19 8.5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M13.5 3.5v5.5H19"/><path d="M8.5 13h7"/><path d="M8.5 16.5h5"/>'
+      };
+      var AREA_ICONS = ["layers", "clip", "book", "monitor", "file"];
+      var TINTS = ["blue", "green", "peach", "purple"];
+      var STATUS = {
+        needs_you:   { label: "Needs you",   icon: "bang" },
+        in_progress: { label: "In progress", icon: "arc" },
+        watching:    { label: "Watching",    icon: "eye" },
+        waiting:     { label: "Waiting",     icon: "pause" }
+      };
+      var STATUS_ORDER = ["needs_you", "in_progress", "watching", "waiting"];
+
+      function esc(s){
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function safeUrl(u){
+        return (typeof u === "string" && /^https:\/\//i.test(u)) ? u : null;
+      }
+      function store(key, val){
+        try {
+          if (val === undefined) { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch(e){ return null; }
+      }
+
+      /* ---------- load data ---------- */
+      var data = null;
+      try {
+        data = JSON.parse(document.getElementById("dash-data").textContent);
+        if (!data || !Array.isArray(data.groups)) throw new Error("bad data");
+      } catch(e){
+        document.getElementById("page").innerHTML =
+          '<div class="error-box">This dashboard snapshot could not be read. Ask Muse to rebuild it from valid dashboard data.</div>';
+        return;
+      }
+
+      var profile = data.profile || {};
+      var firstName = (typeof profile.firstName === "string" && profile.firstName.trim()) ? profile.firstName.trim() : null;
+      document.title = firstName ? firstName + "'s Muse Dash" : "Your Muse Dash";
+
+      /* ---------- prefs (display choices only) ---------- */
+      var PREF_KEY = "muse-dash-prefs-v1";
+      var defaultModules = {
+        forYou: !!(data.modules && data.modules.forYou),
+        comingUp: !!(data.modules && data.modules.comingUp),
+        basics: !!(data.modules && data.modules.basics),
+        shared: !!(data.modules && data.modules.shared),
+        pause: !!(data.modules && data.modules.pause)
+      };
+      var savedPrefs = store(PREF_KEY);
+      var prefs = {
+        density: (savedPrefs && savedPrefs.density === "compact") ? "compact" : "comfortable",
+        modules: Object.assign({}, defaultModules, (savedPrefs && savedPrefs.modules) || {})
+      };
+      function savePrefs(){ store(PREF_KEY, prefs); }
+
+      var state = { filter: "all", query: "" };
+
+      /* ---------- derived data ---------- */
+      var allItems = [];
+      data.groups.forEach(function(g){
+        (g.items || []).forEach(function(it){ allItems.push({ area: g.area, item: it }); });
+      });
+      var total = allItems.length;
+      function countBy(status){ return allItems.filter(function(x){ return x.item.status === status; }).length; }
+      var needsItems = allItems.filter(function(x){ return x.item.status === "needs_you"; });
+
+      function statusPill(status){
+        var s = STATUS[status] || STATUS.watching;
+        return '<span class="status st-' + esc(status) + '">' + ic(ICONS[s.icon]) + esc(s.label) + '</span>';
+      }
+      function dateText(d){ return d ? String(d) : "No date set"; }
+
+      /* ---------- page skeleton ---------- */
+      var page = document.getElementById("page");
+      var titleText = firstName ? firstName + "'s Muse Dash" : "Your Muse Dash";
+      page.innerHTML =
+        '<div class="topbar"><button class="btn" id="customizeBtn" type="button">' + ic(ICONS.sliders) +
+          '<span class="customize-label">Customize</span></button></div>' +
+        '<p class="date-line">' + esc(profile.dateLine || "") + '</p>' +
+        '<h1 class="title">' + esc(titleText) + '</h1>' +
+        '<p class="tagline">everything your Muse is doing for you today</p>' +
+        '<p class="updated">' + ic(ICONS.clock) + '<span>Updated ' + esc(data.updatedAt || "") + '</span></p>' +
+        '<div class="layout" id="layout">' +
+          '<main id="mainCol"></main>' +
+          '<aside class="rail" id="rail"></aside>' +
+        '</div>' +
+        '<footer><span>Built for ' + esc(firstName || "you") + '</span>' +
+        '<span>A snapshot of your day · Updates when Muse republishes</span></footer>';
+
+      var mainCol = document.getElementById("mainCol");
+      var rail = document.getElementById("rail");
+      var layout = document.getElementById("layout");
+
+      /* ---------- main column ---------- */
+      function bannerHTML(){
+        if (needsItems.length){
+          var n = needsItems.length;
+          var head = n === 1 ? "One thing needs your attention" : n + " things need your attention";
+          var sub = esc(needsItems[0].item.title);
+          if (needsItems[1]) sub += " · " + esc(needsItems[1].item.title);
+          if (n > 2) sub += " · +" + (n - 2) + " more";
+          return '<section class="banner"><div class="banner-icon" aria-hidden="true">!</div>' +
+            '<div class="banner-text"><p class="banner-head">' + head + '</p>' +
+            '<p class="banner-sub">' + sub + '</p></div>' +
+            '<button class="btn" id="reviewBtn" type="button">Review ' + n + ' ' + ic(ICONS.arrowR) + '</button></section>';
+        }
+        return '<section class="banner clear"><div class="banner-icon" aria-hidden="true">' + ic(ICONS.check) + '</div>' +
+          '<div class="banner-text"><p class="banner-head">A little room to breathe</p>' +
+          '<p class="banner-sub">No items need your input in this snapshot.</p></div></section>';
+      }
+
+      function pillsHTML(){
+        var h = '<button class="pill' + (state.filter === "all" ? " active" : "") + '" type="button" data-filter="all">All <span class="count">' + total + '</span></button>';
+        STATUS_ORDER.forEach(function(st){
+          var c = countBy(st);
+          if (!c) return;
+          h += '<button class="pill' + (state.filter === st ? " active" : "") + '" type="button" data-filter="' + st + '">' +
+               esc(STATUS[st].label) + ' <span class="count">' + c + '</span></button>';
+        });
+        return h;
+      }
+
+      function itemMatches(area, it){
+        if (state.filter !== "all" && it.status !== state.filter) return false;
+        if (state.query){
+          var q = state.query.toLowerCase();
+          var hay = (area + " " + (it.title||"") + " " + (it.summary||"") + " " + (it.detail||"")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function groupsHTML(){
+        var anyVisible = false;
+        var h = '<div class="groups">';
+        data.groups.forEach(function(g, gi){
+          var items = (g.items || []).filter(function(it){ return itemMatches(g.area, it); });
+          if (!items.length) return;
+          anyVisible = true;
+          var tint = TINTS[gi % TINTS.length];
+          var icon = AREA_ICONS[gi % AREA_ICONS.length];
+          h += '<section class="group-card"><div class="group-head">' +
+            '<span class="area-icon tint-' + tint + '">' + ic(ICONS[icon]) + '</span>' +
+            '<span class="area-name">' + esc(g.area) + '</span>' +
+            '<span class="area-count tint-' + tint + '">' + (g.items || []).length + '</span></div>';
+          items.forEach(function(it){
+            var idx = allItems.findIndex(function(x){ return x.item === it; });
+            h += '<button class="item-row" type="button" data-item="' + idx + '">' +
+              '<span class="row-top"><span class="row-title">' + esc(it.title) + '</span>' +
+              '<span class="row-chev">' + ic(ICONS.chevR) + '</span></span>' +
+              '<span class="row-summary" style="display:block">' + esc(it.summary) + '</span>' +
+              '<span class="row-meta" style="display:flex">' + statusPill(it.status) +
+              '<span class="row-date">' + esc(dateText(it.date)) + '</span></span></button>';
+          });
+          if (g.note) h += '<p class="group-note">' + esc(g.note) + '</p>';
+          h += '</section>';
+        });
+        h += '</div>';
+        if (!anyVisible){
+          h = '<div class="empty-view"><h3>Nothing in this view.</h3>' +
+            (total === 0 ? '<p>New user dash</p>' : '<p>No tracked items match this filter or search.</p>') +
+            '<button class="btn" id="showAllBtn" type="button">Show everything</button></div>';
+        }
+        return h;
+      }
+
+      function basicsHTML(){
+        if (!prefs.modules.basics || !Array.isArray(data.basics) || !data.basics.length) return "";
+        var h = '<div class="basics"><span class="basics-label">Today at a glance</span>';
+        data.basics.forEach(function(b){
+          h += '<span class="chip">' + (b.icon && ICONS[b.icon] ? ic(ICONS[b.icon]) : ic(ICONS.clock)) + esc(b.text || "") + '</span>';
+        });
+        return h + '</div>';
+      }
+
+      function renderMain(){
+        mainCol.innerHTML =
+          '<h2 class="section-head">Here\'s what I\'m doing</h2>' +
+          '<p class="section-sub">' + total + ' things I\'m keeping track of for you.</p>' +
+          bannerHTML() +
+          '<div class="filters"><div class="pills" id="pills">' + pillsHTML() + '</div>' +
+          '<div class="search-wrap" id="searchWrap"><input id="searchInput" type="text" placeholder="Find something I\'m tracking…" value="' + esc(state.query) + '" aria-label="Search tracked items">' +
+          '<button class="search-close" id="searchClose" type="button" aria-label="Close search">' + ic(ICONS.x) + '</button></div>' +
+          '<button class="icon-btn" id="searchBtn" type="button" aria-label="Search">' + ic(ICONS.search) + '</button></div>' +
+          '<div id="groupsSlot">' + groupsHTML() + '</div>' +
+          basicsHTML();
+        wireMain();
+      }
+
+      function refreshGroups(){
+        var slot = document.getElementById("groupsSlot");
+        if (slot) slot.innerHTML = groupsHTML();
+        var pills = document.getElementById("pills");
+        if (pills) { pills.innerHTML = pillsHTML(); wirePills(); }
+        wireGroupButtons();
+      }
+
+      function wirePills(){
+        Array.prototype.forEach.call(document.querySelectorAll("#pills .pill"), function(p){
+          p.addEventListener("click", function(){
+            state.filter = p.getAttribute("data-filter");
+            refreshGroups();
+          });
+        });
+      }
+      function wireGroupButtons(){
+        Array.prototype.forEach.call(mainCol.querySelectorAll("[data-item]"), function(btn){
+          btn.addEventListener("click", function(){
+            var entry = allItems[Number(btn.getAttribute("data-item"))];
+            if (entry) openItemDialog(entry.area, entry.item);
+          });
+        });
+        var showAll = document.getElementById("showAllBtn");
+        if (showAll) showAll.addEventListener("click", function(){
+          state.filter = "all"; state.query = "";
+          var inp = document.getElementById("searchInput"); if (inp) inp.value = "";
+          refreshGroups();
+        });
+      }
+      function wireMain(){
+        var rb = document.getElementById("reviewBtn");
+        if (rb) rb.addEventListener("click", function(){
+          state.filter = "needs_you"; refreshGroups();
+          var f = document.querySelector(".filters"); if (f) f.scrollIntoView({ block: "nearest" });
+        });
+        wirePills(); wireGroupButtons();
+        var sBtn = document.getElementById("searchBtn");
+        var sWrap = document.getElementById("searchWrap");
+        var sInput = document.getElementById("searchInput");
+        var pills = document.getElementById("pills");
+        if (state.query) { sWrap.classList.add("open"); pills.style.display = "none"; sBtn.style.display = "none"; }
+        sBtn.addEventListener("click", function(){
+          sWrap.classList.add("open"); pills.style.display = "none"; sBtn.style.display = "none";
+          sInput.focus();
+        });
+        document.getElementById("searchClose").addEventListener("click", function(){
+          state.query = ""; sInput.value = "";
+          sWrap.classList.remove("open"); pills.style.display = ""; sBtn.style.display = "";
+          refreshGroups();
+        });
+        sInput.addEventListener("input", function(){
+          state.query = sInput.value.trim();
+          var slot = document.getElementById("groupsSlot");
+          if (slot) { slot.innerHTML = groupsHTML(); wireGroupButtons(); }
+        });
+      }
+
+      /* ---------- right rail ---------- */
+      function forYouHTML(){
+        if (!prefs.modules.forYou || !Array.isArray(data.forYou) || !data.forYou.length) return "";
+        var h = '<section class="rail-section"><div class="rail-head"><h2>For you</h2><span>A little of your world</span></div>';
+        data.forYou.forEach(function(f, i){
+          if (f.kind === "score"){
+            h += '<button class="fy-card-btn score-card" type="button" data-foryou="' + i + '">' +
+              '<span class="fy-kicker">' + esc(f.kicker || "") + '</span>' +
+              '<span class="score-teams"><span class="score-team"><span class="score-crest">' + esc(f.homeShort || "") + '</span><span class="nm">' + esc(f.homeTeam || "") + '</span></span>' +
+              '<span class="score-mid">' + esc(f.score || "") + '</span>' +
+              '<span class="score-team"><span class="score-crest">' + esc(f.awayShort || "") + '</span><span class="nm">' + esc(f.awayTeam || "") + '</span></span></span>' +
+              '<span class="fy-foot"><span>' + esc(f.source || "Personal update") + '</span><span>' + esc(f.updated || "") + '</span></span></button>';
+          } else {
+            h += '<button class="fy-card-btn rail-card" type="button" data-foryou="' + i + '" style="margin-bottom:14px">' +
+              '<span class="fy-kicker">' + esc(f.kicker || "") + ic(ICONS.bag) + '</span>' +
+              '<span class="fy-headline" style="display:block">' + esc(f.headline || "") + '</span>' +
+              '<span class="fy-summary" style="display:block">' + esc(f.summary || "") + '</span>';
+            if (Array.isArray(f.metrics) && f.metrics.length){
+              h += '<span class="fy-metrics" style="display:flex">';
+              f.metrics.slice(0, 3).forEach(function(m){
+                h += '<span class="fy-metric"><span class="v" style="display:block">' + esc(m.value) + '</span><span class="l">' + esc(m.label) + '</span></span>';
+              });
+              h += '</span>';
+            }
+            h += '<span class="fy-foot" style="display:flex"><span>' + esc(f.source || "Personal update") + '</span><span>' + esc(f.updated || "") + '</span></span></button>';
+          }
+        });
+        return h + '</section>';
+      }
+
+      function comingUpHTML(){
+        if (!prefs.modules.comingUp) return "";
+        var ag = data.agenda || { today: [], later: [] };
+        var h = '<section class="rail-section"><div class="rail-card"><h2>Coming up ' + ic(ICONS.cal) + '</h2>';
+        h += '<p class="agenda-day">' + esc(profile.dateLine || "") + '</p>';
+        if (Array.isArray(ag.today) && ag.today.length){
+          ag.today.forEach(function(ev){
+            var parts = String(ev.time || "").split(" ");
+            h += '<div class="event-today"><div class="event-time">' + esc(parts[0] || "") +
+              (parts[1] ? '<small>' + esc(parts.slice(1).join(" ")) + '</small>' : "") +
+              '</div><div class="event-line"></div><div class="event-body">' +
+              '<div class="event-title">' + esc(ev.title || "") + '</div>' +
+              '<div class="event-detail">' + esc(ev.detail || "") + '</div></div></div>';
+          });
+        } else {
+          h += '<p class="agenda-empty">No events listed for today.</p>';
+        }
+        if (Array.isArray(ag.later)){
+          ag.later.forEach(function(ev){
+            h += '<div class="event-later"><div class="date-tile"><span class="m">' + esc(ev.month || "") + '</span><span class="d">' + esc(ev.day || "") + '</span></div>' +
+              '<div class="event-body"><div class="event-title">' + esc(ev.title || "") + '</div>' +
+              '<div class="event-detail">' + esc(ev.detail || "") + '</div></div></div>';
+          });
+        }
+        return h + '</div></section>';
+      }
+
+      function sharedHTML(){
+        if (!prefs.modules.shared) return "";
+        var h = '<section class="rail-section"><div class="rail-card"><h2>Shared with you ' + ic(ICONS.users) + '</h2>';
+        if (Array.isArray(data.shared) && data.shared.length){
+          data.shared.forEach(function(s){
+            h += '<div class="shared-row"><span class="shared-ava">' + esc((s.title || "?").charAt(0)) + '</span>' +
+              '<span><span class="t" style="display:block">' + esc(s.title || "") + '</span>' +
+              '<span class="s">' + esc(s.detail || "") + '</span></span></div>';
+          });
+        } else {
+          h += '<p class="shared-empty">Spaces shared with you can appear here.</p>';
+        }
+        return h + '</div></section>';
+      }
+
+      function cwNumbers(){
+        var nums = {}, n = 0;
+        for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++){
+          if (r === 0 || c === 0){ n++; nums[r + "," + c] = n; }
+        }
+        return nums;
+      }
+      function pauseHTML(){
+        if (!prefs.modules.pause || !data.crossword || !Array.isArray(data.crossword.rows)) return "";
+        var nums = cwNumbers();
+        var shaded = { "0,0":1, "0,3":1, "1,2":1, "2,1":1, "3,0":1, "3,3":1 };
+        var h = '<section class="rail-section"><div class="pause-card"><h2>A small pause ' + ic(ICONS.grid) + '</h2>' +
+          '<div class="cw-preview-wrap"><div class="cw-preview" aria-hidden="true">';
+        for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++){
+          var key = r + "," + c;
+          h += '<span class="cell' + (shaded[key] ? " shaded" : "") + '">' +
+            (nums[key] ? '<span class="n">' + nums[key] + '</span>' : "") + '</span>';
+        }
+        h += '</div></div><div class="pause-foot"><span>4 × 4 · A minute for you</span>' +
+          '<button class="btn btn-ink" id="playBtn" type="button">Play ' + ic(ICONS.arrowR) + '</button></div></div></section>';
+        return h;
+      }
+
+      function renderRail(){
+        rail.innerHTML = forYouHTML() + comingUpHTML() + sharedHTML() + pauseHTML();
+        layout.classList.toggle("no-rail", rail.innerHTML.trim() === "");
+        rail.style.display = rail.innerHTML.trim() === "" ? "none" : "";
+        var pb = document.getElementById("playBtn");
+        if (pb) pb.addEventListener("click", openCrossword);
+        Array.prototype.forEach.call(rail.querySelectorAll("[data-foryou]"), function(btn){
+          btn.addEventListener("click", function(){
+            var f = data.forYou[Number(btn.getAttribute("data-foryou"))];
+            if (f) openItemDialog(f.kicker || "For you", {
+              title: f.headline || f.kicker || "", summary: f.summary || "",
+              status: f.status || null, date: f.date || null,
+              detail: f.detail || f.summary || "", request: f.request || "", source: f.sourceUrl || null
+            });
+          });
+        });
+      }
+
+      /* ---------- dialog plumbing ---------- */
+      var scrim = document.getElementById("scrim");
+      var dialog = document.getElementById("dialog");
+      var lastFocus = null;
+      function openDialog(html){
+        lastFocus = document.activeElement;
+        dialog.innerHTML = html;
+        scrim.hidden = false;
+        document.body.style.overflow = "hidden";
+        var x = dialog.querySelector(".dialog-close");
+        if (x) x.focus();
+      }
+      function closeDialog(){
+        scrim.hidden = true;
+        dialog.innerHTML = "";
+        document.body.style.overflow = "";
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      scrim.addEventListener("click", function(e){ if (e.target === scrim) closeDialog(); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !scrim.hidden) closeDialog(); });
+
+      var toastTimer = null;
+      function toast(msg){
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+      }
+      function copyText(text){
+        function done(){ toast("Copied. Paste it into Muse to continue."); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+        } else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch(e){}
+          document.body.removeChild(ta); done();
+        }
+      }
+
+      /* ---------- item detail dialog ---------- */
+      function openItemDialog(area, it){
+        var url = safeUrl(it.source);
+        var h = '<button class="dialog-close" type="button" aria-label="Close">' + ic(ICONS.x) + '</button>' +
+          '<p class="d-label">' + esc(area) + '</p>' +
+          '<h2 class="d-title">' + esc(it.title) + '</h2>' +
+          '<p class="d-summary">' + esc(it.summary) + '</p>' +
+          '<div class="d-meta">' + (it.status ? statusPill(it.status) : "") +
+          '<span class="d-date">Date · ' + esc(dateText(it.date)) + '</span></div>' +
+          '<div class="d-sec"><h3>The details</h3><p>' + esc(it.detail || "") + '</p></div>';
+        if (url){
+          var host = url.replace(/^https:\/\//, "").split("/")[0];
+          h += '<div class="d-sec d-source"><h3>Source</h3><p><a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+            esc(host) + ' ' + ic(ICONS.ext) + '</a></p></div>';
+        }
+        if (it.request){
+          h += '<div class="d-sec"><h3>Continue with Muse</h3>' +
+            '<textarea class="d-request" id="dRequest" readonly>' + esc(it.request) + '</textarea>' +
+            '<div class="d-actions"><button class="btn btn-primary" id="copyBtn" type="button">Copy request</button>' +
+            '<span class="d-hint">Copy this request, then paste it into your Muse chat.</span></div></div>';
+        }
+        openDialog(h);
+        dialog.querySelector(".dialog-close").addEventListener("click", closeDialog);
+        var cb = document.getElementById("copyBtn");
+        if (cb) cb.addEventListener("click", function(){ copyText(it.request || ""); });
+      }
+
+      /* ---------- customize dialog ---------- */
+      var MODULE_LABELS = [
+        ["forYou", "For you"], ["comingUp", "Coming up"], ["basics", "Today at a glance"],
+        ["shared", "Shared with you"], ["pause", "A small pause"]
+      ];
+      function openCustomize(){
+        var h = '<button class="dialog-close" type="button" aria-label="Close">' + ic(ICONS.x) + '</button>' +
+          '<p class="d-label">Make room for your day</p>' +
+          '<h2 class="d-title">A dashboard that fits you.</h2>' +
+          '<div class="d-sec" style="border-top:none;padding-top:6px;margin-top:6px"><h3>Layout</h3>' +
+          '<div class="seg" role="group" aria-label="Layout density">' +
+          '<button type="button" data-density="comfortable" class="' + (prefs.density === "comfortable" ? "active" : "") + '">Comfortable</button>' +
+          '<button type="button" data-density="compact" class="' + (prefs.density === "compact" ? "active" : "") + '">Compact</button></div></div>' +
+          '<div class="d-sec"><h3>Sections</h3>';
+        MODULE_LABELS.forEach(function(pair){
+          h += '<div class="switch-row"><span class="lbl">' + pair[1] + '</span>' +
+            '<button class="switch" type="button" role="switch" data-module="' + pair[0] + '" aria-checked="' + (prefs.modules[pair[0]] ? "true" : "false") + '" aria-label="' + pair[1] + '"></button></div>';
+        });
+        h += '</div><div class="dialog-foot"><button class="btn" id="resetLayout" type="button">Reset layout</button>' +
+          '<button class="btn btn-primary" id="customDone" type="button">Done</button></div>';
+        openDialog(h);
+        dialog.querySelector(".dialog-close").addEventListener("click", closeDialog);
+        document.getElementById("customDone").addEventListener("click", closeDialog);
+        Array.prototype.forEach.call(dialog.querySelectorAll("[data-density]"), function(b){
+          b.addEventListener("click", function(){
+            prefs.density = b.getAttribute("data-density");
+            savePrefs(); applyDensity();
+            Array.prototype.forEach.call(dialog.querySelectorAll("[data-density]"), function(x){
+              x.classList.toggle("active", x === b);
+            });
+          });
+        });
+        Array.prototype.forEach.call(dialog.querySelectorAll("[data-module]"), function(sw){
+          sw.addEventListener("click", function(){
+            var key = sw.getAttribute("data-module");
+            prefs.modules[key] = !prefs.modules[key];
+            sw.setAttribute("aria-checked", prefs.modules[key] ? "true" : "false");
+            savePrefs(); renderRail(); renderMain();
+          });
+        });
+        document.getElementById("resetLayout").addEventListener("click", function(){
+          prefs = { density: "comfortable", modules: Object.assign({}, defaultModules) };
+          savePrefs(); applyDensity(); renderRail(); renderMain(); openCustomize();
+        });
+      }
+      function applyDensity(){ document.body.classList.toggle("compact", prefs.density === "compact"); }
+
+      /* ---------- crossword ---------- */
+      var CW_KEY = "muse-dash-crossword-v1";
+      var cw = data.crossword || { rows: [], across: {}, down: {} };
+      var letters = store(CW_KEY);
+      if (!Array.isArray(letters) || letters.length !== 16) letters = Array(16).fill("");
+      var cwLine = { type: "across", index: 0 };
+
+      function openCrossword(){
+        var nums = cwNumbers();
+        var h = '<button class="dialog-close" type="button" aria-label="Close">' + ic(ICONS.x) + '</button>' +
+          '<p class="d-label">A small pause</p>' +
+          '<h2 class="d-title">Mini crossword</h2>' +
+          '<div class="cw-layout"><div class="cw-grid" id="cwGrid">';
+        for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++){
+          var i = r * 4 + c, key = r + "," + c;
+          h += '<span class="cw-cell" data-r="' + r + '" data-c="' + c + '">' +
+            (nums[key] ? '<span class="n">' + nums[key] + '</span>' : "") +
+            '<input type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i="' + i + '" value="' + esc(letters[i]) + '" aria-label="Row ' + (r + 1) + ' column ' + (c + 1) + '"></span>';
+        }
+        h += '</div><div class="cw-clues"><h4>Across</h4>';
+        var acrossNums = [1, 5, 6, 7];
+        for (var a = 0; a < 4; a++){
+          h += '<button class="clue" type="button" data-clue-type="across" data-clue-index="' + a + '"><span class="num">' + acrossNums[a] + '</span><span>' + esc(cw.across[String(a + 1)] || "") + '</span></button>';
+        }
+        h += '<h4 class="mt">Down</h4>';
+        for (var d = 0; d < 4; d++){
+          h += '<button class="clue" type="button" data-clue-type="down" data-clue-index="' + d + '"><span class="num">' + (d + 1) + '</span><span>' + esc(cw.down[String(d + 1)] || "") + '</span></button>';
+        }
+        h += '</div></div>' +
+          '<p class="cw-status" id="cwStatus"></p>' +
+          '<div class="cw-actions"><button class="btn btn-primary" id="cwCheck" type="button">Check answers</button>' +
+          '<button class="btn" id="cwClear" type="button">Clear puzzle</button></div>';
+        openDialog(h);
+        dialog.querySelector(".dialog-close").addEventListener("click", closeDialog);
+
+        var inputs = Array.prototype.slice.call(dialog.querySelectorAll(".cw-cell input"));
+        function paint(){
+          inputs.forEach(function(inp){
+            var cell = inp.parentNode;
+            var r = Number(cell.getAttribute("data-r")), c = Number(cell.getAttribute("data-c"));
+            var inLine = cwLine.type === "across" ? r === cwLine.index : c === cwLine.index;
+            cell.classList.toggle("hl", inLine);
+          });
+          Array.prototype.forEach.call(dialog.querySelectorAll(".clue"), function(cl){
+            cl.classList.toggle("active",
+              cl.getAttribute("data-clue-type") === cwLine.type &&
+              Number(cl.getAttribute("data-clue-index")) === cwLine.index);
+          });
+        }
+        function focusCell(r, c){
+          var inp = inputs[r * 4 + c];
+          if (inp){ inp.focus(); inp.select(); }
+          inputs.forEach(function(x){ x.parentNode.classList.toggle("active", x === inp); });
+        }
+        function setLine(type, index, focusFirst){
+          cwLine = { type: type, index: index };
+          paint();
+          if (focusFirst) focusCell(type === "across" ? index : 0, type === "across" ? 0 : index);
+        }
+        inputs.forEach(function(inp){
+          inp.addEventListener("focus", function(){
+            var cell = inp.parentNode;
+            var r = Number(cell.getAttribute("data-r")), c = Number(cell.getAttribute("data-c"));
+            if (cwLine.type === "across" && r !== cwLine.index) cwLine = { type: "across", index: r };
+            if (cwLine.type === "down" && c !== cwLine.index) cwLine = { type: "down", index: c };
+            paint();
+            inputs.forEach(function(x){ x.parentNode.classList.toggle("active", x === inp); });
+          });
+          inp.addEventListener("click", function(){
+            var cell = inp.parentNode;
+            var r = Number(cell.getAttribute("data-r")), c = Number(cell.getAttribute("data-c"));
+            var inLine = cwLine.type === "across" ? r === cwLine.index : c === cwLine.index;
+            if (!inLine) setLine(cwLine.type, cwLine.type === "across" ? r : c, false);
+          });
+          inp.addEventListener("input", function(){
+            var i = Number(inp.getAttribute("data-i"));
+            var v = inp.value.toUpperCase().replace(/[^A-Z]/g, "");
+            inp.value = v; letters[i] = v;
+            inp.parentNode.classList.remove("wrong");
+            store(CW_KEY, letters);
+            document.getElementById("cwStatus").textContent = "";
+            if (v){
+              var cell = inp.parentNode;
+              var r = Number(cell.getAttribute("data-r")), c = Number(cell.getAttribute("data-c"));
+              if (cwLine.type === "across" && c < 3) focusCell(r, c + 1);
+              else if (cwLine.type === "down" && r < 3) focusCell(r + 1, c);
+            }
+          });
+          inp.addEventListener("keydown", function(e){
+            var cell = inp.parentNode;
+            var r = Number(cell.getAttribute("data-r")), c = Number(cell.getAttribute("data-c"));
+            if (e.key === "Backspace" && !inp.value){
+              e.preventDefault();
+              if (cwLine.type === "across" && c > 0) focusCell(r, c - 1);
+              else if (cwLine.type === "down" && r > 0) focusCell(r - 1, c);
+            }
+            if (e.key === "ArrowRight" && c < 3){ e.preventDefault(); setLine("across", r, false); focusCell(r, c + 1); }
+            if (e.key === "ArrowLeft" && c > 0){ e.preventDefault(); setLine("across", r, false); focusCell(r, c - 1); }
+            if (e.key === "ArrowDown" && r < 3){ e.preventDefault(); setLine("down", c, false); focusCell(r + 1, c); }
+            if (e.key === "ArrowUp" && r > 0){ e.preventDefault(); setLine("down", c, false); focusCell(r - 1, c); }
+          });
+        });
+        Array.prototype.forEach.call(dialog.querySelectorAll(".clue"), function(cl){
+          cl.addEventListener("click", function(){
+            setLine(cl.getAttribute("data-clue-type"), Number(cl.getAttribute("data-clue-index")), true);
+          });
+        });
+        document.getElementById("cwCheck").addEventListener("click", function(){
+          var wrong = 0, filled = 0;
+          inputs.forEach(function(inp){
+            var i = Number(inp.getAttribute("data-i"));
+            var r = Math.floor(i / 4), c = i % 4;
+            var sol = (cw.rows[r] || "").charAt(c);
+            inp.parentNode.classList.remove("wrong");
+            if (letters[i]){ filled++; if (letters[i] !== sol){ wrong++; inp.parentNode.classList.add("wrong"); } }
+          });
+          var st = document.getElementById("cwStatus");
+          if (filled === 16 && wrong === 0) st.textContent = "Every letter checks out. Nicely done.";
+          else if (wrong > 0) st.textContent = wrong + (wrong === 1 ? " letter doesn't" : " letters don't") + " match yet — the highlighted cells need another look.";
+          else st.textContent = "So far, so good — " + filled + " of 16 letters in, none wrong.";
+        });
+        document.getElementById("cwClear").addEventListener("click", function(){
+          letters = Array(16).fill("");
+          store(CW_KEY, letters);
+          inputs.forEach(function(inp){ inp.value = ""; inp.parentNode.classList.remove("wrong"); });
+          document.getElementById("cwStatus").textContent = "";
+          focusCell(0, 0);
+        });
+        paint();
+      }
+
+      /* ---------- init ---------- */
+      applyDensity();
+      renderMain();
+      renderRail();
+      document.getElementById("customizeBtn").addEventListener("click", openCustomize);
+    })();
+    </script>
+  </body>
+</html>

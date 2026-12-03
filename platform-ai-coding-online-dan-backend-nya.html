@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Platform AI Coding Online dan Backend-nya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f1; --surface:#ffffff; --surface2:#eef1ee; --ink:#13201b; --muted:#5b6d65; --line:#d9e0db;
+  --teal:#0f766e; --teal-bg:#e0f2ef; --blue:#1d4ed8; --blue-bg:#e3ebfd; --amber:#b45309; --amber-bg:#fef0d7;
+  --gray:#5b6470; --gray-bg:#e8eaed; --red:#b42318; --red-bg:#fdecea; --radius:14px;
+  --shadow:0 1px 2px rgba(19,32,27,.05),0 8px 24px rgba(19,32,27,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1512; --surface:#17211c; --surface2:#1e2a24; --ink:#e9f0ec; --muted:#9db0a6; --line:#2c3a34;
+    --teal:#2dd4bf; --teal-bg:#12332e; --blue:#93b8ff; --blue-bg:#1a2c52; --amber:#fbbf24; --amber-bg:#3a2c10;
+    --gray:#aab4bd; --gray-bg:#262c31; --red:#ff9a8f; --red-bg:#3d1d1a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px}
+a{color:var(--teal);text-underline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* Header */
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(1.8rem,4.5vw,2.9rem);line-height:1.12;font-weight:800;margin:.45rem 0 .7rem;letter-spacing:-.02em;max-width:820px}
+.lede{font-size:1.06rem;color:var(--muted);max-width:760px;margin:0}
+.lede strong{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{font-size:.78rem;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted)}
+
+/* Warning */
+.warn{margin-top:22px;background:var(--surface);border:1px solid var(--amber);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;box-shadow:var(--shadow)}
+.warn .ic{font-size:1.3rem;line-height:1.2;flex:none}
+.warn h2{font-size:1rem;margin:0 0 4px}
+.warn p{margin:0;font-size:.92rem;color:var(--muted)}
+.warn p strong{color:var(--ink)}
+
+/* Section titles */
+.sec-title{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin:38px 0 6px}
+.sec-sub{color:var(--muted);font-size:.95rem;margin:0 0 16px;max-width:760px}
+
+/* Category cards */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.cat-card .letter{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.8rem;display:inline-block;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.cat-A .letter{background:var(--teal-bg);color:var(--teal)} .cat-B .letter{background:var(--blue-bg);color:var(--blue)}
+.cat-C .letter{background:var(--amber-bg);color:var(--amber)} .cat-D .letter{background:var(--gray-bg);color:var(--gray)}
+.cat-card h3{font-size:.98rem;margin:0 0 5px}
+.cat-card p{font-size:.85rem;color:var(--muted);margin:0}
+.cat-card .count{font-size:.78rem;font-weight:700;margin-top:10px;color:var(--ink)}
+
+/* Shortlist */
+.shortlist{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sl-row{display:grid;grid-template-columns:240px 1fr;gap:0;border-top:1px solid var(--line)}
+.sl-row:first-child{border-top:none}
+.sl-need{padding:14px 16px;font-weight:700;font-size:.92rem;background:var(--surface2)}
+.sl-pick{padding:14px 16px;font-size:.92rem;color:var(--muted)}
+.sl-pick strong{color:var(--ink)}
+
+/* Legend + controls */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 12px;font-size:.83rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+.search:focus{outline:2px solid var(--teal);outline-offset:1px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.83rem;font-weight:600;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result-count{font-size:.83rem;color:var(--muted);margin:10px 2px 0}
+
+/* Status badges */
+.st{font-family:"JetBrains Mono",monospace;font-size:.64rem;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:5px;white-space:nowrap;flex:none}
+.st-NATIVE{background:var(--teal-bg);color:var(--teal)}
+.st-INTEGRATED{background:var(--blue-bg);color:var(--blue)}
+.st-BYO{background:var(--amber-bg);color:var(--amber)}
+.st-NONE{background:var(--gray-bg);color:var(--gray)}
+.st-PART{background:var(--red-bg);color:var(--red)}
+
+/* Platform cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column}
+.pcard.sunset{border-color:var(--red)}
+.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pcard h3{font-size:1.12rem;margin:0;font-weight:800;letter-spacing:-.01em}
+.vendor{font-size:.8rem;color:var(--muted);margin-top:1px}
+.cat-tag{font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.tag-A{background:var(--teal-bg);color:var(--teal)} .tag-B{background:var(--blue-bg);color:var(--blue)}
+.tag-C{background:var(--amber-bg);color:var(--amber)} .tag-D{background:var(--gray-bg);color:var(--gray)}
+.stack{font-size:.85rem;color:var(--muted);margin:8px 0 12px}
+.matrix{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:12px}
+.mrow{display:flex;gap:9px;align-items:flex-start;font-size:.85rem}
+.mrow .lbl{width:86px;flex:none;font-weight:700;font-size:.78rem;padding-top:2px;color:var(--muted)}
+.mrow .val{flex:1;min-width:0}
+.alert-line{margin-top:12px;font-size:.83rem;background:var(--red-bg);color:var(--red);border-radius:8px;padding:9px 11px;font-weight:600}
+.caution-line{margin-top:12px;font-size:.83rem;background:var(--amber-bg);color:var(--amber);border-radius:8px;padding:9px 11px;font-weight:600}
+.pcard details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pcard summary{cursor:pointer;font-weight:700;font-size:.87rem;color:var(--teal)}
+.pcard details p{font-size:.87rem;color:var(--muted);margin:8px 0 0}
+.pcard details p strong{color:var(--ink)}
+.price-line{margin-top:auto;padding-top:14px;font-size:.85rem}
+.price-line .pl{font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:700;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:2px}
+.empty{display:none;text-align:center;padding:44px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);margin-top:14px}
+
+/* Open questions + sources */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.panel ol,.panel ul{margin:8px 0 0;padding-left:20px}
+.panel li{font-size:.92rem;color:var(--muted);margin-bottom:8px}
+.panel li strong{color:var(--ink)}
+.sources{columns:2;column-gap:28px}
+.sources a{overflow-wrap:anywhere}
+.sources li{break-inside:avoid;font-size:.85rem}
+footer{margin-top:36px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:860px){
+  .cats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .sl-row{grid-template-columns:1fr}
+  .sl-need{padding-bottom:4px}
+  .sl-pick{padding-top:4px}
+  .sources{columns:1}
+}
+@media (max-width:480px){ .cats{grid-template-columns:1fr} .mrow .lbl{width:74px} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Riset Platform · AI Coding / AI App Builder</p>
+  <h1>Platform AI coding online — mana yang backend-nya sudah termasuk?</h1>
+  <p class="lede">Untuk setiap platform, yang diperiksa bukan sekadar “bisa bikin aplikasi”, tapi apakah <strong>hosting, database, autentikasi (login), file storage, dan fungsi server</strong> tersedia sebagai layanan <strong>bawaan platform</strong>, <strong>terintegrasi resmi</strong> ke layanan luar seperti Supabase/Firebase, harus <strong>disiapkan sendiri (BYO)</strong>, atau <strong>tidak tersedia sama sekali</strong>.</p>
+  <div class="meta">
+    <span>📅 Diperiksa 3 November 2026</span>
+    <span>🔍 30 platform diteliti</span>
+    <span>💵 Semua harga dalam USD, persis seperti tercantum di sumber saat pemeriksaan</span>
+    <span>⚠️ Fitur &amp; harga berubah cepat — cek ulang halaman resmi sebelum membeli</span>
+  </div>
+
+  <div class="warn">
+    <div class="ic" aria-hidden="true">⚠️</div>
+    <div>
+      <h2>Peringatan terpenting: label “full-stack” ≠ backend yang bisa dibawa pindah</h2>
+      <p>Base44, Bolt Database, dan backend terintegrasi Hostinger memang memberi database tanpa perlu mengurus layanan sendiri — tapi jalur ekspor/migrasinya <strong>terbatas, hanya frontend, atau tidak ada sama sekali</strong>. Database-nya bisa dipakai, belum tentu bisa dimiliki secara portabel. Detailnya ada di kartu masing-masing platform di bawah.</p>
+    </div>
+  </div>
+
+  <h2 class="sec-title">Empat kategori besar</h2>
+  <p class="sec-sub">Semua platform dikelompokkan berdasarkan cara backend-nya disediakan. Kategori ini menentukan seberapa banyak yang harus Gan urus sendiri — dan seberapa terkunci ke satu platform.</p>
+  <div class="cats">
+    <div class="cat-card cat-A"><span class="letter">KATEGORI A</span><h3>All-in-one — backend bawaan penuh</h3><p>Database, auth, dan hosting disediakan di dalam akun yang sama. Paling praktis, tapi biasanya paling terkunci (lock-in) dan ekspor backend-nya terbatas.</p><div class="count">Base44 · Replit · Lovable · Bolt · Hostinger (baru) · Wix · Manus · Retool · Softr · Glide · Anything · Lazy</div></div>
+    <div class="cat-card cat-B"><span class="letter">KATEGORI B</span><h3>Kode + backend luar terintegrasi resmi</h3><p>Platform menghasilkan frontend/kode, backend-nya lewat integrasi resmi ke Supabase, Neon, Firebase, dll. Backend-nya milik Gan sendiri, tapi dibayar dan dikelola terpisah.</p><div class="count">v0 · Tempo · Softgen · Lovable (Supabase sendiri) · Hostinger (proyek lama)</div></div>
+    <div class="cat-card cat-C"><span class="letter">KATEGORI C</span><h3>IDE / agen kode sungguhan</h3><p>Agen menulis kode backend apa pun (Node, Python, dll), tapi tidak ada produk database/auth bawaan — hosting dan database urusan Gan sendiri atau tagihan cloud terpisah.</p><div class="count">Firebase Studio · Cursor · Windsurf · Copilot · Codex · Jules · Devin · CodeSandbox · StackBlitz · Pythagora</div></div>
+    <div class="cat-card cat-D"><span class="letter">KATEGORI D</span><h3>Khusus website</h3><p>Paling banter CMS, formulir, atau e-commerce. Tidak ada database/auth/fungsi server untuk aplikasi custom. Pengecualian: 10Web, karena WordPress itu sendiri adalah backend (MySQL, auth WP, plugin PHP).</p><div class="count">Framer AI · Wegic · Trickle · 10Web (hybrid WordPress)</div></div>
+  </div>
+
+  <h2 class="sec-title">Jawaban singkat: pilih yang mana?</h2>
+  <p class="sec-sub">Untuk kebutuhan “backend tanpa merakit sendiri”, ini pilihan paling jelas dari hasil riset:</p>
+  <div class="shortlist">
+    <div class="sl-row"><div class="sl-need">Paling praktis, semua bawaan</div><div class="sl-pick"><strong>Base44, Replit, Lovable (Lovable Cloud), Bolt (Bolt Cloud), Hostinger AI Builder (proyek baru)</strong> — database, auth, dan hosting terpasang di akun yang sama. Konsekuensinya: lock-in, ekspor backend terbatas.</div></div>
+    <div class="sl-row"><div class="sl-need">Backend tetap milik sendiri &amp; portabel</div><div class="sl-pick"><strong>Lovable / Bolt / Tempo / Softgen dengan Supabase sendiri, atau v0 dengan Supabase/Neon via Vercel Marketplace</strong> — Gan membayar dan mengelola layanan backend-nya terpisah, tapi datanya tidak terkunci di platform AI-nya.</div></div>
+    <div class="sl-row"><div class="sl-need">Kode sungguhan, fleksibel penuh</div><div class="sl-pick"><strong>Replit</strong> (kode nyata + hosting &amp; database bawaan), atau agen Kategori C seperti <strong>Cursor, Copilot, Codex, Jules, Devin</strong> — mereka menulis backend-nya sebagai kode di repo Gan, deployment-nya Gan yang menentukan.</div></div>
+    <div class="sl-row"><div class="sl-need">Alat internal kantor saja</div><div class="sl-pick"><strong>Retool</strong> — database terkelola + workflow bawaan, tapi output-nya bukan kode dan tidak bisa diekspor; bukan untuk aplikasi publik.</div></div>
+    <div class="sl-row"><div class="sl-need">Hindari untuk proyek baru</div><div class="sl-pick"><strong>Firebase Studio</strong> — pendaftaran/workspace baru sudah dinonaktifkan 22 Juni 2026 dan layanannya ditutup 22 Maret 2027. <strong>Lazy AI</strong> — halaman harganya dilaporkan tidak menerima pelanggan baru.</div></div>
+  </div>
+
+  <div class="legend" aria-label="Keterangan status backend">
+    <span><span class="st st-NATIVE">NATIVE</span> <b>Bawaan</b> — di dalam platform itu sendiri</span>
+    <span><span class="st st-INTEGRATED">INTEGRATED</span> <b>Terintegrasi</b> — integrasi resmi ke layanan luar (disebutkan namanya)</span>
+    <span><span class="st st-BYO">BYO</span> <b>Bawa sendiri</b> — sambungkan sendiri, tanpa integrasi khusus</span>
+    <span><span class="st st-NONE">TIDAK ADA</span> <b>Tidak tersedia</b></span>
+    <span><span class="st st-PART">SEBAGIAN</span> <b>Sebagian / terbatas</b></span>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="search" type="search" placeholder="Cari platform… misalnya: Lovable, Supabase, Next.js" aria-label="Cari platform">
+    <div class="pills" role="group" aria-label="Saring per kategori">
+      <button class="pill" data-cat="all" aria-pressed="true">Semua (30)</button>
+      <button class="pill" data-cat="A" aria-pressed="false">A · All-in-one</button>
+      <button class="pill" data-cat="B" aria-pressed="false">B · Backend terintegrasi</button>
+      <button class="pill" data-cat="C" aria-pressed="false">C · IDE / agen kode</button>
+      <button class="pill" data-cat="D" aria-pressed="false">D · Khusus website</button>
+      <button class="pill" data-cat="native" aria-pressed="false">Database bawaan saja</button>
+    </div>
+    <p class="result-count" id="count" role="status"></p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Tidak ada platform yang cocok dengan pencarian dan saringan ini. Coba kata kunci lain atau pilih “Semua”.</div>
+
+  <h2 class="sec-title">Yang belum bisa dipastikan (pertanyaan terbuka)</h2>
+  <div class="panel">
+    <ol>
+      <li><strong>Tempo, Anything/Create, Trickle, Lazy</strong> — klaim backend-nya bertumpu pada sumber sekunder/direktori, bukan dokumentasi resmi yang berhasil diambil dalam riset ini. Di kartu platform, statusnya ditandai ⚠️.</li>
+      <li><strong>Harga Softgen bertentangan antar sumber</strong> — model lama $33/tahun + bayar pemakaian AI vs listing baru Starter $25/bln / Pro $49/bln. Model harganya tampaknya sudah berubah; jangan anggarkan sebelum cek langsung di softgen.ai.</li>
+      <li><strong>Cursor, Devin, dan Windsurf semuanya mengganti harga/brand di 2026</strong> (Cursor “X Subscription”, Windsurf → Devin Desktop, Devin kuota vs ACU). Angka di halaman ini adalah yang terbaik yang bersumber saat pemeriksaan, bukan penawaran final.</li>
+      <li><strong>Hostinger tergantung tanggal pembuatan proyek</strong> — proyek lama memakai Supabase, proyek baru (sejak Feb 2026) memakai backend terintegrasi, dan tidak ada migrasi langsung di antara keduanya.</li>
+      <li><strong>Cron / background job</strong> baru terverifikasi eksplisit untuk Replit (Scheduled), Base44 (Automations), Wix Velo (jobs), Retool Workflows, BuildShip, dan Manus Automations. Untuk Lovable/Bolt, edge function ada, tapi produk cron bawaannya tidak terverifikasi terpisah (mungkin berlaku lewat pg_cron Supabase di baliknya).</li>
+      <li><strong>Kirim email bawaan</strong> baru terverifikasi untuk Base44 (kredit integrasi), Replit Auth (email reset kata sandi), dan Hostinger (email bisnis bundel). Di Lovable/Bolt/v0, email biasanya lewat Resend / surat Supabase Auth / integrasi lain.</li>
+      <li><strong>Tidak ada uji coba langsung (hands-on)</strong> — riset ini berbasis dokumentasi dan halaman harga, bukan evaluasi dengan benar-benar membangun aplikasi di tiap platform. Semua vendor mencantumkan harga dalam USD; tidak ditemukan harga IDR (Wix dilaporkan menyesuaikan harga berdasarkan IP di sebagian laporan).</li>
+    </ol>
+  </div>
+
+  <h2 class="sec-title">Sumber utama</h2>
+  <div class="panel">
+    <ul class="sources">
+      <li>Lovable Cloud / backend bawaan — <a href="https://docs.lovable.dev/features/cloud" target="_blank" rel="noopener">docs.lovable.dev/features/cloud</a></li>
+      <li>Lovable × Supabase — <a href="https://docs.lovable.dev/integrations/supabase" target="_blank" rel="noopener">docs.lovable.dev/integrations/supabase</a></li>
+      <li>Bolt Cloud — <a href="https://support.bolt.new/bolt-cloud" target="_blank" rel="noopener">support.bolt.new/bolt-cloud</a> · Database — <a href="https://support.bolt.new/bolt-cloud/database" target="_blank" rel="noopener">/bolt-cloud/database</a> · Supabase — <a href="https://support.bolt.new/integrations/supabase" target="_blank" rel="noopener">/integrations/supabase</a></li>
+      <li>Base44 backend — <a href="https://docs.base44.com/developers/backend/overview/features" target="_blank" rel="noopener">docs.base44.com/developers/backend/overview/features</a> · Functions — <a href="https://docs.base44.com/developers/backend/resources/backend-functions/overview" target="_blank" rel="noopener">/backend-functions/overview</a></li>
+      <li>Firebase Studio — <a href="https://firebase.google.com/docs/studio" target="_blank" rel="noopener">firebase.google.com/docs/studio</a> · Harga Firebase — <a href="https://firebase.google.com/pricing" target="_blank" rel="noopener">firebase.google.com/pricing</a></li>
+      <li>Replit App Storage — <a href="https://docs.replit.com/features/data-and-storage/object-storage" target="_blank" rel="noopener">docs.replit.com/…/object-storage</a> · Billing/DB — <a href="https://docs.replit.com/billing/about-usage-based-billing" target="_blank" rel="noopener">docs.replit.com/billing/about-usage-based-billing</a> · Replit 2025 in review (Auth/Stripe) — <a href="https://replit.com/blog/2025-replit-in-review" target="_blank" rel="noopener">replit.com/blog/2025-replit-in-review</a></li>
+      <li>Hostinger × Supabase + pembaruan backend terintegrasi Feb 2026 — <a href="https://www.hostinger.com/blog/hostinger-horizons-supabase/" target="_blank" rel="noopener">hostinger.com/blog/hostinger-horizons-supabase</a></li>
+      <li>Paket GitHub Copilot (resmi) — <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">github.com/features/copilot/plans</a></li>
+      <li>Wix (Studio, folder kode/backend) — <a href="https://www.wix.com/blog/best-website-builders" target="_blank" rel="noopener">wix.com/blog/best-website-builders</a></li>
+    </ul>
+    <p style="font-size:.85rem;color:var(--muted);margin:14px 0 0">Platform bertanda ⚠️ (Tempo, Anything, Trickle, Lazy, Pythagora, dan sebagian harga Cursor/Windsurf/Devin/Softgen) bersumber dari sumber sekunder yang mengutip halaman vendor, karena dokumentasi resminya tidak berhasil diverifikasi dalam riset ini.</p>
+  </div>
+
+  <footer>Riset diperiksa 3 November 2026 (Asia/Jakarta), mencerminkan sumber yang terindeks Okt–Nov 2026 / kondisi produk akhir 2025–2026. Fitur dan harga platform AI berubah sangat cepat — selalu cek ulang halaman harga/dokumentasi resmi sebelum memutuskan atau membeli. Juga ditemukan saat riset, layak dicek menyusul: <strong>Emergent</strong> (emergent.sh) — builder prompt full-stack dengan kode yang bisa diekspor dan hosting/auth bawaan, dari $20/bln menurut pengujian 2026; serta penerus Firebase Studio yang ditunjuk Google: Google AI Studio (browser) dan Antigravity (desktop).</footer>
+</div>
+
+<script>
+var N="NATIVE", I="INTEGRATED", B="BYO", X="NONE", P="PART";
+var PLATFORMS=[
+{name:"Lovable",vendor:"Lovable",cat:"A",catLabel:"A · All-in-one (juga B dgn Supabase sendiri)",stack:"Prompt → aplikasi web full-stack. Proyek lama React+Vite; sumber Mei 2026 menyebut proyek baru TanStack Start (React SSR).",hosting:[N,"lovable.app; domain custom berbayar"],db:[N,"Lovable Cloud (fondasi Supabase/PostgreSQL) — atau INTEGRATED: Supabase milik sendiri"],auth:[N,"Bawaan / Supabase Auth"],storage:[N,"Bawaan / Supabase Storage"],server:[N,"Edge Functions + secrets"],exp:"Ya — sinkron dua arah GitHub (dan GitLab menurut perbandingan) di semua paket termasuk Gratis; unduh kode di paket berbayar.",price:"Gratis $0 (5 kredit build/hari, maks. 30/bln) · Pro $25/bln ($21 tahunan, 100 kredit) · Business $50/bln",limit:"Migrasi dari Lovable Cloud ke Supabase sendiri BUKAN satu klik — dokumentasi resmi menyatakan Lovable tidak memindahkan proyek dari backend bawaan ke Supabase dalam satu langkah.",verified:true},
+{name:"Bolt.new",vendor:"StackBlitz, Inc.",cat:"A",catLabel:"A · All-in-one (juga B via Supabase)",stack:"Builder AI di browser (WebContainers — Node berjalan di tab). React/Vue/Svelte/Astro/Next, plus Expo mobile. Kode nyata yang bisa diedit.",hosting:[N,"bolt.host gratis; domain custom berbayar; alternatif Netlify"],db:[N,"Bolt Database (berbasis PostgreSQL), dibuat otomatis — atau INTEGRATED Supabase (Pro/Teams)"],auth:[N,"Email + Google, reset kata sandi"],storage:[N,"Bucket publik/privat"],server:[N,"Server/Edge Functions + secrets"],exp:"Ya — sinkron GitHub dua arah + ZIP di semua paket.",price:"Gratis $0 (1 jt token/bln, database tanpa batas) · Pro $25/bln ($18 tahunan, 10 jt token) · Teams $30/anggota/bln",limit:"Data database TIDAK ikut diekspor — hanya skema/migrasi. Untuk memiliki data, harus “Claim in Supabase” (Pro/Teams). Khusus JS/Node — tidak ada backend Python/PHP.",verified:true},
+{name:"Base44",vendor:"Base44 — diakuisisi Wix, Juni 2025 (±$80 jt)",cat:"A",catLabel:"A · All-in-one",stack:"No-code prompt-to-app, frontend React + backend terkelola penuh. Tidak dimulai dari repo kode.",hosting:[N,"base44.app, HTTPS; domain custom Starter+"],db:[N,"NoSQL kompatibel MongoDB — data dimodelkan sebagai entities"],auth:[N,"Email/password + Google/Microsoft/Facebook/Apple, SSO"],storage:[N,"Lewat integrasi bawaan / file storage"],server:[N,"Backend functions Deno TypeScript, endpoint HTTP untuk webhook, Automations (jadwal + pemicu event DB), kredensial terlindungi"],exp:"Sebagian — ZIP/GitHub hanya Builder+; menurut beberapa ulasan hands-on, yang diekspor terutama frontend.",price:"Gratis $0 (25 kredit pesan + 100 kredit integrasi/bln, maks. 5 app, DB 200MB/app) · Starter $20/bln ($16 tahunan) · Builder $50 ($40) · Pro $100 ($80) · Elite $200 ($160)",limit:"Backend (DB, auth, functions) tetap di Base44 — kode yang diekspor pun masih memanggil backend Base44. Jangan anggap backend-nya portabel.",verified:true},
+{name:"Replit",vendor:"Replit, Inc.",cat:"A",catLabel:"A · All-in-one (juga C — kode nyata)",stack:"IDE browser + Agent. Kode nyata bahasa/framework apa pun, aplikasi full-stack, juga mobile (React Native/Expo).",hosting:[N,"Autoscale / Reserved VM / Static / Scheduled; domain custom + SSL"],db:[N,"PostgreSQL terkelola (DB dev & produksi terpisah) + key-value DB"],auth:[N,"Replit Auth (rilis Mei 2025: manajemen user & email reset kata sandi tanpa setup)"],storage:[N,"App Storage — object storage, Agent bisa memasangnya"],server:[N,"Eksekusi server sungguhan; Scheduled Deployments = cron; secrets manager"],exp:"Ya — kode milik Gan di workspace, bisa sinkron Git/GitHub; pindah berarti menyediakan ulang PostgreSQL/storage/deployment sendiri.",price:"Gratis (kredit Agent harian, 1 app terbit) · Core $20/bln pada listing Okt 2026 · Pro $100/bln — harga Replit berulang kali berubah, verifikasi dulu. Hosting/DB/storage ditagih berbasis pemakaian di luar kredit.",limit:"Infrastrukturnya spesifik Replit (deployment, storage) — kode portabel, layanan pendukungnya tidak.",verified:true},
+{name:"Hostinger AI Builder (eks-Horizons)",vendor:"Hostinger",cat:"A",catLabel:"A (proyek baru) / B (proyek lama)",stack:"Prompt no-code → aplikasi web React/Vite. Horizons kini menjadi “agentic mode” di dalam Hostinger AI Builder (digabung Agu 2026, menurut sumber sekunder).",hosting:[N,"Hosting Hostinger; domain/SSL/email bisnis terbundel"],db:[P,"TRANSISI — proyek 2025: INTEGRATED Supabase. Proyek baru sejak Feb 2026 (pembaruan resmi Hostinger): backend terintegrasi bawaan"],auth:[N,"Bawaan terintegrasi (proyek baru) / Supabase Auth (proyek lama)"],storage:[N,"Bawaan terintegrasi (baru) / Supabase (lama)"],server:[P,"Logika server terbatas lewat backend; cron umum tidak terverifikasi"],exp:"Sebagian — ekspor kode ZIP (React/Vite) dilaporkan ada di tier lebih tinggi menurut ulasan.",price:"Horizons Explorer $6,99/bln dibayar tahunan (30 pesan) · Starter $13,99 · Hobbyist $39,99 · Hustler $79,99 (tahunan). Harga perkenalan vs perpanjangan Hostinger berbeda — cek saat checkout. Umumnya tidak ada paket gratis; uji coba 7 hari dilaporkan.",limit:"Data backend terintegrasi (user, kiriman formulir, unggahan) TIDAK punya alat ekspor ⚠️ (ulasan atas dokumentasi dukungan resmi). Proyek Supabase lama tidak bisa dipindah langsung ke backend terintegrasi. GitHub sync tidak ditemukan.",verified:true},
+{name:"v0",vendor:"Vercel",cat:"B",catLabel:"B / C · Kode + integrasi resmi",stack:"Next.js + React + Tailwind + shadcn/ui — kode nyata, alur branch-per-chat + PR.",hosting:[I,"Vercel — deploy dari v0, tapi tagihan hosting terpisah (Vercel Hobby gratis non-komersial, Pro $20/bln)"],db:[I,"Supabase, Neon, Upstash, Vercel Blob via Vercel Marketplace — bukan bawaan v0"],auth:[I,"Scaffolding Clerk / NextAuth (Auth.js), atau Supabase/Neon + Better Auth"],storage:[I,"Vercel Blob / Supabase"],server:[B,"Kode-nya memuat Next.js API routes / server actions yang berjalan di Vercel Functions; cron via Vercel Cron bila dikodekan — bukan layanan backend v0"],exp:"Sangat baik — sinkron GitHub juga di paket Gratis; repo Next.js Gan adalah sumber kebenaran.",price:"Gratis $0 (7 pesan/hari) · Plus $30/user/bln · Business $100/user/bln · Enterprise custom. Paket Premium $20 lama sedang dihentikan untuk user baru menurut perbandingan.",limit:"Tidak ada produk database/auth/storage bawaan v0 sama sekali — semuanya layanan Vercel/pihak ketiga yang Gan bayar dan atur sendiri.",verified:true},
+{name:"Softgen",vendor:"Softgen AI",cat:"B",catLabel:"B · Backend terintegrasi",stack:"Prompt → aplikasi web full-stack Next.js (web saja, tanpa mobile native).",hosting:[I,"Terbit ke Softgen atau Vercel milik sendiri"],db:[I,"Supabase terkelola platform (1-klik; tabel/auth/RLS dibuatkan) / Firebase Firestore"],auth:[I,"Supabase Auth / Firebase Auth"],storage:[I,"Supabase / Firebase Storage"],server:[I,"Mengikuti BaaS terpilih (Edge Functions / Firebase Functions) + Next.js API routes"],exp:"Ya — ekspor GitHub, diklaim 100% kepemilikan kode; menurut ulasan, app tetap jalan di Vercel/Supabase Gan setelah langganan dibatalkan.",price:"SUMBER BERTENTANGAN ⚠️ — model lama banyak dilaporkan: keanggotaan $33/tahun + bayar pemakaian AI. Listing direktori lebih baru: Starter $25/bln (500 kredit, 10 proyek) / Pro $49/bln (1.500 kredit). Jangan anggarkan sebelum cek harga live di softgen.ai.",limit:"Pembayaran terintegrasi: Stripe + Lemon Squeezy; email via Resend. Stack Firebase dilaporkan perlu setup manual di luar UI menurut satu direktori.",verified:true},
+{name:"Tempo",vendor:"Tempo Labs, Inc.",cat:"B",catLabel:"B · Backend terintegrasi",stack:"Editor visual React + agen AI; kode React nyata yang bisa diedit visual, sinkron GitHub, bisa dilanjutkan lokal di VS Code.",hosting:[B,"Deploy ke host mana pun via GitHub (Vercel/Netlify/dll)"],db:[I,"Supabase ⚠️"],auth:[I,"Lewat Supabase ⚠️"],storage:[I,"Lewat Supabase ⚠️"],server:[B,"BYO / Supabase Edge Functions ⚠️"],exp:"Ya — codebase React penuh via GitHub; ini kelebihannya.",price:"Ada paket Gratis · Pro $30/bln menurut semua listing direktori ⚠️ — verifikasi di tempo.new.",limit:"Tidak punya backend/hosting bawaan.",verified:false},
+{name:"Anything (dulu Create)",vendor:"Anything / Create.xyz — rebrand akhir 2025",cat:"A",catLabel:"A · All-in-one ⚠️",stack:"Aplikasi web + mobile React/Next.js (JS) dari prompt, menurut sumber sekunder.",hosting:[N,"Publishing bawaan + domain custom ⚠️"],db:[N,"PostgreSQL bawaan (dev + produksi) ⚠️"],auth:[N,"Akun bawaan + rute terproteksi ⚠️"],storage:[N,"Unggahan file ⚠️"],server:[N,"Backend functions ⚠️; Stripe & RevenueCat (mobile) terintegrasi"],exp:"Diklaim kepemilikan kode / ekspor GitHub ⚠️ — tidak terverifikasi dari dokumentasi resmi.",price:"Gratis · Pro $19/bln · Max ±$199/bln (dilaporkan sumber sekunder) ⚠️",limit:"Seluruh klaim backend di kartu ini bertumpu pada ringkasan sekunder atas situs create.xyz/Anything — bukan dokumentasi resmi yang terverifikasi dalam riset ini.",verified:false},
+{name:"Wix AI / Wix Studio + Velo",vendor:"Wix.com Ltd. — pemilik Base44 (produk terpisah)",cat:"A",catLabel:"A · Hybrid website–app",stack:"Website hasil AI yang diedit visual; Wix Studio menambah lapisan kode sintaks React dengan folder backend khusus.",hosting:[N,"Hosting/CDN Wix; domain custom berbayar"],db:[N,"Wix Data / koleksi CMS"],auth:[N,"Wix Members"],storage:[N,"Media/storage Wix"],server:[N,"Velo: backend web modules (.web.js, serverless di Wix), HTTP functions, scheduled jobs (cron di jobs.config), secrets backend"],exp:"TIDAK BISA — situs Wix tidak dapat diekspor/di-self-host. Lock-in total.",price:"Wix Premium: Gratis $0 · Light $17/bln · Core $29 · Business $39 · Business Elite $159 (tahunan). Paket situs Wix Studio berbeda: Basic $19 · Standard $27 · Plus $34 · Elite $159 (tahunan, per situs).",limit:"Pembayaran/e-commerce bawaan Wix (dari tier Core/Standard ke atas). Backend-nya nyata, tapi hanya hidup di dalam Wix.",verified:true},
+{name:"Manus",vendor:"Butterfly Effect / Manus AI",cat:"A",catLabel:"A · Agen umum pembuat app",stack:"Agen otonom umum (riset, slide, browsing) yang sejak Manus 1.5 (Okt 2025) juga membangun aplikasi web penuh.",hosting:[N,"manus.space / domain custom — hosting ditagih berbasis pemakaian (jatah cloud $10/bln dikutip sumber)"],db:[N,"Bawaan (dikutip dari dokumentasinya oleh banyak sumber)"],auth:[N,"Bawaan"],storage:[N,"Bawaan (saldo cloud)"],server:[N,"Logika backend app hasil generate + Automations / Cloud Computer untuk kerja terjadwal & panjang"],exp:"Sebagian — sinkron GitHub dilaporkan dalam satu perbandingan vendor ⚠️; pada dasarnya agen ter-hosting, portabilitas kodenya belum terverifikasi.",price:"Gratis $0 (300 kredit refresh/hari) · $20/bln (4.000 kredit) · $40/bln (8.000 kredit) · Team $20/kursi/bln. Pembayaran Stripe bisa disambungkan ke app.",limit:"Bukan editor kode murni — Manus adalah agen umum; anggap ekspor kodenya belum terbukti.",verified:false},
+{name:"Retool (+ AI builder, beta)",vendor:"Retool, Inc.",cat:"A",catLabel:"A · Khusus alat internal",stack:"Low-code alat internal + AI app builder (beta). Hasilnya aplikasi Retool, BUKAN kode mandiri.",hosting:[N,"Retool Cloud, atau self-host Retool-nya sendiri (Enterprise) — bukan mengekspor app Gan"],db:[I,"100+ konektor DB/API (Postgres, MySQL, Mongo, BigQuery…) + NATIVE Retool Database (Postgres terkelola)"],auth:[N,"Auth/SSO organisasi Gan — dirancang untuk user internal; user publik/eksternal adalah fitur tier atas"],storage:[B,"Lewat konektor / storage Retool"],server:[N,"Workflows: otomasi cron/webhook/event, query JS/SQL, secrets via konfigurasi resource"],exp:"TIDAK ADA — konfigurasi JSON proprietary; keluar dari Retool = menulis ulang.",price:"Gratis (5 user, 500 workflow run) · Team $10/builder/bln + $5/user internal/bln (tahunan) · Business $50 + $15 · Enterprise custom.",limit:"Cocok untuk dashboard/admin internal, bukan aplikasi publik untuk konsumen.",verified:true},
+{name:"Softr AI",vendor:"Softr",cat:"A",catLabel:"A · No-code (bukan AI coding)",stack:"Generate app + skema dari prompt, tapi output-nya no-code — disertakan karena memang menghasilkan aplikasi, bukan sekadar situs.",hosting:[N,"Hosting Softr + domain custom"],db:[N,"Softr Databases relasional bawaan + 17–21 sumber data luar termasuk Airtable"],auth:[N,"Auth & izin bawaan"],storage:[N,"Bawaan"],server:[P,"Workflows/automations bawaan — tanpa kode server arbitrer"],exp:"TIDAK ADA ekspor kode.",price:"Gratis · Basic $19/bln (tahunan).",limit:"Tidak ada kode yang dihasilkan untuk dimiliki — murni platform no-code.",verified:true},
+{name:"Glide AI",vendor:"Glide",cat:"A",catLabel:"A · No-code (bukan AI coding)",stack:"App dari prompt/data — Glide Tables, Sheets, Airtable. Output no-code.",hosting:[N,"Hosting Glide"],db:[N,"Glide Tables — atau INTEGRATED Sheets/Airtable/Excel/Postgres; ekspor data sebagai CSV/Postgres dilaporkan"],auth:[N,"User app Glide (gaya app internal)"],storage:[N,"File storage Glide"],server:[P,"Workflows/automations terbatas — tanpa kode server arbitrer"],exp:"TIDAK ADA ekspor app — hanya datanya.",price:"Gratis · berbayar mulai ±$19–$25/bln menurut listing (tier Business jauh lebih tinggi — verifikasi).",limit:"Bukan AI coding: tidak menghasilkan kode, app tidak bisa dibawa keluar platform.",verified:true},
+{name:"Firebase Studio",vendor:"Google — ⚠️ SEDANG DITUTUP (SUNSET)",cat:"C",catLabel:"C · IDE cloud + Firebase",stack:"IDE cloud berbasis Code OSS (VS Code) + Gemini + agen App Prototyping (prompt → app Next.js).",hosting:[I,"Firebase App Hosting (perlu akun Cloud Billing / Blaze)"],db:[I,"Firestore — agen memasangnya bila app butuh database"],auth:[I,"Firebase Authentication"],storage:[I,"Cloud Storage for Firebase"],server:[I,"Cloud Functions / Cloud Run, Genkit; secrets di Google Cloud"],exp:"Ya — kode nyata di workspace VS Code OSS, bisa ekspor/Git.",price:"Studio-nya gratis; backend Firebase ditagih terpisah (Spark kuota gratis / Blaze bayar sesuai pakai) — tidak termasuk dalam Studio.",limit:"JANGAN mulai proyek baru di sini. Penerus yang ditunjuk Google: Google AI Studio (browser) dan Antigravity (desktop). App Firebase yang sudah ter-deploy tetap jalan (Firestore/Auth/App Hosting tidak ikut ditutup).",sunset:"Pendaftaran & workspace baru dinonaktifkan 22 Juni 2026 · layanan ditutup 22 Maret 2027 (sumber sekunder mengutip halaman migrasi Google).",verified:true},
+{name:"Cursor (Web / Cloud Agents)",vendor:"Anysphere (Cursor, Inc.)",cat:"C",catLabel:"C · Agen kode online",stack:"cursor.com/agents + Cloud Agents: agen meng-clone repo Gan ke VM cloud terisolasi, bekerja, lalu mengembalikan branch/PR. Produk utamanya tetap editor desktop.",hosting:[X,"Tidak tersedia untuk app — VM agen bukan hosting"],db:[B,"Agen bisa menulis kode terhadap DB apa pun"],auth:[B,"Dikodekan sendiri"],storage:[B,"BYO"],server:[B,"Agen menulis kode backend; VM cloud-nya (dengan secrets & internet) hanya untuk development"],exp:"Total — repo Gan sejak hari pertama, hasil berupa branch/PR.",price:"BERTENTANGAN antar sumber ⚠️ — daftar lama: Hobby Gratis, Pro $20/bln, Pro+ $60, Ultra $200, Teams $40/user. Sumber sekunder Okt 2026 melaporkan struktur “X Subscription” baru (Plus $8 tanpa Cloud Agents, Premium $30+ dengan Cloud Agents) akibat repricing 2026. Cek cursor.com/pricing. Pemakaian Cloud Agent ditagih tarif API model di luar paket.",limit:"Tidak ada database/hosting Cursor untuk aplikasi penggunanya.",verified:true},
+{name:"Windsurf → Devin Desktop",vendor:"Codeium — kini Cognition",cat:"C",catLabel:"C · Pada dasarnya editor desktop",stack:"IDE desktop fork VS Code dengan agen Cascade. Di 2026 diakuisisi Cognition, rebrand menjadi Devin Desktop; Windsurf 2.0 menyerahkan pekerjaan ke agen cloud Devin dari dalam editor. windsurf.com dilaporkan mengalihkan ke devin.ai.",hosting:[X,"Tidak ada produk hosting web yang ditemukan"],db:[B,"BYO — Cascade/Devin menulis kode backend di repo Gan"],auth:[B,"BYO"],storage:[B,"BYO"],server:[B,"BYO"],exp:"Ya — repo Gan.",price:"Gratis · Pro $15/bln historis, menjadi $20/bln setelah perubahan harga Mar 2026 menurut sumber sekunder · Max $200 · Teams ±$40/user. Verifikasi — kepemilikan & harga sedang berubah.",limit:"Tidak ada app-builder web mandiri — ini editor desktop, disertakan agar tidak tertukar dengan builder online.",verified:false},
+{name:"GitHub Copilot — coding agent",vendor:"GitHub / Microsoft",cat:"C",catLabel:"C · Agen kode online",stack:"Panel agents di github.com: tugaskan issue ke Copilot / @copilot di PR; agen bekerja di environment GitHub Actions yang ephemeral lalu membuka draft PR. Copilot Workspace sebagai produk terpisah sudah dilipat ke sini.",hosting:[X,"Tidak tersedia"],db:[B,"BYO"],auth:[B,"BYO"],storage:[B,"BYO"],server:[B,"Agen mengedit kode backend apa pun; secrets sesi = Actions secrets untuk development (batas sesi 59 menit dilaporkan)"],exp:"Total — repo GitHub Gan, hasil draft PR.",price:"Termasuk di Copilot berbayar (resmi): Pro $10/user/bln · Pro+ $39 · Max $100 · Business $19/user · Enterprise $39/user. Pemakaian agen mengonsumsi GitHub AI Credits (sejak Jun 2026, 1 kredit = $0,01) + menit Actions. Paket Gratis: agent/chat terbatas.",limit:"Tidak menyediakan hosting/DB apa pun untuk app hasil buatannya.",verified:true},
+{name:"OpenAI Codex (web/cloud)",vendor:"OpenAI",cat:"C",catLabel:"C · Agen kode cloud",stack:"chatgpt.com/codex: tugas cloud di container OpenAI terisolasi pada repo GitHub yang terhubung, tugas paralel, hasil PR. (CLI/IDE/desktop bukan permukaan “online builder”.)",hosting:[X,"Tidak tersedia"],db:[B,"BYO"],auth:[B,"BYO"],storage:[B,"BYO"],server:[B,"Environment cloud bisa diatur env vars/secrets & setup script untuk build/test — bukan hosting produksi"],exp:"Total — repo Gan, hasil PR.",price:"Tidak ada harga mandiri — terbundel ChatGPT: Codex web/cloud mulai Plus $20/bln · Pro $100/$200 (tier lebih tinggi dilaporkan) · Business $25/user/bln ($20 tahunan) · Gratis/Go terbatas desktop saja menurut listing Okt 2026 ⚠️.",limit:"Tidak menyediakan backend untuk app — murni agen yang menulis kode.",verified:true},
+{name:"Google Jules",vendor:"Google Labs",cat:"C",catLabel:"C · Agen kode cloud",stack:"jules.google: agen asinkron — hubungkan GitHub, jelaskan tugas, Jules clone ke VM Google Cloud, menunjukkan rencana untuk disetujui, mengeksekusi, membuka PR. Khusus GitHub.",hosting:[X,"Tidak tersedia"],db:[B,"BYO — koneksi MCP ke Neon/Supabase dilaporkan untuk tugas development"],auth:[B,"BYO"],storage:[B,"BYO"],server:[B,"BYO"],exp:"Total — repo GitHub Gan, hasil PR.",price:"Gratis (15 tugas/hari, 3 bersamaan) · batas lebih tinggi via Google AI Pro $19,99/bln (100/hari, 15 bersamaan) atau AI Ultra mulai ±$99,99–$124,99/bln (300/hari) — angka Ultra USD berbeda antar sumber/tanggal ⚠️.",limit:"Tidak menyediakan hosting/DB untuk app hasil buatannya.",verified:true},
+{name:"Devin",vendor:"Cognition",cat:"C",catLabel:"C · Agen otonom cloud",stack:"app.devin.ai: agen otonom penuh di VM Linux cloud-nya sendiri (editor, terminal, browser), dipicu dari web/Slack/Linear/Jira/API; PR ke GitHub/GitLab/Bitbucket. Kini juga mesin di dalam Devin Desktop (eks-Windsurf).",hosting:[X,"Bukan hosting app — Devin bisa men-deploy ke infrastruktur MILIK Gan bila diberi kredensial & diperintah"],db:[B,"BYO"],auth:[B,"BYO"],storage:[B,"BYO"],server:[B,"BYO — VM penuh hanya untuk development"],exp:"Total — repo Gan, hasil PR.",price:"Tier Gratis (sesi cloud terbatas di listing) · Pro $20/bln · Max $200 · Teams $80 + $40/kursi · Enterprise ditagih ACU (Agent Compute Units). Model lama Core $20 + $2–$2,25/ACU masih banyak dideskripsikan sumber ⚠️ — cek devin.ai/pricing.",limit:"Devin sendiri bukan hosting/DB/auth untuk aplikasi Gan.",verified:true},
+{name:"CodeSandbox",vendor:"CodeSandbox",cat:"C",catLabel:"C · Dev environment cloud",stack:"codesandbox.io: environment dev cloud di microVM, stack apa pun, URL preview yang bisa dibagikan. AI-nya Boxy (Pro) — asisten, bukan generator prompt-to-app.",hosting:[P,"VM dev / URL preview; hosting produksi BYO ⚠️"],db:[B,"BYO"],auth:[B,"BYO"],storage:[B,"BYO"],server:[P,"Kode backend penuh bisa DIJALANKAN di VM untuk development/preview"],exp:"Ya — kode Gan / GitHub.",price:"Ada tier Gratis · Pro mulai $12/bln menurut listing direktori ⚠️ verifikasi (harga tim per pemakaian VM).",limit:"Tidak ada BaaS bawaan — produksi sepenuhnya urusan Gan.",verified:false},
+{name:"StackBlitz (inti, non-Bolt)",vendor:"StackBlitz",cat:"C",catLabel:"C · IDE browser",stack:"stackblitz.com: IDE browser (WebContainers — Node berjalan di tab) dengan AI generation minimal miliknya sendiri. Berbeda dari Bolt yang satu perusahaan.",hosting:[P,"Preview di browser; produksi BYO / deploy sendiri (GitHub/download)"],db:[B,"BYO"],auth:[B,"BYO"],storage:[B,"BYO"],server:[P,"Node di tab browser — hanya untuk development"],exp:"Ya — download/GitHub.",price:"Personal Gratis · Pro ±$18/bln (tahunan) menurut ulasan · Teams $55/anggota ⚠️ — listing mencatat paket StackBlitz terbundel paket Bolt yang setara, cek produk mana yang sebenarnya dibeli.",limit:"Backend hanya berjalan lokal-di-browser untuk dev; tidak ada layanan produksi.",verified:false},
+{name:"Pythagora / GPT Pilot",vendor:"Pythagora AI",cat:"C",catLabel:"C · ⚠️ Bukan platform online utama",stack:"GPT Pilot bersifat open-source dan berjalan lokal/di terminal; produk komersial Pythagora adalah ekstensi VS Code/Cursor — bukan situs prompt-to-app ter-hosting.",hosting:[I,"Klaim deploy satu klik ke AWS ⚠️"],db:[B,"Bukan layanan database terintegrasi — DB-nya berupa kode yang di-generate (Mongo/Postgres/MySQL) ⚠️"],auth:[B,"Kode yang di-generate"],storage:[B,"BYO / kode"],server:[B,"Kode yang di-generate: backend Node (hanya React + Node)"],exp:"Ya — kode Gan; GPT Pilot open-source gratis.",price:"GPT Pilot: software gratis, bayar API LLM (±$5–$50/app lazimnya). Pythagora komersial dari $49/bln menurut listing (Pro full-stack; Starter gratis hanya frontend/ber-watermark) ⚠️.",limit:"Ketersediaan “online”-nya TIDAK terverifikasi — ini terutama ekstensi editor/alat lokal, disertakan dengan catatan ini agar tidak disalahartikan sebagai builder online.",verified:false},
+{name:"Framer AI",vendor:"Framer B.V.",cat:"D",catLabel:"D · Khusus website",stack:"framer.com: builder website kanvas desain; agen AI membuat/mengedit halaman.",hosting:[N,"Hosting/CDN Framer; domain custom berbayar"],db:[X,"Bukan DB aplikasi — hanya koleksi CMS (konten)"],auth:[X,"Tidak ada sistem auth user untuk app custom"],storage:[N,"Hosting media untuk situs"],server:[X,"Tidak ada backend serverless untuk logika custom (formulir saja)"],exp:"TIDAK BISA — tanpa ekspor HTML/kode, tanpa self-hosting.",price:"Gratis (500 kredit AI, domain framer.website) · Basic $10/bln tahunan ($15 bulanan) · Pro $30 tahunan ($45 bulanan); kursi editor +$20/bln.",limit:"Untuk situs marketing/portofolio — bukan untuk aplikasi yang butuh login & database.",verified:true},
+{name:"10Web AI",vendor:"10Web",cat:"D",catLabel:"D · Website — hybrid WordPress",stack:"10web.io: AI membuat situs WordPress sungguhan di hosting terkelola Google Cloud.",hosting:[N,"Hosting WP terkelola (Google Cloud)"],db:[N,"MySQL WordPress — karena WordPress itu sendiri adalah backend"],auth:[N,"User WordPress / WooCommerce"],storage:[N,"Media WP"],server:[N,"Dalam arti WP: PHP, plugin, WooCommerce; bukan lapisan serverless/DB untuk app custom"],exp:"Ya dalam arti WP — situsnya WordPress, bisa dipindah sebagai WordPress.",price:"Uji coba 3–7 hari menurut listing (tanpa paket gratis berkelanjutan) · AI Starter $10/bln dibayar tahunan (perpanjangan ±$20/bln / $240/thn menurut ulasan ⚠️) · Premium $15 · Ultimate $22,50 (tahunan).",limit:"Backend-nya adalah ekosistem plugin WordPress — tidak ada lapisan database/serverless umum di luar itu.",verified:true},
+{name:"Wegic",vendor:"Wegic AI",cat:"D",catLabel:"D · Khusus website",stack:"wegic.ai: desainer website AI berbasis chat (situs marketing multi-halaman).",hosting:[N,"Hosting Wegic; domain custom berbayar"],db:[X,"Hanya penyimpanan formulir/lead menurut perbandingan"],auth:[X,"Tidak tersedia"],storage:[P,"Media situs saja"],server:[X,"Tidak tersedia"],exp:"Sebagian — unduh kode di Starter+ dilaporkan ⚠️.",price:"Paket kredit Gratis · berbayar mulai ±$39,90/bln menurut satu perbandingan ⚠️ — harga tidak terverifikasi dari sumber resmi.",limit:"Bukan untuk aplikasi: tidak ada DB/auth/fungsi server.",verified:false},
+{name:"Trickle",vendor:"Trickle AI",cat:"D",catLabel:"D · Khusus website ⚠️",stack:"trickle.ai: “Magic Canvas” — website AI, app AI, dan formulir dengan klaim manajemen data.",hosting:[N,"Hosting bawaan ⚠️"],db:[P,"“Data management” untuk formulir/app AI diklaim ⚠️ — tidak terverifikasi sebagai database umum"],auth:[P,"TIDAK TERVERIFIKASI"],storage:[P,"TIDAK TERVERIFIKASI"],server:[P,"TIDAK TERVERIFIKASI"],exp:"Tidak terverifikasi.",price:"Gratis 30 pesan/bln · dari $20/bln menurut listing direktori ⚠️.",limit:"Tidak ditemukan sumber resmi yang memverifikasi penawaran database, auth, storage, atau fungsi server umum — klasifikasikan sebagai builder website/formulir sampai terbukti sebaliknya.",verified:false},
+{name:"BuildShip",vendor:"BuildShip",cat:"B",catLabel:"B · Backend terintegrasi — khusus builder BACKEND visual",stack:"Tujuan produknya memang backend: membangun API & workflow secara visual. Pelengkap builder frontend — bukan app builder penuh, tidak meng-generate aplikasi utuh.",hosting:[N,"Hosting backend visual bawaan"],db:[I,"Firestore / Mongo / Supabase / Postgres / MySQL — ia adalah builder backend"],auth:[I,"Lewat Firebase, dll."],storage:[I,"Lewat layanan terintegrasi"],server:[N,"API, scheduled jobs, cloud functions — semuanya visual"],exp:"Ekspor API/workflow terbatas ⚠️.",price:"Gratis · berbayar ±$15–$25/bln.",limit:"Memakai BuildShip berarti tetap butuh builder frontend terpisah untuk tampilan aplikasinya.",verified:false},
+{name:"Lazy AI",vendor:"Lazy AI (getlazy.ai)",cat:"A",catLabel:"A · All-in-one ⚠️ — cek status pelanggan baru",stack:"Builder full-stack ter-hosting menurut sumber sekunder.",hosting:[N,"Hosting terkelola di Google Cloud, ditagih berbasis pemakaian ⚠️"],db:[N,"Database terpasang bawaan ⚠️"],auth:[P,"Template login ⚠️ — tidak terverifikasi sebagai produk auth bawaan"],storage:[P,"⚠️ Tidak jelas"],server:[N,"Logika backend bawaan ⚠️"],exp:"TIDAK TERVERIFIKASI.",price:"— (lihat peringatan)",limit:"Seluruh klaim di kartu ini dari sumber sekunder ⚠️.",sunset:"Halaman harganya dilaporkan menyatakan TIDAK menerima pelanggan baru (ringkasan direktori) — jangan mulai di sini tanpa memeriksa statusnya langsung.",verified:false}
+];
+
+var grid=document.getElementById('grid'), empty=document.getElementById('empty'), count=document.getElementById('count');
+var searchEl=document.getElementById('search'), activeCat='all';
+var STLBL={NATIVE:'NATIVE',INTEGRATED:'INTEGRATED',BYO:'BYO',NONE:'TIDAK ADA',PART:'SEBAGIAN'};
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function mrow(lbl,item){return '<div class="mrow"><span class="lbl">'+lbl+'</span><span class="st st-'+item[0]+'">'+STLBL[item[0]]+'</span><span class="val">'+esc(item[1])+'</span></div>';}
+
+function render(){
+  var q=searchEl.value.trim().toLowerCase(), shown=0, html='';
+  PLATFORMS.forEach(function(p){
+    if(activeCat==='native' && p.db[0]!=='NATIVE') return;
+    if(activeCat!=='all' && activeCat!=='native' && p.cat!==activeCat) return;
+    var hay=(p.name+' '+p.vendor+' '+p.stack+' '+p.db[1]+' '+p.hosting[1]).toLowerCase();
+    if(q && hay.indexOf(q)===-1) return;
+    shown++;
+    html+='<article class="pcard'+(p.sunset?' sunset':'')+'">'
+      +'<div class="pcard-top"><div><h3>'+esc(p.name)+'</h3><div class="vendor">'+esc(p.vendor)+(p.verified?'':' · ⚠️ belum terverifikasi dari dokumentasi resmi')+'</div></div><span class="cat-tag tag-'+p.cat+'">'+esc(p.catLabel)+'</span></div>'
+      +'<p class="stack">'+esc(p.stack)+'</p>'
+      +'<div class="matrix">'
+      +mrow('Hosting',p.hosting)+mrow('Database',p.db)+mrow('Auth / Login',p.auth)+mrow('Storage',p.storage)+mrow('Fungsi Server',p.server)
+      +'</div>'
+      +(p.sunset?'<div class="alert-line">⛔ '+esc(p.sunset)+'</div>':'')
+      +'<details><summary>Ekspor kode, batasan &amp; detail</summary>'
+      +'<p><strong>Ekspor / kepemilikan kode:</strong> '+esc(p.exp)+'</p>'
+      +'<p><strong>Batasan backend penting:</strong> '+esc(p.limit)+'</p></details>'
+      +'<div class="price-line"><span class="pl">HARGA (SEBAGAIMANA TERCANTUM DI SUMBER)</span>'+esc(p.price)+'</div>'
+      +'</article>';
+  });
+  grid.innerHTML=html;
+  empty.style.display=shown?'none':'block';
+  count.textContent='Menampilkan '+shown+' dari '+PLATFORMS.length+' platform'+(activeCat==='native'?' dengan database bawaan (NATIVE)':'')+(q?' untuk pencarian “'+searchEl.value.trim()+'”':'')+'.';
+}
+document.querySelectorAll('.pill').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.pill').forEach(function(b){b.setAttribute('aria-pressed','false');});
+    btn.setAttribute('aria-pressed','true'); activeCat=btn.getAttribute('data-cat'); render();
+  });
+});
+searchEl.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
