@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard Guru &amp; Tendik PKKS 2026 — SMP Negeri 1 Bojongsoang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --ink: #17211d;
+        --ink-soft: #45534c;
+        --ink-faint: #6b7a72;
+        --line: #dde4e0;
+        --brand: #0e5c46;
+        --brand-soft: #e2efe9;
+        --accent: #b97d10;
+        --ok: #1d7a4f;
+        --ok-bg: #e3f2e8;
+        --warn: #9a6a07;
+        --warn-bg: #faf0d2;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --none: #7c8a83;
+        --none-bg: #ecefee;
+        --bar-track: #e4eae7;
+        --shadow: 0 1px 2px rgba(23, 33, 29, 0.06), 0 4px 14px rgba(23, 33, 29, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #1a211d;
+          --ink: #e8efeb;
+          --ink-soft: #b3c2ba;
+          --ink-faint: #86978d;
+          --line: #2e3a34;
+          --brand: #4cc39a;
+          --brand-soft: #20382f;
+          --accent: #e0aa3e;
+          --ok: #5cc98d;
+          --ok-bg: #1d3327;
+          --warn: #e5c158;
+          --warn-bg: #38300f;
+          --bad: #f08a84;
+          --bad-bg: #3d1f1d;
+          --none: #93a49b;
+          --none-bg: #242e29;
+          --bar-track: #2b362f;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+      a { color: var(--brand); }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      header.hero { margin-bottom: 22px; }
+      .hero h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .hero .school { font-size: 16px; font-weight: 600; color: var(--brand); margin: 0 0 8px; }
+      .hero .purpose { color: var(--ink-soft); margin: 0 0 14px; max-width: 70ch; }
+      .snapshot {
+        background: var(--brand-soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+      .snapshot strong { color: var(--ink); }
+
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 28px; }
+      .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+      .kpi .num { font-size: 30px; font-weight: 700; line-height: 1.1; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .kpi .lbl { font-weight: 600; margin-top: 4px; }
+      .kpi .sub { color: var(--ink-faint); font-size: 13px; margin-top: 2px; }
+      .kpi.alert .num { color: var(--bad); }
+      .kpi.good .num { color: var(--ok); }
+
+      section { margin-bottom: 34px; }
+      h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .section-note { color: var(--ink-soft); margin: 0 0 14px; max-width: 78ch; font-size: 14px; }
+
+      .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 8px 18px; }
+      .cov-row { display: grid; grid-template-columns: 250px 1fr 300px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .cov-row:last-child { border-bottom: none; }
+      .cov-name { font-weight: 600; font-size: 14px; }
+      .cov-name .code { color: var(--ink-faint); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; font-weight: 500; margin-left: 6px; }
+      .cov-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--bar-track); }
+      .cov-bar .seg-ok { background: var(--ok); }
+      .cov-bar .seg-bad { background: var(--bad); }
+      .cov-bar .seg-none { background: var(--none); opacity: 0.45; }
+      .cov-nums { display: flex; gap: 14px; font-size: 13px; flex-wrap: wrap; }
+      .cov-nums b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; }
+      .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+      .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); } .dot.none { background: var(--none); }
+
+      .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+      .controls label { font-weight: 600; font-size: 14px; }
+      #search {
+        flex: 1 1 260px; max-width: 460px;
+        padding: 10px 14px; font: inherit; font-size: 15px;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink);
+      }
+      #search:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+      #result-count { color: var(--ink-faint); font-size: 13.5px; }
+      #sort-select { display: none; padding: 9px 10px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+      .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+
+      .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+      table { border-collapse: collapse; width: 100%; }
+      thead th {
+        position: sticky; top: 0; z-index: 2;
+        background: var(--surface);
+        text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em;
+        color: var(--ink-soft); border-bottom: 2px solid var(--line);
+        padding: 0;
+      }
+      thead th button {
+        all: unset; display: block; width: 100%; cursor: pointer;
+        padding: 12px 14px; font: inherit; color: inherit;
+      }
+      thead th button:hover { color: var(--brand); }
+      thead th button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+      thead th .arrow { font-size: 10px; margin-left: 4px; }
+      tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+      tbody tr:last-child td { border-bottom: none; }
+      @media (prefers-color-scheme: light) { tbody tr.has-empty { background: rgba(179, 38, 30, 0.045); } }
+      @media (prefers-color-scheme: dark) { tbody tr.has-empty { background: rgba(240, 138, 132, 0.07); } }
+      td.name a { font-weight: 600; text-decoration: none; }
+      td.name a:hover { text-decoration: underline; }
+      .num { font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; }
+      .pbar { display: block; height: 6px; border-radius: 3px; background: var(--bar-track); margin-top: 5px; min-width: 90px; }
+      .pbar > div { height: 100%; border-radius: 3px; background: var(--brand); }
+      .pbar.full > div { background: var(--ok); }
+      .badge {
+        display: inline-block; font-size: 12px; font-weight: 600;
+        background: var(--bad-bg); color: var(--bad);
+        border: 1px solid var(--bad); border-radius: 999px;
+        padding: 1px 9px; margin: 0 4px 4px 0; white-space: nowrap;
+      }
+      .dash { color: var(--ink-faint); }
+      .no-result { padding: 22px; text-align: center; color: var(--ink-faint); }
+
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 18px; scroll-margin-top: 16px; }
+      .card:target { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft), var(--shadow); }
+      .card h3 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.3; }
+      .card .summary { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 14px; }
+      .card .summary b { color: var(--ink); }
+      .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .chip { border-radius: 9px; padding: 8px 11px; font-size: 13px; border: 1px solid var(--line); }
+      .chip .an { display: block; font-weight: 600; line-height: 1.3; }
+      .chip .st { font-size: 12.5px; }
+      .chip.filled { background: var(--ok-bg); border-color: transparent; }
+      .chip.filled .st { color: var(--ok); font-weight: 600; }
+      .chip.empty { background: var(--bad-bg); border-color: transparent; }
+      .chip.empty .st { color: var(--bad); font-weight: 700; }
+      .chip.none { background: var(--none-bg); border-color: transparent; }
+      .chip.none .an { color: var(--ink-soft); }
+      .chip.none .st { color: var(--ink-faint); }
+
+      .follow-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px 18px; }
+      .follow-item { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .follow-item:last-child { border-bottom: none; }
+      .follow-item a { font-weight: 600; text-decoration: none; }
+      .follow-item a:hover { text-decoration: underline; }
+      .follow-item .note { color: var(--ink-soft); font-size: 13.5px; width: 100%; }
+
+      .method { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 22px; }
+      .method ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-soft); }
+      .method li { margin-bottom: 7px; }
+      .method li b { color: var(--ink); }
+
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .cards { grid-template-columns: 1fr; }
+        .cov-row { grid-template-columns: 1fr; gap: 6px; }
+      }
+      @media (max-width: 760px) {
+        #sort-select { display: inline-block; }
+        .table-wrap { border: none; box-shadow: none; background: transparent; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        thead { display: none; }
+        tbody tr {
+          background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+          box-shadow: var(--shadow); padding: 8px 6px; margin-bottom: 12px;
+        }
+        tbody tr.has-empty { border-color: var(--bad); }
+        tbody td { border-bottom: none; padding: 6px 14px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+        tbody td::before {
+          content: attr(data-label); font-size: 11.5px; font-weight: 600;
+          text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint);
+          flex: 0 0 auto; padding-top: 2px;
+        }
+        tbody td.name { font-size: 16px; }
+        tbody td.name::before { display: none; }
+        td .cell-main { text-align: right; }
+        .pbar { margin-left: auto; }
+      }
+      @media (max-width: 480px) {
+        .wrap { padding: 20px 14px 48px; }
+        .hero h1 { font-size: 25px; }
+        .chips { grid-template-columns: 1fr; }
+        .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+      }
+      @media print {
+        body { background: #fff; }
+        .controls, .legend { display: none; }
+        .card, tbody tr, .kpi { break-inside: avoid; box-shadow: none; }
+        thead th { position: static; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Dashboard Guru &amp; Tendik PKKS 2026</h1>
+        <p class="school">SMP Negeri 1 Bojongsoang</p>
+        <p class="purpose">Memantau siapa sudah dan belum mengunggah dokumen bukti PKKS 2026 — per guru dan tenaga kependidikan, berdasarkan folder perorangan resmi di Google Drive Bersama KURIKULUM.</p>
+        <div class="snapshot"><strong>Potret data: Rabu, 4 November 2026 pukul 21.04 WIB</strong> — isi folder berubah setiap hari; angka di halaman ini diperbarui dengan pemindaian ulang.</div>
+      </header>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="num">61</div>
+          <div class="lbl">Guru &amp; tendik terpantau</div>
+          <div class="sub">dari folder perorangan di 12 area bukti</div>
+        </div>
+        <div class="kpi good">
+          <div class="num">3</div>
+          <div class="lbl">Terisi lengkap di 12 area</div>
+          <div class="sub">Dwi Sismiatun · Ema Nurhalimah · Ruliyanti Sri Yunarziah</div>
+        </div>
+        <div class="kpi alert">
+          <div class="num">16</div>
+          <div class="lbl">Masih punya folder kosong</div>
+          <div class="sub">folder perorangan sudah dibuat, tetapi belum ada isinya</div>
+        </div>
+        <div class="kpi alert">
+          <div class="num">8</div>
+          <div class="lbl">Folder kosong terbanyak per area</div>
+          <div class="sub">Laporan Guru Wali — 8 orang foldernya masih kosong</div>
+        </div>
+      </div>
+
+      <section aria-labelledby="h-cakupan">
+        <h2 id="h-cakupan">Cakupan per Area</h2>
+        <p class="section-note">Hitungan berdasarkan folder perorangan resmi di tiap area; satu orang dapat muncul di banyak area, dan tidak semua area berlaku untuk semua orang.</p>
+        <div class="panel" id="coverage"></div>
+      </section>
+
+      <section aria-labelledby="h-indeks">
+        <h2 id="h-indeks">Indeks Guru &amp; Tendik</h2>
+        <p class="section-note">Klik judul kolom untuk mengurutkan. Klik nama untuk melompat ke kartu rincian orang tersebut. Kolom <b>Folder Kosong</b> adalah prioritas tindak lanjut: foldernya sudah ada, tinggal diisi.</p>
+        <div class="controls">
+          <label for="search">Cari nama</label>
+          <input id="search" type="search" placeholder="Ketik nama guru / tendik…" autocomplete="off" />
+          <select id="sort-select" aria-label="Urutkan berdasarkan">
+            <option value="name:asc">Nama A–Z</option>
+            <option value="filled:desc">Area terisi terbanyak</option>
+            <option value="filled:asc">Area terisi paling sedikit</option>
+            <option value="empty:desc">Folder kosong terbanyak</option>
+            <option value="total:desc">Total berkas terbanyak</option>
+            <option value="activity:desc">Aktivitas terbaru</option>
+          </select>
+          <span id="result-count" role="status"></span>
+        </div>
+        <div class="legend">
+          <span><span class="dot ok"></span>Terisi — folder berisi berkas</span>
+          <span><span class="dot bad"></span>Kosong — folder ada, belum berisi</span>
+          <span><span class="dot none"></span>Tidak ada folder — area mungkin tidak berlaku untuk orang ini</span>
+        </div>
+        <div class="table-wrap">
+          <table id="index-table">
+            <thead>
+              <tr>
+                <th data-key="name" aria-sort="ascending"><button type="button">Nama<span class="arrow">▲</span></button></th>
+                <th data-key="filled"><button type="button">Area Terisi<span class="arrow"></span></button></th>
+                <th data-key="empty"><button type="button">Folder Kosong<span class="arrow"></span></button></th>
+                <th data-key="total"><button type="button">Total Berkas di Folder Pribadi<span class="arrow"></span></button></th>
+                <th data-key="mod"><button type="button">Berkas Diubah oleh Akun Sendiri<span class="arrow"></span></button></th>
+                <th data-key="activity"><button type="button">Aktivitas Terakhir<span class="arrow"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="index-body"></tbody>
+          </table>
+          <div class="no-result" id="no-result" hidden>Tidak ada nama yang cocok dengan pencarian.</div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-tindak">
+        <h2 id="h-tindak">Perlu Ditindaklanjuti</h2>
+        <p class="section-note">16 guru &amp; tendik yang folder perorangannya sudah dibuat tetapi masih kosong. Mengisi folder-folder ini adalah langkah tercepat menaikkan kesiapan PKKS 2026.</p>
+        <div class="follow-list" id="follow-list"></div>
+      </section>
+
+      <section aria-labelledby="h-rincian">
+        <h2 id="h-rincian">Rincian per Orang</h2>
+        <p class="section-note">Status ke-12 area bukti untuk setiap guru &amp; tendik. Pencarian di atas juga menyaring kartu-kartu ini.</p>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section aria-labelledby="h-metode">
+        <h2 id="h-metode">Cara Membaca &amp; Catatan Data</h2>
+        <div class="method">
+          <ul>
+            <li><b>Sumber status.</b> Status dibaca dari isi folder perorangan resmi di 12 area bukti dalam folder PKKS 2026 (Drive Bersama KURIKULUM): folder berisi berkas = <b>Terisi</b>, folder ada tetapi kosong = <b>Kosong</b>, dan tidak ditemukan folder atas nama orang tersebut = <b>Tidak ada folder</b>.</li>
+            <li><b>“Tidak ada folder” bukan otomatis kekurangan.</b> Beberapa area hanya berlaku untuk sebagian guru/tendik — misalnya Daftar Cuti hanya bagi yang mengambil cuti, dan Wali Kelas hanya bagi yang menjadi wali kelas.</li>
+            <li><b>Kolom akun pengunggah.</b> Angka ini menunjukkan berkas di seluruh folder PKKS 2026 yang terakhir diubah oleh akun orang tersebut. Sebagian besar dokumen diunggah oleh tim admin kecil, jadi angka 0 pada kolom ini wajar dan <b>bukan</b> berarti yang bersangkutan tidak berkontribusi — acuan tanggung jawabnya adalah isi folder perorangan.</li>
+            <li><b>Variasi nama sudah digabung.</b> Folder dengan singkatan, salah eja, atau awalan “DUPLIKAT_” diperlakukan sebagai orang yang sama. Des Erita Fenti juga memiliki folder duplikat bernama “Des E.F” yang masih kosong.</li>
+            <li><b>Folder bersama tidak dihitung per orang.</b> Folder “.SERTIFIKAT PELATIHAN ASN SIMALABAR” di area Pengembangan Kompetensi berisi 206 berkas sertifikat pelatihan bersama, sehingga tidak dimasukkan ke hitungan siapa pun.</li>
+            <li><b>Batas dashboard.</b> Halaman ini memotret kelengkapan unggahan dokumen bukti, bukan menilai kualitas dokumen dan bukan skor resmi Penilaian Kinerja Kepala Sekolah.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      var DATA = {"areas": [["EK", "E-Kinerja Guru"], ["GW", "Laporan Guru Wali"], ["PK", "Pengembangan Kompetensi"], ["DIP", "Data Induk PTK"], ["DPK", "Data Pendidikan & Kualifikasi"], ["DPL", "Data Pelatihan"], ["SK", "SK Pengangkatan & Tugas"], ["SKP", "Sasaran & Penilaian Kinerja"], ["DC", "Daftar Cuti"], ["KP", "Kenaikan Pangkat/Golongan"], ["WK", "Wali Kelas"], ["PA", "Perangkat Ajar"]], "people": [{"id": "guru-ade-rahmat-s-e", "name": "ADE RAHMAT, S.E.", "filled": 5, "empty": 1, "total": 24, "mod": 3, "modLatest": "2026-10-28", "activity": "2026-11-03", "areas": [null, 0, null, 1, 4, 5, 1, null, null, null, null, 13]}, {"id": "guru-agus-hidayat-s-pd-i", "name": "AGUS HIDAYAT, S.Pd.I", "filled": 5, "empty": 1, "total": 11, "mod": 0, "modLatest": null, "activity": "2026-10-31", "areas": [1, 2, null, 2, null, 5, 1, null, null, 0, null, null]}, {"id": "guru-ahmad-zaini-purnomo-s-i-p", "name": "AHMAD ZAINI PURNOMO, S.I.P.", "filled": 7, "empty": 1, "total": 58, "mod": 0, "modLatest": null, "activity": "2026-11-01", "areas": [4, 0, 13, 16, null, 13, 2, null, 9, 1, null, null]}, {"id": "guru-alfian-trie-yandara-s-pd", "name": "ALFIAN TRIE YANDARA, S.Pd", "filled": 3, "empty": 2, "total": 4, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [0, 0, null, 1, 1, 2, null, null, null, null, null, null]}, {"id": "guru-alvian-setyo-purwanto-s-pd", "name": "ALVIAN SETYO PURWANTO, S.Pd", "filled": 10, "empty": 1, "total": 45, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [10, 0, 2, 1, 1, 4, 1, 2, 18, 1, null, 5]}, {"id": "guru-amang-subarna-m-pd-i", "name": "AMANG SUBARNA, M.Pd.I", "filled": 7, "empty": 0, "total": 37, "mod": 0, "modLatest": null, "activity": "2026-10-28", "areas": [19, 2, null, 1, 6, 6, 1, 2, null, null, null, null]}, {"id": "guru-angestiya-pinakesti-s-pd", "name": "ANGESTIYA PINAKESTI, S.Pd", "filled": 6, "empty": 0, "total": 16, "mod": 41, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [null, 1, null, 2, 4, 5, 1, null, null, null, null, 3]}, {"id": "guru-arianti-s-sn", "name": "ARIANTI, S.Sn.", "filled": 10, "empty": 0, "total": 39, "mod": 72, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [9, 3, 3, 1, 4, null, 1, 4, 7, null, 1, 6]}, {"id": "guru-cacih-sukarsih-s-pd", "name": "CACIH SUKARSIH, S.Pd", "filled": 1, "empty": 0, "total": 6, "mod": 0, "modLatest": null, "activity": "2025-03-11", "areas": [6, null, null, null, null, null, null, null, null, null, null, null]}, {"id": "guru-cicah-sumirat-s-pd", "name": "CICAH SUMIRAT, S.Pd.", "filled": 11, "empty": 0, "total": 69, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [11, 3, 4, 3, 4, 18, 1, 2, 8, null, 1, 14]}, {"id": "guru-dadang-gusana-g", "name": "DADANG GUSANA G", "filled": 1, "empty": 0, "total": 4, "mod": 2, "modLatest": "2025-03-05", "activity": "2025-03-10", "areas": [4, null, null, null, null, null, null, null, null, null, null, null]}, {"id": "guru-des-erita-fenti-s-kom", "name": "DES ERITA FENTI, S.KOM", "filled": 9, "empty": 1, "total": 55, "mod": 68, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [3, 0, 32, 2, 4, 4, 3, 2, 3, 2, null, null]}, {"id": "guru-dr-siti-saadah-s-pd-m-m-pd", "name": "DR. SITI SAADAH, S.Pd., M.M.Pd", "filled": 1, "empty": 1, "total": 6, "mod": 7, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [null, null, 0, null, 6, null, null, null, null, null, null, null]}, {"id": "guru-dra-deuis-fitni", "name": "DRA. DEUIS FITNI", "filled": 10, "empty": 0, "total": 63, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [8, 6, 10, 3, 4, 19, 1, 2, 3, 7, null, null]}, {"id": "guru-dra-eulis-herawati", "name": "DRA. EULIS HERAWATI", "filled": 2, "empty": 0, "total": 35, "mod": 0, "modLatest": null, "activity": "2026-05-12", "areas": [21, 14, null, null, null, null, null, null, null, null, null, null]}, {"id": "guru-dra-hj-lilis-rohayati", "name": "DRA. HJ. LILIS ROHAYATI", "filled": 1, "empty": 0, "total": 18, "mod": 0, "modLatest": null, "activity": "2025-12-31", "areas": [18, null, null, null, null, null, null, null, null, null, null, null]}, {"id": "guru-dra-rina-kristin", "name": "DRA. RINA KRISTIN", "filled": 11, "empty": 0, "total": 55, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [8, 2, 12, 6, 4, 5, 1, 2, 2, 8, null, 5]}, {"id": "guru-dwi-sismiatun-s-pd", "name": "DWI SISMIATUN, S.Pd", "filled": 12, "empty": 0, "total": 62, "mod": 58, "modLatest": "2026-11-01", "activity": "2026-11-04", "areas": [9, 3, 6, 2, 5, 9, 2, 8, 3, 7, 2, 6]}, {"id": "guru-eli-lidamasni-prasetya-s-pd", "name": "ELI LIDAMASNI PRASETYA, S.Pd.", "filled": 11, "empty": 0, "total": 41, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [7, 3, 4, 2, null, 7, 3, 2, 3, 3, 1, 6]}, {"id": "guru-ema-nurhalimah-s-pd", "name": "EMA NURHALIMAH, S.Pd.", "filled": 12, "empty": 0, "total": 62, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [13, 9, 4, 2, 3, 9, 1, 3, 4, 1, 2, 11]}, {"id": "guru-ema-rachmawaty-s-h", "name": "EMA RACHMAWATY, S.H.", "filled": 11, "empty": 0, "total": 45, "mod": 56, "modLatest": "2026-11-03", "activity": "2026-11-03", "areas": [9, 11, 5, 1, 4, null, 1, 2, 4, 1, 1, 6]}, {"id": "guru-emi-nuraeni-s-pd", "name": "EMI NURAENI, S.Pd.", "filled": 11, "empty": 0, "total": 65, "mod": 100, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [10, 3, 6, 2, 4, 19, 3, 2, 6, null, 1, 9]}, {"id": "guru-erna-sovianti-s-pd", "name": "ERNA SOVIANTI, S.Pd.", "filled": 11, "empty": 0, "total": 95, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [11, 27, 16, 1, 4, 17, 1, 3, 13, 1, 1, null]}, {"id": "guru-fajar-firmansyah-s-hum", "name": "FAJAR FIRMANSYAH, S.Hum", "filled": 6, "empty": 1, "total": 32, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [0, 3, null, 1, 4, 6, 1, null, null, null, null, 17]}, {"id": "guru-fauziah-candra-purnama-s-pd", "name": "FAUZIAH CANDRA PURNAMA, S.Pd.", "filled": 10, "empty": 0, "total": 103, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [12, 44, 8, 2, 4, 21, 2, 2, 7, null, 1, null]}, {"id": "guru-filda-ramdan-azbarli", "name": "FILDA RAMDAN AZBARLI", "filled": 3, "empty": 0, "total": 7, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [null, null, null, 2, 4, null, 1, null, null, null, null, null]}, {"id": "guru-fitria-sukmawati-kusnadi-s-pd-ing", "name": "FITRIA SUKMAWATI KUSNADI, S.Pd.Ing", "filled": 10, "empty": 0, "total": 113, "mod": 0, "modLatest": null, "activity": "2026-10-31", "areas": [10, 20, 33, 2, 6, 25, 1, null, 10, null, 1, 5]}, {"id": "guru-gita-silvia-ramadanti-s-pd", "name": "GITA SILVIA RAMADANTI, S.Pd", "filled": 6, "empty": 1, "total": 24, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [0, 2, null, 2, 5, 3, 2, null, null, null, null, 10]}, {"id": "guru-hadi-brata-m", "name": "HADI BRATA M", "filled": 2, "empty": 0, "total": 2, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [null, null, null, 1, null, null, 1, null, null, null, null, null]}, {"id": "guru-hafiz-darmawan-s-pd", "name": "HAFIZ DARMAWAN, S.Pd", "filled": 5, "empty": 0, "total": 21, "mod": 0, "modLatest": null, "activity": "2026-10-29", "areas": [1, 14, null, null, 1, 4, 1, null, null, null, null, null]}, {"id": "guru-hj-elia-budiantini-s-pd", "name": "HJ. ELIA BUDIANTINI, S.Pd", "filled": 10, "empty": 1, "total": 38, "mod": 2, "modLatest": "2026-05-19", "activity": "2026-10-31", "areas": [5, 2, 0, 1, 4, 6, 1, 2, 7, 9, null, 1]}, {"id": "guru-hj-enceu-hamidah-s-pd", "name": "HJ. ENCEU HAMIDAH, S.Pd", "filled": 11, "empty": 0, "total": 71, "mod": 2, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [6, 4, 8, 2, 6, 14, 1, 2, 5, 9, null, 14]}, {"id": "guru-hj-savitri-s-pd", "name": "HJ. SAVITRI, S.PD", "filled": 10, "empty": 1, "total": 53, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [7, 1, 14, 2, 4, 0, 5, 2, 7, 5, null, 6]}, {"id": "guru-iis-temawati-s-pd", "name": "IIS TEMAWATI, S.Pd.", "filled": 10, "empty": 0, "total": 80, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [8, 21, 10, 2, 5, 17, 3, 3, 7, null, 4, null]}, {"id": "guru-imas-siti-asriah-s-pd", "name": "IMAS SITI ASRIAH, S.Pd.", "filled": 10, "empty": 0, "total": 36, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [7, 3, 1, 1, 4, 6, 1, 2, 9, null, 2, null]}, {"id": "guru-isnania-meilawati-sekarwulan", "name": "ISNANIA MEILAWATI SEKARWULAN", "filled": 3, "empty": 0, "total": 10, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [null, null, null, 2, 5, 3, null, null, null, null, null, null]}, {"id": "guru-kentik-sri-ambarawati-s-pd", "name": "KENTIK SRI AMBARAWATI, S.Pd", "filled": 11, "empty": 0, "total": 152, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [10, 100, 5, 2, 4, 18, 2, 3, 5, 1, 2, null]}, {"id": "guru-lilis-heriyani-s-pd", "name": "LILIS HERIYANI, S.Pd.", "filled": 9, "empty": 0, "total": 52, "mod": 32, "modLatest": "2026-11-03", "activity": "2026-11-04", "areas": [7, 3, 14, 2, 4, 6, null, 2, 7, 7, null, null]}, {"id": "guru-lilis-nurhapidoh-s-sos", "name": "LILIS NURHAPIDOH, S.Sos.", "filled": 8, "empty": 0, "total": 38, "mod": 48, "modLatest": "2026-11-03", "activity": "2026-11-03", "areas": [4, 16, 2, 1, 4, 9, 1, 1, null, null, null, null]}, {"id": "guru-mia-rachmiaty-s-ag", "name": "MIA RACHMIATY, S.Ag.", "filled": 9, "empty": 0, "total": 44, "mod": 0, "modLatest": null, "activity": "2026-10-31", "areas": [1, 4, 11, 1, null, 10, 7, 2, null, 7, 1, null]}, {"id": "guru-mira-sumirah", "name": "MIRA SUMIRAH", "filled": 4, "empty": 0, "total": 16, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [null, null, null, 1, 6, 4, 5, null, null, null, null, null]}, {"id": "guru-muslichatun-s-pd", "name": "MUSLICHATUN, S.Pd.", "filled": 11, "empty": 0, "total": 91, "mod": 384, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [9, 17, 6, 2, 4, 21, 1, 2, 6, null, 2, 21]}, {"id": "guru-nisa-destriani-futri-s-sos", "name": "NISA DESTRIANI FUTRI, S.Sos", "filled": 7, "empty": 0, "total": 23, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [2, 3, 3, 1, 4, 8, 2, null, null, null, null, null]}, {"id": "guru-nunung-rodiah-s-pd", "name": "NUNUNG RODIAH, S.Pd.", "filled": 11, "empty": 0, "total": 50, "mod": 80, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [3, 21, 2, 1, 4, 5, 1, 1, 2, null, 1, 9]}, {"id": "guru-prida-aprilia-s-pd", "name": "PRIDA APRILIA, S.Pd.", "filled": 7, "empty": 1, "total": 26, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [1, 14, 2, 2, 4, 1, 2, null, null, null, null, 0]}, {"id": "guru-renti-purwanti-s-sn", "name": "RENTI PURWANTI, S.Sn.", "filled": 9, "empty": 0, "total": 53, "mod": 75, "modLatest": "2026-11-03", "activity": "2026-11-03", "areas": [2, 28, 2, 1, 4, 6, 1, null, null, null, 1, 8]}, {"id": "guru-rian-hadiana", "name": "RIAN HADIANA", "filled": 3, "empty": 0, "total": 6, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [null, null, null, 3, 1, null, 2, null, null, null, null, null]}, {"id": "guru-rizal-akhmad-riyadi-s-pd", "name": "RIZAL AKHMAD RIYADI, S.Pd", "filled": 8, "empty": 0, "total": 23, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [null, 1, null, 2, 4, 6, 2, 2, null, null, 1, 5]}, {"id": "guru-rohmat", "name": "ROHMAT", "filled": 0, "empty": 1, "total": 0, "mod": 0, "modLatest": null, "activity": null, "areas": [null, null, null, 0, null, null, null, null, null, null, null, null]}, {"id": "guru-ropik-hikmah-s-sos", "name": "ROPIK HIKMAH, S.Sos.", "filled": 7, "empty": 0, "total": 19, "mod": 32, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [1, 3, 2, 3, 4, 4, 2, null, null, null, null, null]}, {"id": "guru-rosmaini-s-pd-m-m", "name": "ROSMAINI, S.Pd., M.M", "filled": 10, "empty": 0, "total": 46, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [7, 1, 3, 2, 6, 8, 1, 2, 6, 10, null, null]}, {"id": "guru-ruliyanti-sri-yunarziah-m-pd", "name": "RULIYANTI SRI YUNARZIAH, M.Pd.", "filled": 12, "empty": 0, "total": 165, "mod": 0, "modLatest": null, "activity": "2026-11-01", "areas": [12, 4, 63, 1, 10, 48, 3, 6, 5, 1, 4, 8]}, {"id": "guru-salsabila-sina-wardani-s-pd", "name": "SALSABILA SINA WARDANI, S.Pd.", "filled": 10, "empty": 0, "total": 238, "mod": 0, "modLatest": null, "activity": "2026-11-01", "areas": [34, 77, 29, 2, 4, 30, 1, 11, null, null, 1, 49]}, {"id": "guru-shinta-novalia-anggraini-s-pd", "name": "SHINTA NOVALIA ANGGRAINI, S.Pd.", "filled": 10, "empty": 0, "total": 58, "mod": 119, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [10, 16, 3, 2, 4, 11, 3, 2, 6, null, 1, null]}, {"id": "guru-silvia-rindu-astuti-s-pd", "name": "SILVIA RINDU ASTUTI, S.Pd.", "filled": 11, "empty": 0, "total": 72, "mod": 0, "modLatest": null, "activity": "2026-11-03", "areas": [14, 14, 5, 1, 4, 7, 1, 2, 11, null, 1, 12]}, {"id": "guru-sobar-rahmat-s-pd", "name": "SOBAR RAHMAT, S.Pd.", "filled": 10, "empty": 1, "total": 73, "mod": 490, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [12, 0, 22, 2, 4, 11, 1, 2, 3, 1, null, 15]}, {"id": "guru-sukma-fawwaz-somantri-s-pd", "name": "SUKMA FAWWAZ SOMANTRI, S.Pd", "filled": 4, "empty": 1, "total": 11, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [1, 0, null, 3, 2, 5, null, null, null, null, null, null]}, {"id": "guru-ujang-somantri-s-sn", "name": "UJANG SOMANTRI, S.Sn", "filled": 8, "empty": 0, "total": 40, "mod": 0, "modLatest": null, "activity": "2026-10-31", "areas": [7, 16, null, 1, 4, 6, 1, null, 4, null, null, 1]}, {"id": "guru-wanti-daryanti-agustiani-s-pd", "name": "WANTI DARYANTI AGUSTIANI, S.Pd.", "filled": 5, "empty": 1, "total": 32, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [16, 0, 10, 2, 2, null, null, 2, null, null, null, null]}, {"id": "guru-yayan-inayah-shofwati-s-pd-m-pd", "name": "YAYAN INAYAH SHOFWATI, S.Pd., M.Pd", "filled": 11, "empty": 0, "total": 89, "mod": 85, "modLatest": "2026-11-04", "activity": "2026-11-04", "areas": [8, 5, 7, 2, 6, 13, 10, 7, 12, 10, null, 9]}, {"id": "guru-yeti-sumiati-s-pd", "name": "YETI SUMIATI, S.Pd.", "filled": 10, "empty": 0, "total": 63, "mod": 0, "modLatest": null, "activity": "2026-11-04", "areas": [8, 8, 11, 1, 4, 6, 4, 3, 5, null, null, 13]}]};
+      var AREAS = DATA.areas;
+      var PEOPLE = DATA.people;
+
+      var COVERAGE = [
+["EK", 48, 3, 10], ["GW", 43, 8, 10], ["PK", 38, 2, 21], ["DIP", 54, 1, 6],
+        ["DPK", 51, 0, 10], ["DPL", 48, 1, 12], ["SK", 50, 0, 11], ["SKP", 35, 0, 26],
+        ["DC", 32, 0, 29], ["KP", 20, 1, 40], ["WK", 22, 0, 39], ["PA", 28, 1, 32]
+      ];
+      var FOLLOWUP = [
+        ["ALFIAN TRIE YANDARA, S.Pd", "Baru terisi 3 area dengan total 4 berkas — perlu pendampingan pengisian dari awal."],
+        ["ADE RAHMAT, S.E.", ""],
+        ["AGUS HIDAYAT, S.Pd.I", ""],
+        ["AHMAD ZAINI PURNOMO, S.I.P.", ""],
+        ["ALVIAN SETYO PURWANTO, S.Pd", ""],
+        ["DES ERITA FENTI, S.KOM", ""],
+        ["DR. SITI SAADAH, S.Pd., M.M.Pd", ""],
+        ["FAJAR FIRMANSYAH, S.Hum", ""],
+        ["GITA SILVIA RAMADANTI, S.Pd", ""],
+        ["HJ. ELIA BUDIANTINI, S.Pd", ""],
+        ["HJ. SAVITRI, S.PD", ""],
+        ["PRIDA APRILIA, S.Pd.", ""],
+        ["ROHMAT", "Satu-satunya yang belum memiliki isi sama sekali — 0 berkas di seluruh folder perorangannya."],
+        ["SOBAR RAHMAT, S.Pd.", ""],
+        ["SUKMA FAWWAZ SOMANTRI, S.Pd", ""],
+        ["WANTI DARYANTI AGUSTIANI, S.Pd.", ""]
+      ];
+
+      var MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        var p = iso.split("-");
+        return parseInt(p[2], 10) + " " + MONTHS[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function areaName(code) {
+        for (var i = 0; i < AREAS.length; i++) if (AREAS[i][0] === code) return AREAS[i][1];
+        return code;
+      }
+      function emptyAreaNames(p) {
+        var out = [];
+        for (var i = 0; i < AREAS.length; i++) if (p.areas[i] === 0) out.push(AREAS[i][1]);
+        return out;
+      }
+
+      (function renderCoverage() {
+        var html = "";
+        COVERAGE.forEach(function (row) {
+          var code = row[0], f = row[1], e = row[2], n = row[3], tot = f + e + n;
+          html += '<div class="cov-row">'
+            + '<div class="cov-name">' + esc(areaName(code)) + '<span class="code">' + code + '</span></div>'
+            + '<div class="cov-bar" role="img" aria-label="Terisi ' + f + ', kosong ' + e + ', belum ada folder ' + n + '">'
+            + '<div class="seg-ok" style="width:' + (f / tot * 100) + '%"></div>'
+            + '<div class="seg-bad" style="width:' + (e / tot * 100) + '%"></div>'
+            + '<div class="seg-none" style="width:' + (n / tot * 100) + '%"></div></div>'
+            + '<div class="cov-nums">'
+            + '<span><span class="dot ok"></span>Terisi <b>' + f + '</b></span>'
+            + '<span><span class="dot bad"></span>Kosong <b>' + e + '</b></span>'
+            + '<span><span class="dot none"></span>Belum ada folder <b>' + n + '</b></span>'
+            + '</div></div>';
+        });
+        document.getElementById("coverage").innerHTML = html;
+      })();
+
+      var state = { key: "name", dir: 1, query: "" };
+      var tbody = document.getElementById("index-body");
+
+      function sortVal(p, key) {
+        if (key === "name") return p.name;
+        if (key === "activity") return p.activity || "";
+        return p[key];
+      }
+      function sortedPeople() {
+        var arr = PEOPLE.slice();
+        arr.sort(function (a, b) {
+          var va = sortVal(a, state.key), vb = sortVal(b, state.key);
+          if (typeof va === "string") return state.dir * va.localeCompare(vb, "id");
+          return state.dir * (va - vb);
+        });
+        return arr;
+      }
+      function renderTable() {
+        var q = state.query.trim().toLowerCase();
+        var rows = sortedPeople().filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) !== -1; });
+        var html = "";
+        rows.forEach(function (p) {
+          var empties = emptyAreaNames(p);
+          var kosongCell = empties.length
+            ? empties.map(function (n) { return '<span class="badge">' + esc(n) + '</span>'; }).join("")
+            : '<span class="dash">—</span>';
+          var pct = Math.round(p.filled / 12 * 100);
+          html += '<tr class="' + (p.empty > 0 ? "has-empty" : "") + '" data-id="' + p.id + '">'
+            + '<td class="name" data-label="Nama"><a href="#' + p.id + '">' + esc(p.name) + '</a></td>'
+            + '<td data-label="Area Terisi"><span class="cell-main"><span class="num">' + p.filled + ' dari 12</span>'
+            + '<span class="pbar' + (p.filled === 12 ? " full" : "") + '"><div style="width:' + pct + '%"></div></span></span></td>'
+            + '<td data-label="Folder Kosong"><span class="cell-main">' + kosongCell + '</span></td>'
+            + '<td data-label="Total Berkas"><span class="cell-main num">' + p.total + ' berkas</span></td>'
+            + '<td data-label="Akun Sendiri"><span class="cell-main num">' + p.mod + ' berkas</span></td>'
+            + '<td data-label="Aktivitas Terakhir"><span class="cell-main num">' + fmtDate(p.activity) + '</span></td>'
+            + '</tr>';
+        });
+        tbody.innerHTML = html;
+        document.getElementById("no-result").hidden = rows.length > 0;
+        document.getElementById("result-count").textContent =
+          "Menampilkan " + rows.length + " dari " + PEOPLE.length + " orang";
+        var show = {};
+        rows.forEach(function (p) { show[p.id] = true; });
+        Array.prototype.forEach.call(document.querySelectorAll("#cards .card"), function (c) {
+          c.style.display = show[c.id] ? "" : "none";
+        });
+      }
+
+      function setSort(key, dir) {
+        state.key = key; state.dir = dir;
+        var ths = document.querySelectorAll("#index-table thead th");
+        Array.prototype.forEach.call(ths, function (th) {
+          var arrow = th.querySelector(".arrow");
+          if (th.getAttribute("data-key") === key) {
+            th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+            arrow.textContent = dir === 1 ? "▲" : "▼";
+          } else {
+            th.removeAttribute("aria-sort");
+            arrow.textContent = "";
+          }
+        });
+        var sel = document.getElementById("sort-select");
+        var v = key + ":" + (dir === 1 ? "asc" : "desc");
+        for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) sel.selectedIndex = i;
+        renderTable();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("#index-table thead th button"), function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.parentNode.getAttribute("data-key");
+          if (state.key === key) setSort(key, -state.dir);
+          else setSort(key, key === "name" || key === "activity" ? 1 : -1);
+        });
+      });
+      document.getElementById("sort-select").addEventListener("change", function () {
+        var parts = this.value.split(":");
+        setSort(parts[0], parts[1] === "asc" ? 1 : -1);
+      });
+      document.getElementById("search").addEventListener("input", function () {
+        state.query = this.value;
+        renderTable();
+      });
+
+      (function renderFollowup() {
+        var byName = {};
+        PEOPLE.forEach(function (p) { byName[p.name] = p; });
+        var html = "";
+        FOLLOWUP.forEach(function (item) {
+          var p = byName[item[0]];
+          if (!p) return;
+          var badges = emptyAreaNames(p).map(function (n) {
+            return '<span class="badge">' + esc(n) + ' — kosong</span>';
+          }).join("");
+          html += '<div class="follow-item"><a href="#' + p.id + '">' + esc(p.name) + '</a> ' + badges
+            + (item[1] ? '<span class="note">' + esc(item[1]) + '</span>' : "")
+            + '</div>';
+        });
+        document.getElementById("follow-list").innerHTML = html;
+      })();
+
+      (function renderCards() {
+        var html = "";
+        PEOPLE.forEach(function (p) {
+          var chips = "";
+          AREAS.forEach(function (a, i) {
+            var v = p.areas[i];
+            if (v === null) chips += '<div class="chip none"><span class="an">' + esc(a[1]) + '</span><span class="st">Tidak ada folder</span></div>';
+            else if (v === 0) chips += '<div class="chip empty"><span class="an">' + esc(a[1]) + '</span><span class="st">Kosong — belum ada berkas</span></div>';
+            else chips += '<div class="chip filled"><span class="an">' + esc(a[1]) + '</span><span class="st">Terisi • ' + v + ' berkas</span></div>';
+          });
+          var modLine = p.mod > 0
+            ? 'Akun sendiri terakhir mengubah <b>' + p.mod + ' berkas</b> (terakhir ' + fmtDate(p.modLatest) + ')'
+            : 'Akun sendiri: <b>0 berkas</b> diubah';
+          html += '<article class="card" id="' + p.id + '">'
+            + '<h3>' + esc(p.name) + '</h3>'
+            + '<p class="summary">Terisi <b>' + p.filled + ' dari 12 area</b>'
+            + (p.empty > 0 ? ' · <b>' + p.empty + ' folder masih kosong</b>' : ' · tidak ada folder kosong')
+            + ' · total <b>' + p.total + ' berkas</b> di folder pribadi'
+            + ' · aktivitas folder terakhir <b>' + fmtDate(p.activity) + '</b>'
+            + ' · ' + modLine + '</p>'
+            + '<div class="chips">' + chips + '</div></article>';
+        });
+        document.getElementById("cards").innerHTML = html;
+      })();
+
+      renderTable();
+    </script>
+  </body>
+</html>

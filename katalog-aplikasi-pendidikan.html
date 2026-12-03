@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Katalog Aplikasi Pendidikan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --bg-soft:#eceff2;
+    --surface:#ffffff;
+    --surface-2:#f8f9fa;
+    --text:#131a22;
+    --muted:#5c6875;
+    --muted-2:#8491a0;
+    --border:#dfe4ea;
+    --border-strong:#cbd3dd;
+    --accent:#0f766e;
+    --accent-ink:#0b5e57;
+    --accent-soft:#e6f4f1;
+    --amber:#92400e;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.05);
+    --shadow-hover:0 2px 4px rgba(16,24,40,.06),0 16px 32px rgba(16,24,40,.08);
+    --radius:16px;
+    --radius-sm:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117;
+      --bg-soft:#111820;
+      --surface:#151d27;
+      --surface-2:#1a242f;
+      --text:#eef2f6;
+      --muted:#9aabb9;
+      --muted-2:#778898;
+      --border:#26313e;
+      --border-strong:#354453;
+      --accent:#2dd4bf;
+      --accent-ink:#5eead4;
+      --accent-soft:#12312d;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+      --shadow-hover:0 2px 4px rgba(0,0,0,.35),0 16px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- Header ---------- */
+  header{padding:36px 0 8px}
+  .topline{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    margin-bottom:22px;
+  }
+  .source-note{
+    font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .dot-sep{width:3px;height:3px;border-radius:50%;background:var(--muted-2);display:inline-block}
+  h1{
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;max-width:720px;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{
+    font-size:17px;color:var(--muted);max-width:680px;margin:0;line-height:1.65;
+  }
+  .lead strong{color:var(--text);font-weight:700}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:12px;margin:28px 0 8px;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px 18px 16px;box-shadow:var(--shadow);
+  }
+  .stat-big{grid-row:span 1;background:var(--text);color:var(--bg);border-color:var(--text)}
+  @media (prefers-color-scheme: dark){ .stat-big{background:#eef2f6;color:#0d1117;border-color:#eef2f6} }
+  .stat-num{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .stat-big .stat-num{font-size:44px}
+  .stat-label{font-size:13px;font-weight:600;margin-top:6px}
+  .stat-sub{font-size:12.5px;opacity:.75;margin-top:2px;line-height:1.45}
+  .stat-num-sm{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .breakdown{margin-top:28px}
+  .breakdown h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px}
+  .breakdown-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .bd-item{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 12px 10px;
+    cursor:pointer;text-align:left;font-family:inherit;color:var(--text);transition:border-color .15s, transform .15s;
+    width:100%;
+  }
+  .bd-item:hover{border-color:var(--accent)}
+  .bd-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .bd-count{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;line-height:1}
+  .bd-name{font-size:12px;color:var(--muted);line-height:1.35;margin-top:5px;font-weight:600}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    padding:18px 0 14px;margin-top:18px;
+    border-bottom:1px solid var(--border);
+  }
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-box{
+    flex:1 1 280px;display:flex;align-items:center;gap:10px;
+    background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:0 14px;
+  }
+  .search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search-box svg{flex:none;color:var(--muted)}
+  .search-box input{
+    flex:1;border:0;outline:0;background:transparent;color:var(--text);
+    font:inherit;font-size:15px;padding:13px 0;min-width:0;
+  }
+  .search-box input::placeholder{color:var(--muted-2)}
+  .clear-btn{
+    display:none;border:0;background:var(--bg-soft);color:var(--muted);width:26px;height:26px;border-radius:50%;
+    cursor:pointer;font-size:15px;line-height:1;align-items:center;justify-content:center;flex:none;
+  }
+  .clear-btn.show{display:flex}
+  .result-line{font-size:13.5px;color:var(--muted);white-space:nowrap;align-self:center;padding:0 4px}
+  .result-line strong{color:var(--text)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--border-strong);background:var(--surface);color:var(--text);
+    padding:8px 13px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .chip:hover{border-color:var(--accent)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .chip .n{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:var(--bg-soft);color:var(--muted);border-radius:999px;padding:1px 7px}
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chip[aria-pressed="true"] .n{background:rgba(127,127,127,.25);color:inherit}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{background:#eef2f6;color:#0d1117;border-color:#eef2f6} }
+
+  /* ---------- Category sections ---------- */
+  section.cat{margin-top:38px}
+  section.cat[hidden]{display:none}
+  .cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .cat-head h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:800}
+  .cat-count{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent-ink);background:var(--accent-soft);padding:2px 9px;border-radius:999px;font-weight:700}
+  .cat-desc{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+    transition:box-shadow .18s,border-color .18s;
+  }
+  .card:hover{box-shadow:var(--shadow-hover);border-color:var(--border-strong)}
+  .card[hidden]{display:none}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .avatar{
+    width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;
+  }
+  .cat-tag{
+    font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;text-align:right;
+  }
+  .card h3{font-size:17.5px;margin:0;line-height:1.3;letter-spacing:-.01em}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+  .domain{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-2);word-break:break-all;margin-top:-6px}
+  .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6;flex:1}
+  .visit{
+    display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--accent-ink);
+    text-decoration:none;margin-top:2px;
+  }
+  .visit:hover{text-decoration:underline;text-underline-offset:3px}
+  .visit svg{flex:none}
+
+  /* category hues */
+  .c-lms{--hue:#0e7490}.c-sis{--hue:#1e40af}.c-ujian{--hue:#b45309}.c-kelas{--hue:#15803d}
+  .c-perpus{--hue:#9a3412}.c-mandiri{--hue:#6d28d9}.c-rencana{--hue:#be185d}
+  .avatar{background:var(--hue)}
+  .cat-tag{background:color-mix(in srgb, var(--hue) 12%, var(--surface));color:var(--hue);border:1px solid color-mix(in srgb, var(--hue) 25%, transparent)}
+  @media (prefers-color-scheme: dark){ .cat-tag{color:color-mix(in srgb, var(--hue) 55%, white)} .avatar{filter:brightness(1.08)} }
+
+  .empty{
+    display:none;text-align:center;padding:56px 20px;background:var(--surface);
+    border:1px dashed var(--border-strong);border-radius:var(--radius);margin-top:28px;
+  }
+  .empty.show{display:block}
+  .empty strong{display:block;font-size:18px;margin-bottom:6px}
+  .empty p{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+  .empty button{
+    font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:0;border-radius:10px;
+    background:var(--text);color:var(--bg);padding:10px 18px;
+  }
+  @media (prefers-color-scheme: dark){ .empty button{background:#eef2f6;color:#0d1117} }
+
+  footer{
+    margin-top:56px;border-top:1px solid var(--border);padding-top:22px;
+    display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+    font-size:13px;color:var(--muted);line-height:1.6;
+  }
+  footer a{color:var(--accent-ink);font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .breakdown-grid{grid-template-columns:repeat(4,1fr)}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px 48px}
+    header{padding-top:24px}
+    .grid{grid-template-columns:1fr}
+    .breakdown-grid{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat-big{grid-column:span 2}
+    .controls{padding-top:12px}
+    .result-line{width:100%;padding:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="topline">
+      <div class="source-note">
+        <span>Katalog aplikasi open-source &amp; self-hosted</span>
+        <span class="dot-sep"></span>
+        <span>40 aplikasi · 7 kategori</span>
+      </div>
+    </div>
+    <h1>Katalog Aplikasi <em>Pendidikan</em></h1>
+    <p class="lead">Daftar aplikasi untuk sekolah, guru, dan siswa — dari LMS dan sistem informasi sekolah sampai alat bantu kelas, perpustakaan digital, dan perencana belajar. Setiap kartu terhubung langsung ke <strong>situs resminya</strong>.</p>
+
+    <div class="stats" aria-label="Ringkasan katalog">
+      <div class="stat stat-big">
+        <div class="stat-num">40</div>
+        <div class="stat-label">Aplikasi pendidikan</div>
+        <div class="stat-sub">Semua dengan tautan ke situs / repositori resmi</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Kategori</div>
+        <div class="stat-sub">LMS hingga perencana</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num-sm">11 aplikasi</div>
+        <div class="stat-label">Kategori terbesar</div>
+        <div class="stat-sub">LMS / E-Learning</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num-sm">6 dari La Digitale</div>
+        <div class="stat-label">Keluarga alat kelas</div>
+        <div class="stat-sub">Digiscreen s.d. Digitranscode</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <h2>Jumlah per kategori — klik untuk memfilter</h2>
+      <div class="breakdown-grid" id="breakdownGrid">
+        <button class="bd-item" data-filter="lms"><div class="bd-count">11</div><div class="bd-name">LMS / E-Learning</div></button>
+        <button class="bd-item" data-filter="sis"><div class="bd-count">3</div><div class="bd-name">SIS / Manajemen Sekolah</div></button>
+        <button class="bd-item" data-filter="ujian"><div class="bd-count">6</div><div class="bd-name">Ujian, Asesmen &amp; Kuis</div></button>
+        <button class="bd-item" data-filter="kelas"><div class="bd-count">8</div><div class="bd-name">Alat Bantu Kelas &amp; Kreativitas</div></button>
+        <button class="bd-item" data-filter="perpus"><div class="bd-count">5</div><div class="bd-name">Perpustakaan &amp; Konten Digital</div></button>
+        <button class="bd-item" data-filter="mandiri"><div class="bd-count">5</div><div class="bd-name">Belajar Mandiri &amp; Latihan</div></button>
+        <button class="bd-item" data-filter="rencana"><div class="bd-count">2</div><div class="bd-name">Perencana Siswa &amp; Guru</div></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <label class="search-box" for="searchInput">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Cari nama aplikasi… misalnya Moodle, Anki, Kiwix" autocomplete="off" />
+        <button class="clear-btn" id="clearBtn" type="button" aria-label="Hapus pencarian">×</button>
+      </label>
+      <div class="result-line" id="resultLine" role="status" aria-live="polite">Menampilkan <strong>40</strong> dari 40 aplikasi</div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter kategori">
+      <button class="chip" data-filter="all" aria-pressed="true">Semua <span class="n">40</span></button>
+      <button class="chip" data-filter="lms" aria-pressed="false">LMS / E-Learning <span class="n">11</span></button>
+      <button class="chip" data-filter="sis" aria-pressed="false">SIS / Manajemen Sekolah <span class="n">3</span></button>
+      <button class="chip" data-filter="ujian" aria-pressed="false">Ujian, Asesmen &amp; Kuis <span class="n">6</span></button>
+      <button class="chip" data-filter="kelas" aria-pressed="false">Alat Bantu Kelas <span class="n">8</span></button>
+      <button class="chip" data-filter="perpus" aria-pressed="false">Perpustakaan &amp; Konten <span class="n">5</span></button>
+      <button class="chip" data-filter="mandiri" aria-pressed="false">Belajar Mandiri <span class="n">5</span></button>
+      <button class="chip" data-filter="rencana" aria-pressed="false">Perencana <span class="n">2</span></button>
+    </div>
+  </div>
+
+  <main id="catalog">
+
+    <!-- LMS -->
+    <section class="cat" data-cat="lms" aria-labelledby="h-lms">
+      <div class="cat-head"><h2 id="h-lms">LMS / E-Learning</h2><span class="cat-count">11 aplikasi</span></div>
+      <p class="cat-desc">Platform pembelajaran daring untuk mengelola kursus, materi, tugas, dan penilaian.</p>
+      <div class="grid">
+        <article class="card c-lms" data-name="moodle"><div class="card-top"><div class="avatar">Mo</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://moodle.org/" target="_blank" rel="noopener">Moodle</a></h3><div class="domain">moodle.org</div><p>LMS open source terpopuler di dunia; guru membuat kursus daring berisi materi, tugas, kuis, forum, dan penilaian.</p><a class="visit" href="https://moodle.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="chamilo"><div class="card-top"><div class="avatar">Ch</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://chamilo.org/" target="_blank" rel="noopener">Chamilo</a></h3><div class="domain">chamilo.org</div><p>LMS untuk pembelajaran dan pelatihan daring, dipakai sekolah, kampus, dan perusahaan.</p><a class="visit" href="https://chamilo.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="ilias"><div class="card-top"><div class="avatar">IL</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://www.ilias.de" target="_blank" rel="noopener">ILIAS</a></h3><div class="domain">ilias.de</div><p>LMS asal Jerman yang kuat untuk e-learning terstruktur, termasuk dukungan standar SCORM dan sertifikasi.</p><a class="visit" href="https://www.ilias.de" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="canvas lms"><div class="card-top"><div class="avatar">Ca</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://www.instructure.com/canvas/" target="_blank" rel="noopener">Canvas LMS</a></h3><div class="domain">instructure.com/canvas</div><p>LMS modern dari Instructure, banyak dipakai sekolah dan universitas terutama di Amerika Serikat.</p><a class="visit" href="https://www.instructure.com/canvas/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="edx"><div class="card-top"><div class="avatar">ed</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://www.edx.org/" target="_blank" rel="noopener">edX</a></h3><div class="domain">edx.org</div><p>Platform kursus daring masif (MOOC) berbasis Open edX, awalnya dikembangkan Harvard dan MIT.</p><a class="visit" href="https://www.edx.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="openolat"><div class="card-top"><div class="avatar">Oo</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://www.openolat.com/?lang=en" target="_blank" rel="noopener">OpenOLAT</a></h3><div class="domain">openolat.com</div><p>LMS asal Swiss dari Universitas Zurich untuk kursus daring plus asesmen online maupun offline.</p><a class="visit" href="https://www.openolat.com/?lang=en" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="open eclass"><div class="card-top"><div class="avatar">Oe</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://www.openeclass.org/" target="_blank" rel="noopener">Open eClass</a></h3><div class="domain">openeclass.org</div><p>LMS dari jaringan universitas Yunani (GUnet) untuk mengelola kursus dan materi kuliah daring.</p><a class="visit" href="https://www.openeclass.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="claroline"><div class="card-top"><div class="avatar">Cl</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://claroline.net/" target="_blank" rel="noopener">Claroline</a></h3><div class="domain">claroline.net</div><p>Platform e-learning kolaboratif asal Belgia untuk membuat ruang belajar dan pelatihan daring.</p><a class="visit" href="https://claroline.net/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="atutor"><div class="card-top"><div class="avatar">AT</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://atutor.github.io" target="_blank" rel="noopener">ATutor</a></h3><div class="domain">atutor.github.io</div><p>LMS yang menonjolkan aksesibilitas, dirancang agar ramah bagi pengguna disabilitas.</p><a class="visit" href="https://atutor.github.io" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="forma lms"><div class="card-top"><div class="avatar">Fo</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://www.formalms.org/" target="_blank" rel="noopener">Forma LMS</a></h3><div class="domain">formalms.org</div><p>LMS berorientasi pelatihan korporat untuk kursus dan pengembangan karyawan.</p><a class="visit" href="https://www.formalms.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-lms" data-name="scholiq"><div class="card-top"><div class="avatar">Sc</div><span class="cat-tag">LMS / E-Learning</span></div><h3><a href="https://apps.nextcloud.com/apps/scholiq" target="_blank" rel="noopener">Scholiq</a></h3><div class="domain">apps.nextcloud.com</div><p>LMS yang berjalan di dalam Nextcloud: pelacakan siswa, pembuatan kursus, sertifikasi, dan pelatihan kepatuhan.</p><a class="visit" href="https://apps.nextcloud.com/apps/scholiq" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <!-- SIS -->
+    <section class="cat" data-cat="sis" aria-labelledby="h-sis">
+      <div class="cat-head"><h2 id="h-sis">SIS / Manajemen Sekolah</h2><span class="cat-count">3 aplikasi</span></div>
+      <p class="cat-desc">Sistem informasi siswa dan administrasi sekolah: data siswa, nilai, presensi, jadwal, dan laporan.</p>
+      <div class="grid">
+        <article class="card c-sis" data-name="rosariosis"><div class="card-top"><div class="avatar">Ro</div><span class="cat-tag">SIS / Manajemen Sekolah</span></div><h3><a href="https://www.rosariosis.org/" target="_blank" rel="noopener">RosarioSIS</a></h3><div class="domain">rosariosis.org</div><p>Sistem informasi siswa open source: data siswa, jadwal, nilai, presensi, disiplin, dan komunikasi orang tua.</p><a class="visit" href="https://www.rosariosis.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-sis" data-name="gibbon"><div class="card-top"><div class="avatar">Gi</div><span class="cat-tag">SIS / Manajemen Sekolah</span></div><h3><a href="https://gibbonedu.org/" target="_blank" rel="noopener">Gibbon</a></h3><div class="domain">gibbonedu.org</div><p>Platform administrasi sekolah fleksibel: pendaftaran, perencanaan pelajaran, penilaian, dan keuangan sekolah.</p><a class="visit" href="https://gibbonedu.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-sis" data-name="opensis"><div class="card-top"><div class="avatar">op</div><span class="cat-tag">SIS / Manajemen Sekolah</span></div><h3><a href="https://opensis.com/" target="_blank" rel="noopener">openSIS</a></h3><div class="domain">opensis.com</div><p>Sistem informasi siswa untuk administrasi sekolah: data siswa, nilai, presensi, jadwal, dan laporan.</p><a class="visit" href="https://opensis.com/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <!-- Ujian -->
+    <section class="cat" data-cat="ujian" aria-labelledby="h-ujian">
+      <div class="cat-head"><h2 id="h-ujian">Ujian, Asesmen &amp; Kuis</h2><span class="cat-count">6 aplikasi</span></div>
+      <p class="cat-desc">Perangkat ujian berbasis komputer, bank soal, kuis live, dan penilaian otomatis.</p>
+      <div class="grid">
+        <article class="card c-ujian" data-name="tcexam"><div class="card-top"><div class="avatar">TC</div><span class="cat-tag">Ujian &amp; Kuis</span></div><h3><a href="https://tcexam.org/" target="_blank" rel="noopener">TCExam</a></h3><div class="domain">tcexam.org</div><p>Perangkat lunak ujian berbasis komputer (CBT) untuk membuat, menjalankan, dan menilai ujian daring.</p><a class="visit" href="https://tcexam.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-ujian" data-name="savsoft quiz"><div class="card-top"><div class="avatar">Sa</div><span class="cat-tag">Ujian &amp; Kuis</span></div><h3><a href="https://savsoftquiz.com/" target="_blank" rel="noopener">Savsoft Quiz</a></h3><div class="domain">savsoftquiz.com</div><p>Platform kuis dan ujian daring dengan bank soal dan laporan hasil peserta.</p><a class="visit" href="https://savsoftquiz.com/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-ujian" data-name="qst"><div class="card-top"><div class="avatar">QS</div><span class="cat-tag">Ujian &amp; Kuis</span></div><h3><a href="https://qstonline.org" target="_blank" rel="noopener">QST</a></h3><div class="domain">qstonline.org</div><p>Sistem pembuatan dan pelaksanaan tes serta kuesioner daring.</p><a class="visit" href="https://qstonline.org" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-ujian" data-name="inginious"><div class="card-top"><div class="avatar">IN</div><span class="cat-tag">Ujian &amp; Kuis</span></div><h3><a href="https://inginious.org/?lang=en" target="_blank" rel="noopener">INGInious</a></h3><div class="domain">inginious.org</div><p>Platform penilaian otomatis (autograder) untuk tugas pemrograman, dikembangkan di UCLouvain, Belgia.</p><a class="visit" href="https://inginious.org/?lang=en" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-ujian" data-name="relate"><div class="card-top"><div class="avatar">Re</div><span class="cat-tag">Ujian &amp; Kuis</span></div><h3><a href="https://documen.tician.de/relate/" target="_blank" rel="noopener">RELATE</a></h3><div class="domain">documen.tician.de/relate</div><p>Sistem manajemen kursus dan asesmen dengan penilaian otomatis, terutama untuk materi sains dan teknik.</p><a class="visit" href="https://documen.tician.de/relate/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-ujian" data-name="razzia"><div class="card-top"><div class="avatar">Ra</div><span class="cat-tag">Ujian &amp; Kuis</span></div><h3><a href="https://github.com/Ralex91/Razzia" target="_blank" rel="noopener">Razzia</a></h3><div class="domain">github.com/Ralex91/Razzia</div><p>Platform kuis live ala Kahoot yang di-host sendiri, cocok untuk kelas dan acara skala kecil.</p><a class="visit" href="https://github.com/Ralex91/Razzia" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <!-- Alat Bantu Kelas -->
+    <section class="cat" data-cat="kelas" aria-labelledby="h-kelas">
+      <div class="cat-head"><h2 id="h-kelas">Alat Bantu Kelas, Papan Interaktif &amp; Kreativitas</h2><span class="cat-count">8 aplikasi</span></div>
+      <p class="cat-desc">Alat praktis untuk aktivitas kelas sehari-hari — sebagian besar dari keluarga La Digitale.</p>
+      <div class="grid">
+        <article class="card c-kelas" data-name="digiscreen"><div class="card-top"><div class="avatar">Ds</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://ladigitale.dev/digiscreen/" target="_blank" rel="noopener">Digiscreen</a></h3><div class="domain">ladigitale.dev/digiscreen</div><p>Layar interaktif untuk kelas tatap muka maupun jarak jauh, berisi modul kecil seperti timer, pengacak nama, dan papan tulis (dari La Digitale).</p><a class="visit" href="https://ladigitale.dev/digiscreen/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="digitools"><div class="card-top"><div class="avatar">Dt</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://ladigitale.dev/digitools" target="_blank" rel="noopener">Digitools</a></h3><div class="domain">ladigitale.dev/digitools</div><p>Kumpulan alat bantu sederhana dan praktis untuk aktivitas kelas sehari-hari (dari La Digitale).</p><a class="visit" href="https://ladigitale.dev/digitools" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="digipad"><div class="card-top"><div class="avatar">Dp</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://digipad.app/" target="_blank" rel="noopener">Digipad</a></h3><div class="domain">digipad.app</div><p>Dinding kolaboratif multimedia ala Padlet untuk menampung kiriman teks, gambar, dan tautan dari siswa (dari La Digitale).</p><a class="visit" href="https://digipad.app/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="digisteps"><div class="card-top"><div class="avatar">Dg</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://ladigitale.dev/digisteps/#/" target="_blank" rel="noopener">Digisteps</a></h3><div class="domain">ladigitale.dev/digisteps</div><p>Pembuat alur/jalur belajar daring sederhana berisi rangkaian langkah dan sumber belajar (dari La Digitale).</p><a class="visit" href="https://ladigitale.dev/digisteps/#/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="digiwords"><div class="card-top"><div class="avatar">Dw</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://ladigitale.dev/digiwords/#/" target="_blank" rel="noopener">Digiwords</a></h3><div class="domain">ladigitale.dev/digiwords</div><p>Pembuat awan kata (word cloud) interaktif dari kiriman peserta secara langsung (dari La Digitale).</p><a class="visit" href="https://ladigitale.dev/digiwords/#/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="digitranscode"><div class="card-top"><div class="avatar">Dx</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://ladigitale.dev/" target="_blank" rel="noopener">Digitranscode</a></h3><div class="domain">ladigitale.dev</div><p>Pengonversi file audio dan video ke berbagai format, berguna menyiapkan materi ajar (dari La Digitale).</p><a class="visit" href="https://ladigitale.dev/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="do•doc dodoc"><div class="card-top"><div class="avatar">do</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://latelier-des-chercheurs.fr/outils/dodoc" target="_blank" rel="noopener">do•doc</a></h3><div class="domain">latelier-des-chercheurs.fr</div><p>Alat dokumentasi kegiatan kreatif: merekam foto, audio, dan video lalu menyusunnya menjadi publikasi PDF atau video.</p><a class="visit" href="https://latelier-des-chercheurs.fr/outils/dodoc" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-kelas" data-name="scratch"><div class="card-top"><div class="avatar">Sc</div><span class="cat-tag">Alat Bantu Kelas</span></div><h3><a href="https://scratch.mit.edu/about/" target="_blank" rel="noopener">Scratch</a></h3><div class="domain">scratch.mit.edu</div><p>Bahasa pemrograman visual berbasis blok untuk anak usia 8–16 tahun membuat cerita interaktif, gim, dan animasi.</p><a class="visit" href="https://scratch.mit.edu/about/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <!-- Perpustakaan -->
+    <section class="cat" data-cat="perpus" aria-labelledby="h-perpus">
+      <div class="cat-head"><h2 id="h-perpus">Perpustakaan &amp; Konten Digital</h2><span class="cat-count">5 aplikasi</span></div>
+      <p class="cat-desc">Pengelolaan koleksi, e-book, dan konten belajar — termasuk untuk akses luring tanpa internet.</p>
+      <div class="grid">
+        <article class="card c-perpus" data-name="omeka"><div class="card-top"><div class="avatar">Om</div><span class="cat-tag">Perpustakaan &amp; Konten</span></div><h3><a href="https://omeka.org/" target="_blank" rel="noopener">Omeka</a></h3><div class="domain">omeka.org</div><p>Platform penerbitan koleksi digital dan pameran daring untuk perpustakaan, arsip, dan museum.</p><a class="visit" href="https://omeka.org/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-perpus" data-name="ilmo"><div class="card-top"><div class="avatar">IL</div><span class="cat-tag">Perpustakaan &amp; Konten</span></div><h3><a href="https://github.com/moan0s/ILMO2" target="_blank" rel="noopener">ILMO</a></h3><div class="domain">github.com/moan0s/ILMO2</div><p>Alat manajemen perpustakaan untuk mengelola koleksi dan peminjaman.</p><a class="visit" href="https://github.com/moan0s/ILMO2" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-perpus" data-name="calibre-web"><div class="card-top"><div class="avatar">CW</div><span class="cat-tag">Perpustakaan &amp; Konten</span></div><h3><a href="https://github.com/janeczku/calibre-web" target="_blank" rel="noopener">Calibre-Web</a></h3><div class="domain">github.com/janeczku/calibre-web</div><p>Aplikasi web untuk menjelajah, membaca, dan mengunduh e-book dari database Calibre.</p><a class="visit" href="https://github.com/janeczku/calibre-web" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-perpus" data-name="calibre-web automated"><div class="card-top"><div class="avatar">CA</div><span class="cat-tag">Perpustakaan &amp; Konten</span></div><h3><a href="https://github.com/crocodilestick/Calibre-Web-Automated" target="_blank" rel="noopener">Calibre-Web Automated</a></h3><div class="domain">github.com/crocodilestick</div><p>Calibre-Web dengan fitur tambahan dan otomatisasi pengelolaan perpustakaan e-book.</p><a class="visit" href="https://github.com/crocodilestick/Calibre-Web-Automated" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-perpus" data-name="kiwix"><div class="card-top"><div class="avatar">Ki</div><span class="cat-tag">Perpustakaan &amp; Konten</span></div><h3><a href="https://kiwix.org" target="_blank" rel="noopener">Kiwix</a></h3><div class="domain">kiwix.org</div><p>Pembaca konten luring: menyimpan Wikipedia dan situs lain dalam format ZIM untuk belajar tanpa internet.</p><a class="visit" href="https://kiwix.org" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <!-- Belajar Mandiri -->
+    <section class="cat" data-cat="mandiri" aria-labelledby="h-mandiri">
+      <div class="cat-head"><h2 id="h-mandiri">Belajar Mandiri &amp; Latihan Siswa</h2><span class="cat-count">5 aplikasi</span></div>
+      <p class="cat-desc">Aplikasi untuk siswa belajar dan berlatih secara mandiri, dari flashcard sampai latihan soal tingkat SD.</p>
+      <div class="grid">
+        <article class="card c-mandiri" data-name="anki"><div class="card-top"><div class="avatar">An</div><span class="cat-tag">Belajar Mandiri</span></div><h3><a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a></h3><div class="domain">apps.ankiweb.net</div><p>Aplikasi flashcard dengan metode spaced repetition untuk menghafal kosakata dan materi secara efektif.</p><a class="visit" href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-mandiri" data-name="lute"><div class="card-top"><div class="avatar">Lu</div><span class="cat-tag">Belajar Mandiri</span></div><h3><a href="https://luteorg.github.io/lute-manual/" target="_blank" rel="noopener">Lute</a></h3><div class="domain">luteorg.github.io</div><p>Aplikasi belajar bahasa asing melalui membaca teks, membangun kosakata langsung dari konteks bacaan.</p><a class="visit" href="https://luteorg.github.io/lute-manual/" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-mandiri" data-name="learning"><div class="card-top"><div class="avatar">Le</div><span class="cat-tag">Belajar Mandiri</span></div><h3><a href="https://apps.nextcloud.com/apps/learning" target="_blank" rel="noopener">Learning</a></h3><div class="domain">apps.nextcloud.com</div><p>Flashcard di dalam Nextcloud dengan penjadwalan FSRS, simulator IT, tutor AI, dan analitik untuk instruktur.</p><a class="visit" href="https://apps.nextcloud.com/apps/learning" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-mandiri" data-name="elementary english"><div class="card-top"><div class="avatar">EE</div><span class="cat-tag">Belajar Mandiri</span></div><h3><a href="https://apps.nextcloud.com/apps/elementaryenglish" target="_blank" rel="noopener">Elementary English</a></h3><div class="domain">apps.nextcloud.com</div><p>Latihan membaca dan tata bahasa Inggris tingkat sekolah dasar di dalam Nextcloud.</p><a class="visit" href="https://apps.nextcloud.com/apps/elementaryenglish" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-mandiri" data-name="elementary math"><div class="card-top"><div class="avatar">EM</div><span class="cat-tag">Belajar Mandiri</span></div><h3><a href="https://apps.nextcloud.com/apps/elementarymath" target="_blank" rel="noopener">Elementary Math</a></h3><div class="domain">apps.nextcloud.com</div><p>Latihan matematika tingkat sekolah dasar di dalam Nextcloud.</p><a class="visit" href="https://apps.nextcloud.com/apps/elementarymath" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <!-- Perencana -->
+    <section class="cat" data-cat="rencana" aria-labelledby="h-rencana">
+      <div class="cat-head"><h2 id="h-rencana">Perencana Siswa &amp; Guru</h2><span class="cat-count">2 aplikasi</span></div>
+      <p class="cat-desc">Perencana jadwal, tugas, dan pembelajaran untuk siswa maupun guru.</p>
+      <div class="grid">
+        <article class="card c-rencana" data-name="helium"><div class="card-top"><div class="avatar">He</div><span class="cat-tag">Perencana</span></div><h3><a href="https://www.heliumedu.com" target="_blank" rel="noopener">Helium</a></h3><div class="domain">heliumedu.com</div><p>Perencana untuk siswa: mengelola jadwal kelas, tugas, dan tenggat dalam satu tempat.</p><a class="visit" href="https://www.heliumedu.com" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+
+        <article class="card c-rencana" data-name="school planner"><div class="card-top"><div class="avatar">SP</div><span class="cat-tag">Perencana</span></div><h3><a href="https://apps.nextcloud.com/apps/schoolplanner" target="_blank" rel="noopener">School Planner</a></h3><div class="domain">apps.nextcloud.com</div><p>Alat perencanaan pembelajaran untuk guru dengan alur publikasi, berjalan di Nextcloud.</p><a class="visit" href="https://apps.nextcloud.com/apps/schoolplanner" target="_blank" rel="noopener">Kunjungi situs resmi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>
+      </div>
+    </section>
+
+    <div class="empty" id="emptyState">
+      <strong>Tidak ada aplikasi yang cocok</strong>
+      <p>Coba kata kunci lain, atau tampilkan semua kategori lagi.</p>
+      <button type="button" id="resetBtn">Atur ulang pencarian &amp; filter</button>
+    </div>
+  </main>
+
+  <footer>
+    <span>Sumber daftar: <a href="https://github.com/awesome-selfhosted/awesome-selfhosted#learning-and-courses" target="_blank" rel="noopener">awesome-selfhosted — Learning and Courses</a>, ditambah penyisiran katalog YunoHost, Nextcloud App Store, dan platform self-hosting lainnya.</span>
+    <span>Untuk aplikasi Nextcloud, tautan mengarah ke halaman resminya di Nextcloud App Store.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var input = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('clearBtn');
+  var resultLine = document.getElementById('resultLine');
+  var emptyState = document.getElementById('emptyState');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var bdItems = Array.prototype.slice.call(document.querySelectorAll('#breakdownGrid .bd-item'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var activeFilter = 'all';
+
+  function normalize(s){ return (s||'').toLowerCase().trim(); }
+
+  function apply(){
+    var q = normalize(input.value);
+    var visible = 0;
+    cards.forEach(function(card){
+      var section = card.closest('section.cat');
+      var catOk = activeFilter === 'all' || section.getAttribute('data-cat') === activeFilter;
+      var nameOk = !q || normalize(card.getAttribute('data-name')).indexOf(q) !== -1
+        || normalize(card.querySelector('p').textContent).indexOf(q) !== -1;
+      var show = catOk && nameOk;
+      card.hidden = !show;
+      if(show) visible++;
+    });
+    sections.forEach(function(sec){
+      var any = Array.prototype.some.call(sec.querySelectorAll('.card'), function(c){ return !c.hidden; });
+      sec.hidden = !any;
+    });
+    resultLine.innerHTML = 'Menampilkan <strong>' + visible + '</strong> dari 40 aplikasi'
+      + (q ? ' untuk “' + input.value.trim().replace(/</g,'&lt;') + '”' : '');
+    emptyState.classList.toggle('show', visible === 0);
+    clearBtn.classList.toggle('show', q.length > 0);
+  }
+
+  function setFilter(f, scroll){
+    activeFilter = f;
+    chips.forEach(function(ch){
+      ch.setAttribute('aria-pressed', ch.getAttribute('data-filter') === f ? 'true' : 'false');
+    });
+    apply();
+    if(scroll){
+      document.querySelector('.controls').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){ setFilter(ch.getAttribute('data-filter'), false); });
+  });
+  bdItems.forEach(function(b){
+    b.addEventListener('click', function(){ setFilter(b.getAttribute('data-filter'), true); });
+  });
+  input.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function(){ input.value=''; apply(); input.focus(); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    input.value=''; setFilter('all', false);
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard Kesiapan PKKS 2026 — SMP Negeri 1 Bojongsoang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --surface-2: #eef2f0;
+        --ink: #17211d;
+        --ink-soft: #45534c;
+        --ink-faint: #6b7a72;
+        --line: #dde4e0;
+        --brand: #0e5c46;
+        --brand-soft: #e2efe9;
+        --accent: #b97d10;
+        --ok: #1d7a4f;
+        --ok-bg: #e3f2e8;
+        --warn: #9a6a07;
+        --warn-bg: #faf0d2;
+        --thin: #b45309;
+        --thin-bg: #fdeeda;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --bar-track: #e4eae7;
+        --shadow: 0 1px 2px rgba(23, 33, 29, 0.06), 0 4px 14px rgba(23, 33, 29, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #1a211d;
+          --surface-2: #222b26;
+          --ink: #e8efeb;
+          --ink-soft: #b3c2ba;
+          --ink-faint: #86978d;
+          --line: #2e3a34;
+          --brand: #4cc39a;
+          --brand-soft: #20382f;
+          --accent: #e0aa3e;
+          --ok: #5cc98d;
+          --ok-bg: #1d3327;
+          --warn: #e5c158;
+          --warn-bg: #38300f;
+          --thin: #f0a35e;
+          --thin-bg: #3d2a14;
+          --bad: #f08a84;
+          --bad-bg: #3d1f1d;
+          --bar-track: #2b362f;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Header ---------- */
+      header.top {
+        background: var(--brand);
+        color: #f2f7f4;
+        margin: 0 -16px;
+        padding: 28px 16px 24px;
+      }
+      @media (prefers-color-scheme: dark) {
+        header.top { background: #14382b; }
+      }
+      .top-inner { max-width: 1120px; margin: 0 auto; }
+      header.top h1 {
+        margin: 0 0 6px;
+        font-size: clamp(21px, 4.5vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+      }
+      header.top .sub { margin: 0; font-size: 14px; opacity: 0.88; }
+      .top-meta {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 13px;
+        align-items: center;
+      }
+      .top-meta .meta-item { display: inline-flex; align-items: center; gap: 6px; opacity: 0.95; }
+      .top-meta svg { flex: none; opacity: 0.9; }
+      .drive-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 7px 13px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      .drive-link:hover { background: rgba(255, 255, 255, 0.24); }
+
+      /* ---------- KPI ---------- */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 16px 13px;
+        box-shadow: var(--shadow);
+      }
+      .kpi .num {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: clamp(24px, 4vw, 32px);
+        font-weight: 600;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+      .kpi .num .unit { font-size: 0.55em; color: var(--ink-faint); font-weight: 500; }
+      .kpi .lbl { margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+      .kpi .note { margin-top: 2px; font-size: 12.5px; color: var(--ink-faint); }
+      .kpi .note strong { color: var(--brand); font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 34px; }
+      h2.sec {
+        margin: 0 0 4px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      p.sec-desc { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-faint); max-width: 70ch; }
+
+      /* ---------- Dimension cards ---------- */
+      .dims { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .dim-no {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--brand);
+        background: var(--brand-soft);
+        border-radius: 6px;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+      .card h3 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+      .card .count {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .card .count small { font-size: 12px; color: var(--ink-faint); font-weight: 500; }
+      .share-bar { height: 8px; border-radius: 99px; background: var(--bar-track); margin: 13px 0 6px; overflow: hidden; }
+      .share-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--brand); }
+      .share-bar > i.alert { background: var(--bad); }
+      .card-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-faint); margin-bottom: 14px; }
+      .card-meta b { color: var(--ink-soft); font-weight: 600; }
+      .card-note {
+        font-size: 13px;
+        color: var(--ink-soft);
+        background: var(--surface-2);
+        border-radius: 8px;
+        padding: 9px 12px;
+        margin-top: 12px;
+      }
+      .card-note strong { color: var(--ink); }
+
+      table.comp { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: auto; }
+      table.comp th {
+        text-align: left;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        padding: 6px 8px 6px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      table.comp th.r, table.comp td.r { text-align: right; padding-right: 0; }
+      table.comp td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.comp tr:last-child td { border-bottom: none; }
+      table.comp td.n {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        padding: 2.5px 8px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .badge.ok { color: var(--ok); background: var(--ok-bg); }
+      .badge.tipis { color: var(--warn); background: var(--warn-bg); }
+      .badge.stipis { color: var(--thin); background: var(--thin-bg); }
+      .badge.kosong { color: var(--bad); background: var(--bad-bg); }
+
+      /* ---------- Supporting cards ---------- */
+      .supps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .supp .count { font-size: 26px; }
+
+      /* ---------- Attention list ---------- */
+      .attention {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 6px 20px;
+      }
+      .attention ol { margin: 6px 0; padding-left: 22px; }
+      .attention li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+      .attention li:last-child { border-bottom: none; }
+      .attention li strong { color: var(--ink); }
+      .sev {
+        display: inline-block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 1.5px 7px;
+        border-radius: 99px;
+        vertical-align: 1px;
+        margin-right: 7px;
+        white-space: nowrap;
+      }
+      .sev.kritis { color: var(--bad); background: var(--bad-bg); }
+      .sev.tinggi { color: var(--thin); background: var(--thin-bg); }
+      .sev.sedang { color: var(--warn); background: var(--warn-bg); }
+
+      /* ---------- Changes panel ---------- */
+      .changes {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--brand);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 6px 20px;
+      }
+      .changes ul { margin: 6px 0; padding-left: 20px; }
+      .changes li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+      .changes li:last-child { border-bottom: none; }
+      .changes li strong { color: var(--ink); }
+
+      /* ---------- Charts ---------- */
+      .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .chart-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .chart-card h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+      .chart-card .hint { margin: 0 0 14px; font-size: 12.5px; color: var(--ink-faint); }
+      .brow { display: grid; grid-template-columns: 118px 1fr 64px; align-items: center; gap: 10px; padding: 5px 0; font-size: 13px; }
+      .brow .bl { color: var(--ink-soft); font-weight: 500; }
+      .brow .bt { height: 12px; border-radius: 4px; background: var(--bar-track); overflow: hidden; }
+      .brow .bt > i { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
+      .brow .bt > i.alt { background: var(--accent); }
+      .brow .bv { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; text-align: right; font-size: 12.5px; }
+      .brow .bv small { display: block; font-family: "IBM Plex Sans", sans-serif; font-weight: 400; color: var(--ink-faint); font-size: 11px; }
+
+      footer {
+        margin-top: 36px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        max-width: 80ch;
+      }
+      footer a { color: var(--brand); }
+
+      @media (max-width: 760px) {
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .dims, .supps, .charts { grid-template-columns: 1fr; }
+        .card { padding: 16px; }
+        .brow { grid-template-columns: 96px 1fr 58px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="top-inner">
+          <h1>Dashboard Kesiapan PKKS 2026</h1>
+          <p class="sub">SMP Negeri 1 Bojongsoang — potret kelengkapan berkas bukti Penilaian Kinerja Kepala Sekolah</p>
+          <div class="top-meta">
+            <span class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Data dipindai Rabu, 4 November 2026 pukul 21.04 WIB
+            </span>
+            <span class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Folder “PKKS 2026” — Drive Bersama KURIKULUM
+            </span>
+            <a class="drive-link" href="https://drive.google.com/drive/folders/1xlfmqd2P5MNbQs4cVwSr1XMWTccBSaij" target="_blank" rel="noopener">
+              Buka folder sumber di Drive
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="num">7.441</div>
+          <div class="lbl">Total berkas bukti</div>
+          <div class="note">Total ukuran ±20,5 GB</div>
+        </div>
+        <div class="kpi">
+          <div class="num">1.254</div>
+          <div class="lbl">Total folder</div>
+          <div class="note">100 folder masih kosong</div>
+        </div>
+        <div class="kpi">
+          <div class="num">92,0<span class="unit">%</span></div>
+          <div class="lbl">Folder sudah terisi</div>
+          <div class="note">1.154 dari 1.254 folder berisi berkas</div>
+        </div>
+        <div class="kpi">
+          <div class="num">684</div>
+          <div class="lbl">Berkas ditambahkan / diubah hari ini</div>
+          <div class="note"><strong>2.713 berkas</strong> dalam 7 hari terakhir — tim aktif menata ulang dan mengunggah</div>
+        </div>
+      </div>
+
+      <!-- Perubahan -->
+      <section>
+        <h2 class="sec">Perubahan sejak potret sebelumnya (18.54 WIB)</h2>
+        <p class="sec-desc">Perbandingan dengan potret 4 November 2026 pukul 18.54 WIB — tim tampak sedang menata ulang isi folder, bukan sekadar menambah berkas.</p>
+        <div class="changes">
+          <ul>
+            <li><strong>Total berkas turun bersih 21</strong> (7.462 → 7.441) dan total ukuran turun ±1 GB.</li>
+            <li><strong>Kepemimpinan Pengembangan Sekolah berkurang 83 berkas</strong> (1.946 → 1.863), terutama dari 2.2 Program Pengembangan Sekolah (1.057 → 972); sebagian berkas tampak berpindah ke Kepemimpinan Pembelajaran (naik 29, terutama 1.2 yang naik 9 → 28) dan Pengembangan Diri &amp; Orang Lain (naik 32).</li>
+            <li><strong>Dimensi Pengembangan Diri &amp; Orang Lain aktif lagi</strong> — aktivitas terakhir kini 4 November 2026, setelah pada potret sebelumnya berhenti di 31 Oktober 2026.</li>
+            <li><strong>2.1 RKS &amp; RKAS naik dari 2 menjadi 3 berkas</strong>, tetapi tetap sangat tipis.</li>
+            <li><strong>Celah kritis tidak berubah:</strong> 3.2 Sarana &amp; Prasarana tetap 0 berkas dan 3.3 Keuangan tetap 1 berkas.</li>
+            <li><strong>Folder kosong berkurang</strong> dari 107 menjadi 100.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Dimensi -->
+      <section>
+        <h2 class="sec">Empat Dimensi PKKS</h2>
+        <p class="sec-desc">Jumlah berkas bukti per dimensi dan rincian komponennya. Bilah menunjukkan proporsi terhadap kategori terbesar (Dokumen Ketatausahaan, 3.028 berkas). Status komponen: KOSONG (0 berkas), SANGAT TIPIS (1–2), TIPIS (3–9), TERISI (10+).</p>
+        <div class="dims">
+
+          <article class="card">
+            <div class="card-head">
+              <h3><span class="dim-no">DIMENSI 1</span><br />Kepemimpinan Pembelajaran</h3>
+              <div class="count">448 <small>berkas</small></div>
+            </div>
+            <div class="share-bar"><i style="width:14.8%"></i></div>
+            <div class="card-meta">
+              <span>Terakhir aktif <b>4 Nov 2026</b></span>
+              <span>Subfolder di dalamnya: <b>130</b></span>
+              <span>Porsi dari total: <b>6,0%</b></span>
+            </div>
+            <table class="comp">
+              <thead><tr><th>Komponen</th><th class="r">Berkas</th><th class="r">Status</th></tr></thead>
+              <tbody>
+                <tr><td>1.1 KSP, Sosialisasi Visi Misi</td><td class="r n">16</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+                <tr><td>1.2 Kaldik, Pembagian Tugas Guru, KSP, Jadwal</td><td class="r n">28</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+                <tr><td>1.3 Supervisi Akademik &amp; Refleksi</td><td class="r n">327</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+                <tr><td>1.4 Tata Tertib, Program TPPK, Kegiatan Literasi Numerasi</td><td class="r n">77</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3><span class="dim-no">DIMENSI 2</span><br />Kepemimpinan Pengembangan Sekolah</h3>
+              <div class="count">1.863 <small>berkas</small></div>
+            </div>
+            <div class="share-bar"><i style="width:61.5%"></i></div>
+            <div class="card-meta">
+              <span>Terakhir aktif <b>4 Nov 2026</b></span>
+              <span>Subfolder di dalamnya: <b>260</b></span>
+              <span>Porsi dari total: <b>25,0%</b></span>
+            </div>
+            <table class="comp">
+              <thead><tr><th>Komponen</th><th class="r">Berkas</th><th class="r">Status</th></tr></thead>
+              <tbody>
+                <tr><td>2.1 RKS &amp; RKAS</td><td class="r n">3</td><td class="r"><span class="badge tipis">TIPIS</span></td></tr>
+                <tr><td>2.2 Program Pengembangan Sekolah</td><td class="r n">972</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+                <tr><td>2.3 Monitoring, Evaluasi &amp; Pelaporan</td><td class="r n">888</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3><span class="dim-no">DIMENSI 3</span><br />Kepemimpinan Manajemen Sekolah</h3>
+              <div class="count">803 <small>berkas</small></div>
+            </div>
+            <div class="share-bar"><i style="width:26.5%"></i></div>
+            <div class="card-meta">
+              <span>Terakhir aktif <b>4 Nov 2026</b></span>
+              <span>Subfolder di dalamnya: <b>184</b></span>
+              <span>Porsi dari total: <b>10,8%</b></span>
+            </div>
+            <table class="comp">
+              <thead><tr><th>Komponen</th><th class="r">Berkas</th><th class="r">Status</th></tr></thead>
+              <tbody>
+                <tr><td>3.1 Penugasan, Pembinaan, Penilaian Kinerja</td><td class="r n">415</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+                <tr><td>3.2 Sarana &amp; Prasarana</td><td class="r n">0</td><td class="r"><span class="badge kosong">KOSONG</span></td></tr>
+                <tr><td>3.3 Keuangan</td><td class="r n">1</td><td class="r"><span class="badge stipis">SANGAT TIPIS</span></td></tr>
+                <tr><td>3.4 Kemitraan / Humas</td><td class="r n">387</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3><span class="dim-no">DIMENSI 4</span><br />Pengembangan Diri &amp; Orang Lain</h3>
+              <div class="count">599 <small>berkas</small></div>
+            </div>
+            <div class="share-bar"><i style="width:19.8%"></i></div>
+            <div class="card-meta">
+              <span>Terakhir aktif <b>4 Nov 2026</b> — aktif lagi setelah berhenti di 31 Okt 2026</span>
+              <span>Subfolder di dalamnya: <b>61</b></span>
+              <span>Porsi dari total: <b>8,1%</b></span>
+            </div>
+            <table class="comp">
+              <thead><tr><th>Komponen</th><th class="r">Berkas</th><th class="r">Status</th></tr></thead>
+              <tbody>
+                <tr><td>Dokumen Pengembangan Kompetensi</td><td class="r n">599</td><td class="r"><span class="badge ok">TERISI</span></td></tr>
+              </tbody>
+            </table>
+            <div class="card-note">Folder duplikat <strong>“Des E.F”</strong> di dalam dimensi ini masih kosong.</div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Kategori pendukung -->
+      <section>
+        <h2 class="sec">Kategori Pendukung</h2>
+        <p class="sec-desc">Dua kategori di luar empat dimensi utama yang ikut menopang bukti PKKS.</p>
+        <div class="supps">
+
+          <article class="card supp">
+            <div class="card-head">
+              <h3>Perangkat Ajar</h3>
+              <div class="count">698 <small>berkas</small></div>
+            </div>
+            <div class="share-bar"><i style="width:23%"></i></div>
+            <div class="card-meta" style="margin-bottom:0">
+              <span>Terakhir aktif <b>4 Nov 2026</b></span>
+              <span>Subfolder: <b>134</b></span>
+              <span>Porsi dari total: <b>9,4%</b></span>
+            </div>
+          </article>
+
+          <article class="card supp">
+            <div class="card-head">
+              <h3>PKKS Tendik / Dokumen Ketatausahaan</h3>
+              <div class="count">3.028 <small>berkas</small></div>
+            </div>
+            <div class="share-bar"><i style="width:100%"></i></div>
+            <div class="card-meta">
+              <span>Terakhir aktif <b>4 Nov 2026</b></span>
+              <span>Subfolder: <b>478</b></span>
+              <span>Porsi dari total: <b>40,7%</b> — kategori terbesar</span>
+            </div>
+            <div class="card-note" style="margin-top:0">
+              Celah yang masih terbuka: seluruh cabang <strong>“6. Administrasi Keuangan”</strong> dan <strong>“5. Administrasi Sarana &amp; Prasarana”</strong> masih kosong; sebagian besar subfolder <strong>Administrasi Persuratan</strong> (buku agenda surat masuk/keluar, arsip surat, surat tugas, surat undangan, surat keterangan, surat keputusan, buku ekspedisi) masih kosong; <strong>Daftar Hadir Pegawai</strong>, <strong>Rekapitulasi Kehadiran</strong>, dan <strong>Daftar Urut Pegawai</strong> juga masih kosong.
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Perlu perhatian -->
+      <section>
+        <h2 class="sec">Perlu Perhatian</h2>
+        <p class="sec-desc">Temuan prioritas dari pemindaian — titik-titik bukti yang paling perlu dilengkapi sebelum penilaian.</p>
+        <div class="attention">
+          <ol>
+            <li><span class="sev kritis">KRITIS</span><strong>Komponen 3.2 Sarana &amp; Prasarana tetap kosong total</strong> — belum ada satu pun berkas bukti (0 berkas) pada dimensi Kepemimpinan Manajemen Sekolah.</li>
+            <li><span class="sev tinggi">TINGGI</span><strong>Dua komponen nyaris kosong:</strong> 3.3 Keuangan baru 1 berkas dan 2.1 RKS &amp; RKAS baru 3 berkas — keduanya nyaris tidak bergerak dari potret sebelumnya.</li>
+            <li><span class="sev tinggi">TINGGI</span><strong>Dokumen ketatausahaan punya cabang kosong:</strong> seluruh Administrasi Keuangan dan Administrasi Sarana &amp; Prasarana belum terisi, dan 8 subfolder Administrasi Persuratan masih kosong.</li>
+            <li><span class="sev sedang">SEDANG</span><strong>Subfolder observasi SENI BUDAYA masih kosong</strong>, begitu pula folder duplikat <strong>“Des E.F”</strong> di Dimensi Pengembangan Diri &amp; Orang Lain.</li>
+            <li><span class="sev sedang">SEDANG</span><strong>100 folder kosong tersebar</strong> di seluruh pohon folder — berkurang dari 107 pada potret sebelumnya, tetapi masih perlu dilengkapi sebelum penilaian.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Grafik -->
+      <section>
+        <h2 class="sec">Komposisi Berkas</h2>
+        <p class="sec-desc">Sebaran 7.441 berkas menurut jenis dan tahun terakhir diubah.</p>
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Menurut jenis berkas</h3>
+            <p class="hint">Foto dan dokumen hasil pindai mendominasi bukti.</p>
+            <div class="brow"><span class="bl">Gambar / foto</span><span class="bt"><i style="width:100%"></i></span><span class="bv">3.230<small>43,4%</small></span></div>
+            <div class="brow"><span class="bl">PDF</span><span class="bt"><i style="width:81.1%"></i></span><span class="bv">2.621<small>35,2%</small></span></div>
+            <div class="brow"><span class="bl">Dokumen teks</span><span class="bt"><i style="width:29.9%"></i></span><span class="bv">967<small>13,0%</small></span></div>
+            <div class="brow"><span class="bl">Spreadsheet</span><span class="bt"><i style="width:11.1%"></i></span><span class="bv">358<small>4,8%</small></span></div>
+            <div class="brow"><span class="bl">Video</span><span class="bt"><i style="width:7.6%"></i></span><span class="bv">247<small>3,3%</small></span></div>
+            <div class="brow"><span class="bl">Lainnya</span><span class="bt"><i style="width:0.6%"></i></span><span class="bv">18<small>0,2%</small></span></div>
+          </div>
+          <div class="chart-card">
+            <h3>Menurut tahun modifikasi</h3>
+            <p class="hint">80,7% berkas diperbarui pada tahun berjalan (2026); 684 berkas diubah pada 4 November 2026 saja.</p>
+            <div class="brow"><span class="bl">2026</span><span class="bt"><i style="width:100%"></i></span><span class="bv">6.006<small>80,7%</small></span></div>
+            <div class="brow"><span class="bl">2025</span><span class="bt"><i style="width:21.9%"></i></span><span class="bv">1.313<small>17,6%</small></span></div>
+            <div class="brow"><span class="bl">2024 &amp; sebelumnya</span><span class="bt"><i class="alt" style="width:2%"></i></span><span class="bv">122<small>1,6%</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Dashboard ini adalah potret kelengkapan bukti per <strong>Rabu, 4 November 2026 pukul 21.04 WIB</strong>, berdasarkan isi folder “PKKS 2026” di Drive Bersama KURIKULUM. Angka mencerminkan jumlah berkas yang tersimpan, bukan mutu isinya — penilaian akhir tetap mengikuti instrumen resmi PKKS. Sumber data: <a href="https://drive.google.com/drive/folders/1xlfmqd2P5MNbQs4cVwSr1XMWTccBSaij" target="_blank" rel="noopener">folder PKKS 2026 di Google Drive</a>.
+      </footer>
+    </div>
+  </body>
+</html>
