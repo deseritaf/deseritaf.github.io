@@ -526,44 +526,44 @@
          merah selama sel terisi, dan menyembunyikannya bila sel kosong. */
       var PENGUMUMAN_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSwtEWHxe4edKFVD4PZl6FvWKO99S6LBKt6tCvBqzLufYVPJ4sJkYN5o-JGB5EUTpxJg2VhzeEcyMDt/pub?gid=1799365830&single=true&output=csv&range=H41:H41";
       var PENGUMUMAN_SALINAN = "";
-      var LABEL_SALINAN = "Data per 3 Des 2026 07:10 WIB";
+      var LABEL_SALINAN = "Data per 8 Des 2026 10:23 WIB";
 
       /* Salinan jadwal per 3 Des 2026 07:10 WIB — dipakai bila CSV terbit
          tidak terbaca. Kolom kode sesi memang tidak disertakan. */
       var SALINAN = [
-        ["Rabu","2026-12-02","07:00","Bahasa Indonesia - Kelas 7","https://forms.gle/VD68MPAn5Hjp377V8",60],
-        ["Rabu","2026-12-02","07:00","Bahasa Indonesia - Kelas 8","https://forms.gle/WjBi7rVZhZCc1bZv8",60],
-        ["Rabu","2026-12-02","07:00","Bahasa Indonesia - Kelas 9","https://forms.gle/88zmXnesRPj7mtBf9",60],
-        ["Rabu","2026-12-02","10:00","PAIBP - Kelas 7","https://docs.google.com/forms/d/e/1FAIpQLSe-WSb6GlSbJseNOEL0tpAn7-R_965IyzjkhJ0nKy7yQeLWKg/viewform?usp=header",60],
-        ["Rabu","2026-12-02","10:00","PAIBP - Kelas 8","https://docs.google.com/forms/d/e/1FAIpQLSeDJdqQNQcKcZ58f-ZQvlPau13dc8Lr1whhXGm2eY1brPxiMg/viewform?usp=header",60],
-        ["Rabu","2026-12-02","10:00","PAIBP - Kelas 9","https://forms.gle/WP32knkgTJwbsfZv8",60],
-        ["Kamis","2026-12-03","07:00","Bahasa Inggris - Kelas 7","https://docs.google.com/forms/d/e/1FAIpQLSdhPj24_vWSMWYAUoZ3mm3IfzzcMn71vTmdpXLOS7c2v0FFMA/viewform?usp=sharing&ouid=106985706945117571264",120],
-        ["Kamis","2026-12-03","07:00","Bahasa Inggris - Kelas 8","https://docs.google.com/forms/d/e/1FAIpQLSdur-qtkWhscd1LuHFgNiDmeNNwC9KrgnKyoWmnlKiJEVbBDw/viewform?usp=publish-editor",120],
-        ["Kamis","2026-12-03","07:00","Bahasa Inggris - Kelas 9","https://forms.gle/8sXRD6mUNfNHGfWZ8",120],
-        ["Kamis","2026-12-03","10:00","PP - Kelas 7","https://forms.gle/c8xx3kwfHKse4ZPv6",60],
-        ["Kamis","2026-12-03","10:00","PP - Kelas 8","https://forms.gle/yYer521YaVcnfFVAA",60],
-        ["Kamis","2026-12-03","10:00","PP - Kelas 9","https://forms.gle/dn8Sw4kf1cXcKd3y9",60],
-        ["Kamis","2026-12-03","11:00","SENBUD - Kelas 7","https://docs.google.com/forms/d/e/1FAIpQLSe1hq7Zya4Pe31duBee2_h--8d0IdYUwDPx8UiPeEE1SLgeWA/viewform?usp=dialog",60],
-        ["Kamis","2026-12-03","11:00","SENBUD - Kelas 8","https://forms.gle/1jA3n2aty9dGkdq89",60],
-        ["Kamis","2026-12-03","11:00","PRAKARYA - Kelas 9","https://forms.gle/QtdfThNyvJ73rF437",60],
-        ["Jum'at","2026-12-04","07:00","IPA - Kelas 7","https://forms.gle/dGSM9FckokPJ3qkD8",90],
-        ["Jum'at","2026-12-04","07:00","IPA - Kelas 8","https://forms.gle/od9L3TCEkygvsrRw7",90],
-        ["Jum'at","2026-12-04","07:00","IPA - Kelas 9","https://forms.gle/khiyoKhqLGDg7njU9",90],
-        ["Jum'at","2026-12-04","09:30","Bahasa Sunda - Kelas 7","https://forms.gle/L4BmTJXSZ6P7Hopx8",60],
-        ["Jum'at","2026-12-04","09:30","Bahasa Sunda - Kelas 8","https://docs.google.com/forms/d/e/1FAIpQLSe9rrnFThZ3Du2k04SxWlulfMewOLArME7NSHDJJyafNkFxzg/viewform?usp=dialog",60],
-        ["Jum'at","2026-12-04","09:30","Bahasa Sunda - Kelas 9","https://forms.gle/H8YmhKRUQNrcqGUQ6",60],
-        ["Senin","2026-12-07","07:00","Matematika - Kelas 7","https://forms.gle/LY9ZJ2PnBp6R9K9H6",120],
-        ["Senin","2026-12-07","07:00","Matematika - Kelas 8","https://forms.gle/A38uDFehYwPc5VXW8",120],
-        ["Senin","2026-12-07","07:00","Matematika - Kelas 9","https://forms.gle/uSpSwtt27mU77iZM7",120],
-        ["Senin","2026-12-07","10:00","IPS - Kelas 7","https://forms.gle/5YQMmsZpdVceCrQ46",60],
-        ["Senin","2026-12-07","10:00","IPS - Kelas 8","https://forms.gle/7vNmaeobT2Huiiqm9",60],
-        ["Senin","2026-12-07","10:00","IPS - Kelas 9","https://forms.gle/JRds7XhuLS6Zya3P7",60],
-        ["Selasa","2026-12-08","07:00","Informatika - Kelas 7","https://forms.gle/38n3UVKGE9gndbmQ6",120],
-        ["Selasa","2026-12-08","07:00","Informatika - Kelas 8","https://forms.gle/BQVC3TcVkDnTRjzN7",120],
-        ["Selasa","2026-12-08","07:00","Informatika - Kelas 9","https://docs.google.com/forms/d/e/1FAIpQLSc79A12B49J3b_ImYqMCDyV49SVQFzUMzuU4obZYsRo06md3g/viewform",120],
-        ["Selasa","2026-12-08","09:00","PJOK - Kelas 7","https://forms.gle/K631eXxFZBRyyJNZ7",60],
-        ["Selasa","2026-12-08","09:00","PJOK - Kelas 8","https://forms.gle/XPCDJFrx53mAgDeYA",60],
-        ["Selasa","2026-12-08","09:00","PJOK - Kelas 9","https://forms.gle/aUuNH6yALgcw8ho47",60]
+        ["Selasa", "2026-12-08", "10:00", "Bahasa Indonesia - Kelas 7", "https://forms.gle/VD68MPAn5Hjp377V8", 60],
+        ["Selasa", "2026-12-08", "11:00", "Bahasa Indonesia - Kelas 8", "https://forms.gle/WjBi7rVZhZCc1bZv8", 60],
+        ["Selasa", "2026-12-08", "11:00", "Bahasa Indonesia - Kelas 9", "https://forms.gle/88zmXnesRPj7mtBf9", 120],
+        ["Selasa", "2026-12-08", "10:00", "PAIBP - Kelas 7", "https://docs.google.com/forms/d/e/1FAIpQLSe-WSb6GlSbJseNOEL0tpAn7-R_965IyzjkhJ0nKy7yQeLWKg/viewform?usp=header", 60],
+        ["Selasa", "2026-12-08", "10:00", "PAIBP - Kelas 8", "https://docs.google.com/forms/d/e/1FAIpQLSeDJdqQNQcKcZ58f-ZQvlPau13dc8Lr1whhXGm2eY1brPxiMg/viewform?usp=header", 60],
+        ["Selasa", "2026-12-07", "10:00", "PAIBP - Kelas 9", "https://forms.gle/WP32knkgTJwbsfZv8", 60],
+        ["Jum'at", "2026-12-04", "07:00", "Bahasa Inggris - Kelas 7", "https://docs.google.com/forms/d/e/1FAIpQLSdhPj24_vWSMWYAUoZ3mm3IfzzcMn71vTmdpXLOS7c2v0FFMA/viewform?usp=sharing&ouid=106985706945117571264", 120],
+        ["Jum'at", "2026-12-04", "07:00", "Bahasa Inggris - Kelas 8", "https://docs.google.com/forms/d/e/1FAIpQLSdur-qtkWhscd1LuHFgNiDmeNNwC9KrgnKyoWmnlKiJEVbBDw/viewform?usp=publish-editor", 120],
+        ["Kamis", "2026-12-03", "07:00", "Bahasa Inggris - Kelas 9", "https://forms.gle/8sXRD6mUNfNHGfWZ8", 120],
+        ["Kamis", "2026-12-03", "10:00", "PP - Kelas 7", "https://forms.gle/c8xx3kwfHKse4ZPv6", 80],
+        ["Jum'at", "2026-12-04", "10:48", "PP - Kelas 8", "https://forms.gle/yYer521YaVcnfFVAA", 120],
+        ["Kamis", "2026-12-03", "10:00", "PP - Kelas 9", "https://forms.gle/dn8Sw4kf1cXcKd3y9", 60],
+        ["Senin", "2026-12-07", "11:20", "SENBUD - Kelas 7", "https://docs.google.com/forms/d/e/1FAIpQLSe1hq7Zya4Pe31duBee2_h--8d0IdYUwDPx8UiPeEE1SLgeWA/viewform?usp=dialog", 60],
+        ["Senin", "2026-12-07", "11:20", "SENBUD - Kelas 8", "https://forms.gle/1jA3n2aty9dGkdq89", 60],
+        ["Kamis", "2026-12-03", "11:00", "PRAKARYA - Kelas 9", "https://forms.gle/QtdfThNyvJ73rF437", 60],
+        ["Senin", "2026-12-07", "11:20", "IPA - Kelas 7", "https://forms.gle/dGSM9FckokPJ3qkD8", 90],
+        ["Jum'at", "2026-12-04", "07:00", "IPA - Kelas 8", "https://forms.gle/od9L3TCEkygvsrRw7", 90],
+        ["Jum'at", "2026-12-04", "07:00", "IPA - Kelas 9", "https://forms.gle/khiyoKhqLGDg7njU9", 90],
+        ["Selasa", "2026-12-08", "10:18", "Bahasa Sunda - Kelas 7", "https://forms.gle/L4BmTJXSZ6P7Hopx8", 60],
+        ["Selasa", "2026-12-08", "10:18", "Bahasa Sunda - Kelas 8", "https://docs.google.com/forms/d/e/1FAIpQLSe9rrnFThZ3Du2k04SxWlulfMewOLArME7NSHDJJyafNkFxzg/viewform?usp=dialog", 60],
+        ["Selasa", "2026-12-08", "10:18", "Bahasa Sunda - Kelas 9", "https://forms.gle/H8YmhKRUQNrcqGUQ6", 60],
+        ["Senin", "2026-12-07", "07:00", "Matematika - Kelas 7", "https://forms.gle/LY9ZJ2PnBp6R9K9H6", 120],
+        ["Senin", "2026-12-07", "07:00", "Matematika - Kelas 8", "https://forms.gle/A38uDFehYwPc5VXW8", 120],
+        ["Senin", "2026-12-07", "07:00", "Matematika - Kelas 9", "https://forms.gle/uSpSwtt27mU77iZM7", 120],
+        ["Senin", "2026-12-07", "10:00", "IPS - Kelas 7", "https://forms.gle/5YQMmsZpdVceCrQ46", 60],
+        ["Senin", "2026-12-07", "10:00", "IPS - Kelas 8", "https://forms.gle/7vNmaeobT2Huiiqm9", 60],
+        ["Senin", "2026-12-07", "10:00", "IPS - Kelas 9", "https://forms.gle/JRds7XhuLS6Zya3P7", 60],
+        ["Selasa", "2026-12-08", "10:00", "Informatika - Kelas 7", "https://forms.gle/38n3UVKGE9gndbmQ6", 120],
+        ["Selasa", "2026-12-08", "10:00", "Informatika - Kelas 8", "https://forms.gle/BQVC3TcVkDnTRjzN7", 120],
+        ["Selasa", "2026-12-08", "07:00", "Informatika - Kelas 9", "https://docs.google.com/forms/d/e/1FAIpQLSc79A12B49J3b_ImYqMCDyV49SVQFzUMzuU4obZYsRo06md3g/viewform", 60],
+        ["Selasa", "2026-12-08", "10:00", "PJOK - Kelas 7", "https://forms.gle/K631eXxFZBRyyJNZ7", 80],
+        ["Selasa", "2026-12-08", "09:00", "PJOK - Kelas 8", "https://forms.gle/XPCDJFrx53mAgDeYA", 60],
+        ["Selasa", "2026-12-08", "09:00", "PJOK - Kelas 9", "https://forms.gle/aUuNH6yALgcw8ho47", 60]
       ];
 
       var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
