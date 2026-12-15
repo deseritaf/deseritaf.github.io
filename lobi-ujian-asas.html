@@ -477,7 +477,7 @@
 
     <div class="banner" id="bannerPengumuman" role="note">
       <div class="banner-dalam">
-        <p>Try Out TKA — Rabu–Jumat, 16–18 Desember 2026, pukul 08.00–09.15 WIB. Masuklah lewat lobi ini pada jam sesi masing-masing; tautan form hanya aktif selama jendela sesi.</p>
+        <p>Try Out TKA — Uji Coba Selasa, 15 Desember 2026 pukul 08.30 WIB; sesi utama Rabu–Jumat, 16–18 Desember 2026, pukul 08.00–09.15 WIB. Masuklah lewat lobi ini pada jam sesi masing-masing; tautan form hanya aktif selama jendela sesi.</p>
         <button class="banner-tutup" id="tombolTutupBanner" type="button" aria-label="Tutup pengumuman">&times;</button>
       </div>
     </div>
@@ -526,11 +526,19 @@
          merah selama sel terisi, dan menyembunyikannya bila sel kosong. */
       var PENGUMUMAN_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSwtEWHxe4edKFVD4PZl6FvWKO99S6LBKt6tCvBqzLufYVPJ4sJkYN5o-JGB5EUTpxJg2VhzeEcyMDt/pub?gid=1799365830&single=true&output=csv&range=H41:H41";
       var PENGUMUMAN_SALINAN = "";
-      var LABEL_SALINAN = "Data per 14 Des 2026 21:19 WIB";
+      var LABEL_SALINAN = "Data per 15 Des 2026 09:13 WIB";
 
-      /* Salinan jadwal per 14 Des 2026 21:19 WIB — dipakai bila CSV terbit
+      /* Salinan jadwal per 15 Des 2026 09:13 WIB — dipakai bila CSV terbit
          tidak terbaca. Kolom kode sesi memang tidak disertakan. */
       var SALINAN = [
+              [
+                      "Selasa",
+                      "2026-12-15",
+                      "08:30",
+                      "Uji Coba",
+                      "https://docs.google.com/forms/d/e/1FAIpQLSesHobVfd4vmCK2UFh6LB9ziZSOIjKBq17klaC5V0nbKYzOhA/viewform?usp=header",
+                      210
+              ],
               [
                       "Rabu",
                       "2026-12-16",
@@ -644,7 +652,7 @@
           var mapel = (r[iMapel] || "").trim();
           if (!mapel) continue;
           var tgl = (r[iTgl] || "").trim();
-          var jam = (r[iJam] || "").trim();
+          var jam = (r[iJam] || "").trim().replace(".", ":");
           var dur = parseInt((r[iDur] || "").trim(), 10);
           if (!/^\d{4}-\d{2}-\d{2}$/.test(tgl) || !/^\d{1,2}:\d{2}$/.test(jam) || isNaN(dur)) continue;
           if (jam.length === 4) jam = "0" + jam;
